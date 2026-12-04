@@ -1,0 +1,16 @@
+[C2H3N_rxn2858_P] FCI E -130.4077531061 (task1 -4.6e-12)  c_HF 0.9232  260s  converged True
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 100 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H3N_rxn2858_P] 6 LUCJ states on the GPU in 29s
+[C2H3N_rxn2858_P]   hf         F 0.8523  c_HF 1.0000  E err   228.70 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   pre4       F 0.9267  c_HF 0.9334  E err    89.53 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   rl4L       F 0.9362  c_HF 0.9234  E err    82.90 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   rl4n29f    F 0.9421  c_HF 0.9343  E err    77.19 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   label      F 0.9257  c_HF 0.9314  E err    91.05 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   truncated  F 0.8762  c_HF 0.9926  E err   199.64 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   cdf_lin    F 0.0462  c_HF 0.2316  E err  2402.02 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]     hf         Krylov dim  1: err   228.701 mHa  (10s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  2: err    50.528 mHa  (18s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  1: err    77.189 mHa  (20s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  2: err    15.417 mHa  (39s)
+[C2H3N_rxn2858_P] done (6 contractions, 57s)

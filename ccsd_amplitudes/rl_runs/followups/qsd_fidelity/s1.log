@@ -1,0 +1,278 @@
+== scai2 GPU 2: C2H3N_rxn2858_P C2H3N_rxn2858_TS C3H4_rxn2391_TS (Thu Dec  3 11:35:14 PM PST 2026)
+[C2H3N_rxn2858_P] FCI vector loaded, E -130.4077531061
+[C2H3N_rxn2858_P] 6 LUCJ states on the GPU in 21s
+[C2H3N_rxn2858_P]   hf         F 0.8523  c_HF 1.0000  E err   228.70 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   pre4       F 0.9267  c_HF 0.9334  E err    89.53 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   rl4L       F 0.9362  c_HF 0.9234  E err    82.90 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   rl4n29f    F 0.9421  c_HF 0.9343  E err    77.19 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   label      F 0.9257  c_HF 0.9314  E err    91.05 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   truncated  F 0.8762  c_HF 0.9926  E err   199.64 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   cdf_lin    F 0.0462  c_HF 0.2316  E err  2402.02 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P] done (0 contractions, 0s)
+[C2H3N_rxn2858_TS] FCI E -130.2589719893 (task1 -4.9e-12)  c_HF 0.8813  400s  converged True
+[C2H3N_rxn2858_TS] 6 LUCJ states on the GPU in 12s
+[C2H3N_rxn2858_TS]   hf         F 0.7767  c_HF 1.0000  E err   276.75 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   pre4       F 0.9007  c_HF 0.8912  E err   112.15 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   rl4L       F 0.9182  c_HF 0.8897  E err    94.51 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   rl4n29f    F 0.9256  c_HF 0.9049  E err    91.46 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   label      F 0.8893  c_HF 0.8912  E err   127.20 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   truncated  F 0.8567  c_HF 0.9786  E err   209.77 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   cdf_lin    F 0.5194  c_HF 0.6728  E err   530.17 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS] done (0 contractions, 0s)
+[C3H4_rxn2391_TS] FCI E -114.4715458313 (task1 -4.5e-12)  c_HF 0.8265  2487s  converged True
+[C3H4_rxn2391_TS] 6 LUCJ states on the GPU in 45s
+[C3H4_rxn2391_TS]   hf         F 0.6831  c_HF 1.0000  E err   250.64 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   pre4       F 0.9025  c_HF 0.8798  E err    99.03 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   rl4L       F 0.9082  c_HF 0.8597  E err    96.57 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   rl4n29f    F 0.9181  c_HF 0.8709  E err    87.84 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   label      F 0.8950  c_HF 0.8617  E err   106.05 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   truncated  F 0.8316  c_HF 0.9486  E err   221.00 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   cdf_lin    F 0.1448  c_HF 0.3597  E err  1426.41 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS] done (0 contractions, 0s)
+[C2H3N_rxn2858_P] FCI vector loaded, E -130.4077531061
+[C2H3N_rxn2858_P] 6 LUCJ states on the GPU in 26s
+[C2H3N_rxn2858_P]   hf         F 0.8523  c_HF 1.0000  E err   228.70 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   pre4       F 0.9267  c_HF 0.9334  E err    89.53 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   rl4L       F 0.9362  c_HF 0.9234  E err    82.90 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   rl4n29f    F 0.9421  c_HF 0.9343  E err    77.19 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   label      F 0.9257  c_HF 0.9314  E err    91.05 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   truncated  F 0.8762  c_HF 0.9926  E err   199.64 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]   cdf_lin    F 0.0462  c_HF 0.2316  E err  2402.02 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_P]     hf         Krylov dim  1: err   228.701 mHa  (12s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  2: err    50.528 mHa  (23s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  3: err    18.942 mHa  (34s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  4: err     8.662 mHa  (45s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  5: err     4.099 mHa  (56s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  6: err     1.988 mHa  (66s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  7: err     0.968 mHa  (76s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  8: err     0.494 mHa  (87s)
+[C2H3N_rxn2858_P]     hf         Krylov dim  9: err     0.274 mHa  (99s)
+[C2H3N_rxn2858_P]     hf         Krylov dim 10: err     0.160 mHa  (111s)
+[C2H3N_rxn2858_P]     hf         Krylov dim 11: err     0.097 mHa  (122s)
+[C2H3N_rxn2858_P]     hf         Krylov dim 12: err     0.058 mHa  (133s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  1: err    77.189 mHa  (24s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  2: err    15.417 mHa  (47s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  3: err     5.314 mHa  (67s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  4: err     2.283 mHa  (89s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  5: err     1.134 mHa  (111s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  6: err     0.628 mHa  (134s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  7: err     0.363 mHa  (156s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  8: err     0.215 mHa  (178s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim  9: err     0.130 mHa  (201s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim 10: err     0.079 mHa  (224s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim 11: err     0.048 mHa  (246s)
+[C2H3N_rxn2858_P]     rl4n29f    Krylov dim 12: err     0.030 mHa  (268s)
+[C2H3N_rxn2858_P]     label      Krylov dim  1: err    91.052 mHa  (22s)
+[C2H3N_rxn2858_P]     label      Krylov dim  2: err    19.257 mHa  (45s)
+[C2H3N_rxn2858_P]     label      Krylov dim  3: err     6.729 mHa  (67s)
+[C2H3N_rxn2858_P]     label      Krylov dim  4: err     2.820 mHa  (90s)
+[C2H3N_rxn2858_P]     label      Krylov dim  5: err     1.382 mHa  (111s)
+[C2H3N_rxn2858_P]     label      Krylov dim  6: err     0.726 mHa  (134s)
+[C2H3N_rxn2858_P]     label      Krylov dim  7: err     0.410 mHa  (157s)
+[C2H3N_rxn2858_P]     label      Krylov dim  8: err     0.246 mHa  (178s)
+[C2H3N_rxn2858_P]     label      Krylov dim  9: err     0.154 mHa  (201s)
+[C2H3N_rxn2858_P]     label      Krylov dim 10: err     0.098 mHa  (222s)
+[C2H3N_rxn2858_P]     label      Krylov dim 11: err     0.063 mHa  (243s)
+[C2H3N_rxn2858_P]     label      Krylov dim 12: err     0.041 mHa  (266s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  1: err  2402.015 mHa  (22s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  2: err  1357.208 mHa  (43s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  3: err   769.585 mHa  (64s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  4: err   421.609 mHa  (87s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  5: err   222.352 mHa  (109s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  6: err   115.372 mHa  (130s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  7: err    61.528 mHa  (151s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  8: err    35.208 mHa  (172s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim  9: err    21.666 mHa  (195s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim 10: err    13.861 mHa  (216s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim 11: err     9.071 mHa  (238s)
+[C2H3N_rxn2858_P]     cdf_lin    Krylov dim 12: err     6.051 mHa  (259s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  1: err   199.643 mHa  (22s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  2: err    39.882 mHa  (44s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  3: err    14.067 mHa  (65s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  4: err     6.388 mHa  (86s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  5: err     3.105 mHa  (108s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  6: err     1.566 mHa  (130s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  7: err     0.791 mHa  (151s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  8: err     0.408 mHa  (173s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim  9: err     0.225 mHa  (194s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim 10: err     0.131 mHa  (216s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim 11: err     0.079 mHa  (238s)
+[C2H3N_rxn2858_P]     truncated  Krylov dim 12: err     0.047 mHa  (260s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  1: err    82.899 mHa  (21s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  2: err    17.291 mHa  (44s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  3: err     6.104 mHa  (64s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  4: err     2.745 mHa  (86s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  5: err     1.387 mHa  (109s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  6: err     0.765 mHa  (129s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  7: err     0.438 mHa  (147s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  8: err     0.256 mHa  (166s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim  9: err     0.153 mHa  (186s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim 10: err     0.093 mHa  (208s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim 11: err     0.057 mHa  (229s)
+[C2H3N_rxn2858_P]     rl4L       Krylov dim 12: err     0.036 mHa  (250s)
+[C2H3N_rxn2858_P] done (132 contractions, 1436s)
+[C2H3N_rxn2858_TS] FCI vector loaded, E -130.2589719893
+[C2H3N_rxn2858_TS] 6 LUCJ states on the GPU in 10s
+[C2H3N_rxn2858_TS]   hf         F 0.7767  c_HF 1.0000  E err   276.75 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   pre4       F 0.9007  c_HF 0.8912  E err   112.15 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   rl4L       F 0.9182  c_HF 0.8897  E err    94.51 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   rl4n29f    F 0.9256  c_HF 0.9049  E err    91.46 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   label      F 0.8893  c_HF 0.8912  E err   127.20 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   truncated  F 0.8567  c_HF 0.9786  E err   209.77 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]   cdf_lin    F 0.5194  c_HF 0.6728  E err   530.17 mHa  sym_err 0.0e+00
+[C2H3N_rxn2858_TS]     hf         Krylov dim  1: err   276.754 mHa  (10s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  2: err    76.063 mHa  (19s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  3: err    34.141 mHa  (29s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  4: err    19.097 mHa  (40s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  5: err    11.604 mHa  (50s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  6: err     7.271 mHa  (59s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  7: err     4.490 mHa  (69s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  8: err     2.763 mHa  (78s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim  9: err     1.687 mHa  (88s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim 10: err     1.015 mHa  (97s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim 11: err     0.612 mHa  (106s)
+[C2H3N_rxn2858_TS]     hf         Krylov dim 12: err     0.373 mHa  (116s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  1: err    91.456 mHa  (22s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  2: err    19.633 mHa  (43s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  3: err     7.295 mHa  (64s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  4: err     3.265 mHa  (85s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  5: err     1.717 mHa  (107s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  6: err     1.008 mHa  (128s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  7: err     0.620 mHa  (149s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  8: err     0.393 mHa  (169s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim  9: err     0.255 mHa  (189s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim 10: err     0.166 mHa  (211s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim 11: err     0.108 mHa  (231s)
+[C2H3N_rxn2858_TS]     rl4n29f    Krylov dim 12: err     0.072 mHa  (252s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  1: err   127.200 mHa  (20s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  2: err    30.806 mHa  (40s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  3: err    11.328 mHa  (61s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  4: err     5.222 mHa  (83s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  5: err     2.770 mHa  (104s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  6: err     1.542 mHa  (125s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  7: err     0.886 mHa  (147s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  8: err     0.527 mHa  (169s)
+[C2H3N_rxn2858_TS]     label      Krylov dim  9: err     0.324 mHa  (191s)
+[C2H3N_rxn2858_TS]     label      Krylov dim 10: err     0.204 mHa  (211s)
+[C2H3N_rxn2858_TS]     label      Krylov dim 11: err     0.132 mHa  (235s)
+[C2H3N_rxn2858_TS]     label      Krylov dim 12: err     0.087 mHa  (255s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  1: err   530.173 mHa  (22s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  2: err   191.085 mHa  (41s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  3: err    81.878 mHa  (62s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  4: err    41.292 mHa  (85s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  5: err    23.698 mHa  (106s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  6: err    14.610 mHa  (127s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  7: err     9.221 mHa  (149s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  8: err     5.858 mHa  (172s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim  9: err     3.812 mHa  (193s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim 10: err     2.588 mHa  (214s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim 11: err     1.821 mHa  (235s)
+[C2H3N_rxn2858_TS]     cdf_lin    Krylov dim 12: err     1.312 mHa  (257s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  1: err   209.771 mHa  (21s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  2: err    45.866 mHa  (43s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  3: err    16.986 mHa  (63s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  4: err     8.213 mHa  (85s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  5: err     4.612 mHa  (106s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  6: err     2.848 mHa  (127s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  7: err     1.819 mHa  (149s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  8: err     1.176 mHa  (170s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim  9: err     0.748 mHa  (191s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim 10: err     0.465 mHa  (214s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim 11: err     0.282 mHa  (236s)
+[C2H3N_rxn2858_TS]     truncated  Krylov dim 12: err     0.165 mHa  (256s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  1: err    94.508 mHa  (21s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  2: err    21.823 mHa  (43s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  3: err     8.583 mHa  (64s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  4: err     4.023 mHa  (86s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  5: err     2.195 mHa  (107s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  6: err     1.321 mHa  (129s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  7: err     0.829 mHa  (151s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  8: err     0.537 mHa  (172s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim  9: err     0.356 mHa  (194s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim 10: err     0.238 mHa  (215s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim 11: err     0.160 mHa  (236s)
+[C2H3N_rxn2858_TS]     rl4L       Krylov dim 12: err     0.110 mHa  (258s)
+[C2H3N_rxn2858_TS] done (132 contractions, 1394s)
+[C3H4_rxn2391_TS] FCI vector loaded, E -114.4715458313
+[C3H4_rxn2391_TS] 6 LUCJ states on the GPU in 43s
+[C3H4_rxn2391_TS]   hf         F 0.6831  c_HF 1.0000  E err   250.64 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   pre4       F 0.9025  c_HF 0.8798  E err    99.03 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   rl4L       F 0.9082  c_HF 0.8597  E err    96.57 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   rl4n29f    F 0.9181  c_HF 0.8709  E err    87.84 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   label      F 0.8950  c_HF 0.8617  E err   106.05 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   truncated  F 0.8316  c_HF 0.9486  E err   221.00 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]   cdf_lin    F 0.1448  c_HF 0.3597  E err  1426.41 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_TS]     hf         Krylov dim  1: err   250.637 mHa  (47s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  2: err    74.623 mHa  (94s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  3: err    42.467 mHa  (142s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  4: err    30.073 mHa  (189s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  5: err    22.472 mHa  (234s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  6: err    17.008 mHa  (280s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  7: err    12.799 mHa  (326s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  8: err     9.830 mHa  (375s)
+[C3H4_rxn2391_TS]     hf         Krylov dim  9: err     7.574 mHa  (422s)
+[C3H4_rxn2391_TS]     hf         Krylov dim 10: err     5.735 mHa  (469s)
+[C3H4_rxn2391_TS]     hf         Krylov dim 11: err     4.213 mHa  (513s)
+[C3H4_rxn2391_TS]     hf         Krylov dim 12: err     3.002 mHa  (559s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  1: err    87.839 mHa  (109s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  2: err    19.162 mHa  (211s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  3: err     7.867 mHa  (312s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  4: err     4.127 mHa  (418s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  5: err     2.528 mHa  (524s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  6: err     1.731 mHa  (626s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  7: err     1.269 mHa  (730s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  8: err     0.967 mHa  (833s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim  9: err     0.748 mHa  (934s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim 10: err     0.577 mHa  (1039s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim 11: err     0.438 mHa  (1143s)
+[C3H4_rxn2391_TS]     rl4n29f    Krylov dim 12: err     0.327 mHa  (1240s)
+[C3H4_rxn2391_TS]     label      Krylov dim  1: err   106.047 mHa  (91s)
+[C3H4_rxn2391_TS]     label      Krylov dim  2: err    24.835 mHa  (183s)
+[C3H4_rxn2391_TS]     label      Krylov dim  3: err     9.891 mHa  (270s)
+[C3H4_rxn2391_TS]     label      Krylov dim  4: err     5.001 mHa  (347s)
+[C3H4_rxn2391_TS]     label      Krylov dim  5: err     2.937 mHa  (418s)
+[C3H4_rxn2391_TS]     label      Krylov dim  6: err     1.891 mHa  (494s)
+[C3H4_rxn2391_TS]     label      Krylov dim  7: err     1.337 mHa  (575s)
+[C3H4_rxn2391_TS]     label      Krylov dim  8: err     1.011 mHa  (652s)
+[C3H4_rxn2391_TS]     label      Krylov dim  9: err     0.790 mHa  (726s)
+[C3H4_rxn2391_TS]     label      Krylov dim 10: err     0.624 mHa  (798s)
+[C3H4_rxn2391_TS]     label      Krylov dim 11: err     0.495 mHa  (880s)
+[C3H4_rxn2391_TS]     label      Krylov dim 12: err     0.392 mHa  (953s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  1: err  1426.414 mHa  (71s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  2: err   786.819 mHa  (150s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  3: err   416.447 mHa  (237s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  4: err   190.422 mHa  (320s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  5: err    88.059 mHa  (403s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  6: err    45.895 mHa  (491s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  7: err    27.519 mHa  (574s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  8: err    18.369 mHa  (660s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim  9: err    12.978 mHa  (731s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim 10: err     9.472 mHa  (799s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim 11: err     7.113 mHa  (894s)
+[C3H4_rxn2391_TS]     cdf_lin    Krylov dim 12: err     5.443 mHa  (1013s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  1: err   221.000 mHa  (120s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  2: err    49.078 mHa  (232s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  3: err    19.797 mHa  (351s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  4: err    10.601 mHa  (465s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  5: err     6.392 mHa  (580s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  6: err     4.177 mHa  (701s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  7: err     2.838 mHa  (818s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  8: err     2.062 mHa  (937s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim  9: err     1.570 mHa  (1059s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim 10: err     1.217 mHa  (1175s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim 11: err     0.944 mHa  (1298s)
+[C3H4_rxn2391_TS]     truncated  Krylov dim 12: err     0.724 mHa  (1412s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  1: err    96.569 mHa  (127s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  2: err    21.924 mHa  (253s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  3: err     9.101 mHa  (369s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  4: err     4.792 mHa  (491s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  5: err     2.935 mHa  (612s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  6: err     1.984 mHa  (730s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  7: err     1.420 mHa  (852s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  8: err     1.055 mHa  (974s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim  9: err     0.803 mHa  (1101s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim 10: err     0.615 mHa  (1225s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim 11: err     0.470 mHa  (1344s)
+[C3H4_rxn2391_TS]     rl4L       Krylov dim 12: err     0.357 mHa  (1465s)
+[C3H4_rxn2391_TS] done (132 contractions, 6641s)
+== exit 0 (Fri Dec  4 03:16:32 AM PST 2026)
