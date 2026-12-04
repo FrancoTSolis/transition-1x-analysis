@@ -1,0 +1,30 @@
+7680 LUCJ evaluations over 60 geometries
+  1000/7680 (120s)
+  2000/7680 (223s)
+  3000/7680 (330s)
+  4000/7680 (436s)
+  5000/7680 (542s)
+  6000/7680 (648s)
+  7000/7680 (752s)
+
+[heavy-hex]
+  reproduction_abs_err_median               0.008
+  reproduction_abs_err_max                 37.650
+  relabel_spread_median                    11.278
+  relabel_spread_p90                       41.379
+  within_system_sd_median                  19.532
+  spearman_orig_vs_relabel_median           0.701
+  spearman_orig_vs_relabel_p10              0.332
+  library_best_still_best_frac              0.644
+
+[square]
+  reproduction_abs_err_median               0.000
+  reproduction_abs_err_max                 15.634
+  relabel_spread_median                     3.373
+  relabel_spread_p90                       11.965
+  within_system_sd_median                   9.494
+  spearman_orig_vs_relabel_median           0.876
+  spearman_orig_vs_relabel_p10              0.416
+  library_best_still_best_frac              0.622
+
+total 824s

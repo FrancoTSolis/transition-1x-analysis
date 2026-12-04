@@ -1,0 +1,44 @@
+{
+ "train": [
+  "C2H2N2O2",
+  "C2H2N4",
+  "C2H2O2",
+  "C2H3N",
+  "C2H3N3",
+  "C2H3NO",
+  "C2H3NO2",
+  "C2H4N2",
+  "C2H4O",
+  "C2H4O2",
+  "C2N2",
+  "C3H2N2",
+  "C3H2N2O",
+  "C3H2O",
+  "C3H2O3",
+  "C3H3NO",
+  "C3H4",
+  "C3H4O",
+  "C3HN",
+  "C3HN3O",
+  "C4H2",
+  "C4H2O2",
+  "C4H3N",
+  "C4HNO",
+  "C4N2",
+  "C5H2O",
+  "CH2N4O",
+  "CH4N2O",
+  "CHN3O2"
+ ],
+ "val": [
+  "C2H2N2O",
+  "C3N2O",
+  "CHN3O",
+  "CN2O3"
+ ],
+ "test": [
+  "C2HNO",
+  "C2HNO3",
+  "C3HNO2"
+ ]
+}

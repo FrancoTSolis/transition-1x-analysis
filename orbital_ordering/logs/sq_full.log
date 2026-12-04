@@ -1,0 +1,10 @@
+loaded 157968 geometries in 7s; train 69745 val 12550 test 6113
+full scorer, 1,244,337 params
+ep  1 loss 5.5721 | val pick 72.15 regret 7.13 beats-id 62.1% pctile 0.753 rho 0.482 top1 5.9% (train 281s, val-pred 20s, metrics 1s)
+ep  2 loss 5.2645 | val pick 72.39 regret 6.89 beats-id 63.6% pctile 0.765 rho 0.511 top1 5.6% (train 284s, val-pred 19s, metrics 1s)
+ep  3 loss 5.1847 | val pick 72.09 regret 7.19 beats-id 60.9% pctile 0.749 rho 0.515 top1 6.0% (train 282s, val-pred 18s, metrics 1s)
+ep  4 loss 5.1362 | val pick 71.87 regret 7.41 beats-id 62.5% pctile 0.749 rho 0.529 top1 6.0% (train 356s, val-pred 23s, metrics 4s)
+ep  5 loss 5.0981 | val pick 72.09 regret 7.19 beats-id 63.2% pctile 0.758 rho 0.537 top1 6.5% (train 330s, val-pred 19s, metrics 1s)
+ep  6 loss 5.0676 | val pick 72.06 regret 7.22 beats-id 62.2% pctile 0.752 rho 0.536 top1 6.3% (train 309s, val-pred 19s, metrics 1s)
+ep  7 loss 5.0418 | val pick 72.11 regret 7.17 beats-id 63.4% pctile 0.753 rho 0.533 top1 6.8% (train 283s, val-pred 19s, metrics 1s)
+ep  8 loss 5.0197 | val pick 72.06 regret 7.22 beats-id 62.8% pctile 0.754 rho 0.540 top1 6.5% (train 282s, val-pred 19s, metrics 1s)

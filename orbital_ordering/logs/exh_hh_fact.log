@@ -1,0 +1,31 @@
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/orbital_ordering/exhaustive.py:33: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(args.ckpt, map_location=dev)
+  32/12550 (1s)
+  3232/12550 (1s)
+  6432/12550 (2s)
+  9632/12550 (4s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numpy/lib/_format_impl.py:393: UserWarning: metadata on a dtype is not saved to an npy/npz. Use another format (such as pickle) to store it.
+  d['descr'] = dtype_to_descr(array.dtype)
+saved runs/heavy-hex_factorized_s0/exhaustive_val.npz; 12550 geometries in 5s; argmax inside the library for 1.1%
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/orbital_ordering/exhaustive.py:33: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(args.ckpt, map_location=dev)
+  32/6113 (0s)
+  3232/6113 (1s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numpy/lib/_format_impl.py:393: UserWarning: metadata on a dtype is not saved to an npy/npz. Use another format (such as pickle) to store it.
+  d['descr'] = dtype_to_descr(array.dtype)
+saved runs/heavy-hex_factorized_s0/exhaustive_test.npz; 6113 geometries in 2s; argmax inside the library for 0.9%
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/orbital_ordering/exhaustive.py:33: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(args.ckpt, map_location=dev)
+  32/30000 (0s)
+  3232/30000 (1s)
+  6432/30000 (2s)
+  9632/30000 (3s)
+  12832/30000 (4s)
+  16032/30000 (6s)
+  19232/30000 (7s)
+  22432/30000 (8s)
+  25632/30000 (9s)
+  28832/30000 (10s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numpy/lib/_format_impl.py:393: UserWarning: metadata on a dtype is not saved to an npy/npz. Use another format (such as pickle) to store it.
+  d['descr'] = dtype_to_descr(array.dtype)
+saved runs/heavy-hex_factorized_s0/exhaustive_train.npz; 30000 geometries in 12s; argmax inside the library for 1.5%

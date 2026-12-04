@@ -1,0 +1,16 @@
+{
+ "data": "/tmp/oo/consolidated.h5",
+ "topo": "heavy-hex",
+ "model": "full",
+ "epochs": 12,
+ "bs": 32,
+ "lr": 0.0003,
+ "wd": 0.0001,
+ "d": 128,
+ "layers": 4,
+ "tau_frac": 0.3,
+ "image_stride": 2,
+ "gpu": 1,
+ "seed": 0,
+ "out": "runs"
+}

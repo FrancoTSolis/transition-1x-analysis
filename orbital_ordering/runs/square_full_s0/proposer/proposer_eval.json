@@ -1,0 +1,52 @@
+{
+ "val_recall_of_argmax": {
+  "1": 0.06066666666666667,
+  "5": 0.17,
+  "10": 0.213,
+  "50": 0.348
+ },
+ "val": {
+  "1": {
+   "score_gap_median": 0.402815580368042,
+   "score_gap_mean": 0.5866402387619019,
+   "in_exhaustive_top10": 0.19666666666666666
+  },
+  "5": {
+   "score_gap_median": 0.22590535879135132,
+   "score_gap_mean": 0.32508522272109985,
+   "in_exhaustive_top10": 0.3506666666666667
+  },
+  "10": {
+   "score_gap_median": 0.17662978172302246,
+   "score_gap_mean": 0.2550244927406311,
+   "in_exhaustive_top10": 0.4176666666666667
+  },
+  "50": {
+   "score_gap_median": 0.06871509552001953,
+   "score_gap_mean": 0.142720028758049,
+   "in_exhaustive_top10": 0.593
+  }
+ },
+ "test": {
+  "1": {
+   "score_gap_median": 0.1956942081451416,
+   "score_gap_mean": 0.29634949564933777,
+   "in_exhaustive_top10": 0.1933584164894487
+  },
+  "5": {
+   "score_gap_median": 0.07888174057006836,
+   "score_gap_mean": 0.1381092220544815,
+   "in_exhaustive_top10": 0.49746442008833636
+  },
+  "10": {
+   "score_gap_median": 0.05049467086791992,
+   "score_gap_mean": 0.09711077809333801,
+   "in_exhaustive_top10": 0.6051038769834778
+  },
+  "50": {
+   "score_gap_median": 3.337860107421875e-06,
+   "score_gap_mean": 0.040165916085243225,
+   "in_exhaustive_top10": 0.861442826762637
+  }
+ }
+}

@@ -1,0 +1,463 @@
+\documentclass[tikz,border=6pt,multi=tikzpicture]{standalone}
+
+\usepackage{fontspec}
+\setsansfont{Nimbus Sans}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usetikzlibrary{
+  arrows.meta,
+  backgrounds,
+  calc,
+  fit,
+  positioning,
+  shapes.geometric
+}
+
+\definecolor{Navy}{HTML}{172554}
+\definecolor{Blue}{HTML}{2563EB}
+\definecolor{LightBlue}{HTML}{DBEAFE}
+\definecolor{Orange}{HTML}{E4572E}
+\definecolor{LightOrange}{HTML}{FDE7DF}
+\definecolor{Teal}{HTML}{0F8B8D}
+\definecolor{LightTeal}{HTML}{D9F1F0}
+\definecolor{Ink}{HTML}{17212B}
+\definecolor{Muted}{HTML}{5B6470}
+\definecolor{Pale}{HTML}{F4F6F8}
+\definecolor{Line}{HTML}{CBD5E1}
+\definecolor{Good}{HTML}{16803A}
+
+\tikzset{
+  font=\sffamily,
+  >={Latex[length=3mm,width=2mm]},
+  title/.style={
+    font=\sffamily\bfseries\fontsize{15.5}{18}\selectfont,
+    text=Ink,
+    anchor=west
+  },
+  subtitle/.style={
+    font=\sffamily\fontsize{8.8}{11}\selectfont,
+    text=Muted,
+    align=left
+  },
+  card/.style={
+    rounded corners=3mm,
+    draw=Line,
+    line width=0.7pt,
+    fill=white,
+    inner sep=4mm,
+    align=center
+  },
+  inputcard/.style={
+    card,
+    draw=Blue,
+    fill=LightBlue
+  },
+  modelcard/.style={
+    card,
+    draw=Navy,
+    line width=1.2pt,
+    fill=Navy!7,
+    text=Ink
+  },
+  outputcard/.style={
+    card,
+    draw=Teal,
+    line width=1.1pt,
+    fill=LightTeal
+  },
+  judgecard/.style={
+    card,
+    draw=Orange,
+    line width=1.1pt,
+    fill=LightOrange
+  },
+  pill/.style={
+    rounded corners=2mm,
+    draw=Line,
+    fill=Pale,
+    inner xsep=2.5mm,
+    inner ysep=1.3mm,
+    font=\sffamily\fontsize{7.8}{9}\selectfont,
+    text=Ink,
+    align=center
+  },
+  stepbadge/.style={
+    circle,
+    draw=Blue,
+    fill=Blue,
+    text=white,
+    minimum size=6mm,
+    inner sep=0pt,
+    font=\bfseries\fontsize{8}{9}\selectfont
+  },
+  flow/.style={
+    -{Latex},
+    line width=1.2pt,
+    draw=Navy
+  },
+  labelflow/.style={
+    -{Latex},
+    line width=1.1pt,
+    draw=Orange,
+    dashed
+  },
+  feedback/.style={
+    -{Latex},
+    line width=1.2pt,
+    draw=Orange,
+    densely dashed
+  },
+  tinylabel/.style={
+    font=\sffamily\fontsize{7.2}{8.5}\selectfont,
+    text=Muted,
+    align=center
+  },
+  body/.style={
+    font=\sffamily\fontsize{8.5}{10.5}\selectfont,
+    text=Ink,
+    align=center
+  },
+  smallbody/.style={
+    font=\sffamily\fontsize{7.4}{9}\selectfont,
+    text=Ink,
+    align=center
+  },
+  orb/.style={
+    circle,
+    minimum size=4.7mm,
+    inner sep=0pt,
+    draw=Navy,
+    line width=0.7pt,
+    fill=white,
+    text=Navy,
+    font=\bfseries\fontsize{6.8}{7.5}\selectfont
+  },
+  site/.style={
+    circle,
+    minimum size=5.5mm,
+    inner sep=0pt,
+    draw=Navy,
+    line width=0.8pt,
+    fill=white,
+    text=Navy,
+    font=\bfseries\fontsize{6.8}{7.5}\selectfont
+  }
+}
+
+% Small orbital-correlation graph used as a visual icon.
+\newcommand{\OrbitalGraph}[2]{%
+  \begin{scope}[shift={(#1,#2)},scale=0.78,transform shape]
+    \coordinate (oa) at (0,0.72);
+    \coordinate (ob) at (0.85,1.10);
+    \coordinate (oc) at (1.70,0.72);
+    \coordinate (od) at (0.25,0);
+    \coordinate (oe) at (1.45,0);
+    \draw[Blue,line width=2.6pt,opacity=.80] (oa)--(ob);
+    \draw[Blue,line width=1.1pt,opacity=.55] (ob)--(oc);
+    \draw[Orange,line width=2.2pt,opacity=.80] (oa)--(od);
+    \draw[Orange,line width=0.8pt,opacity=.50] (ob)--(oe);
+    \draw[Teal,line width=1.7pt,opacity=.75] (oc)--(oe);
+    \draw[Teal,line width=0.7pt,opacity=.45] (od)--(oe);
+    \foreach \p/\n in {oa/1,ob/2,oc/3,od/4,oe/5}
+      \node[orb] at (\p) {\n};
+  \end{scope}
+}
+
+% Small hardware graph used as a visual icon.
+\newcommand{\HardwareGraph}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \foreach \x in {0,0.70,1.40,2.10}
+      \draw[Navy,line width=1.1pt] (\x,0)--(\x,0.70);
+    \foreach \y in {0,0.70}
+      \draw[Navy,line width=1.1pt] (0,\y)--(2.10,\y);
+    \draw[Navy,line width=1.1pt] (0.70,0.70)--(1.40,0);
+    \foreach \x in {0,0.70,1.40,2.10}
+      \foreach \y in {0,0.70}
+        \node[circle,fill=Navy,minimum size=3.2mm,inner sep=0pt] at (\x,\y) {};
+  \end{scope}
+}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% Page 1: the problem, inputs, output, and expensive judge
+% -----------------------------------------------------------------------------
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (18,10.125);
+
+  \node[title] at (0.35,9.72) {Orbital ordering: what goes in, and what comes out?};
+  \node[subtitle,anchor=west] at (0.37,9.24)
+    {Goal: place strongly related orbitals near one another on the fixed hardware graph.};
+
+  % ---- Input 1: molecular information -------------------------------------
+  \node[inputcard,minimum width=4.30cm,minimum height=2.55cm,anchor=north west]
+    (mol) at (0.35,8.85) {};
+  \node[stepbadge] at ($(mol.north west)+(0.30,-0.30)$) {1};
+  \node[body,font=\bfseries\fontsize{9.2}{11}\selectfont,anchor=north]
+    at ($(mol.north)+(0.30,-0.16)$) {Molecular-orbital inputs};
+  \node[tinylabel] at (2.55,8.13) {$t_1,t_2$ + orbital energies};
+  \OrbitalGraph{1.70}{6.62}
+
+  % ---- Input 2: hardware graph --------------------------------------------
+  \node[inputcard,minimum width=4.30cm,minimum height=2.55cm,anchor=north west]
+    (hw) at (0.35,5.95) {};
+  \node[stepbadge] at ($(hw.north west)+(0.30,-0.30)$) {2};
+  \node[body,font=\bfseries\fontsize{9.2}{11}\selectfont,anchor=north]
+    at ($(hw.north)+(0.30,-0.16)$) {Hardware connectivity};
+  \HardwareGraph{1.60}{4.52}
+  \node[tinylabel,text width=3.9cm] at (2.55,3.92)
+    {Only linked sites can interact ``locally''};
+
+  % ---- Central task: tall enough that both input arrows land on it --------
+  \node[modelcard,minimum width=3.80cm,minimum height=3.45cm]
+    (task) at (8.25,6.13) {};
+  \node[font=\bfseries\fontsize{12}{14}\selectfont,align=center]
+    at ($(task.center)+(0,1.00)$) {Choose an\\orbital layout};
+  \node[font=\fontsize{8.4}{10.2}\selectfont,align=center]
+    at ($(task.center)+(0,-0.05)$)
+    {Assign each orbital\\to one hardware site};
+  \node[font=\fontsize{8}{9.5}\selectfont,align=center,text=Muted]
+    at ($(task.center)+(0,-1.05)$)
+    {$\sigma:\ \text{orbital}\rightarrow\text{site}$};
+
+  \draw[flow] (mol.east) -- (task.west |- mol.east);
+  \draw[flow] (hw.east) -- (task.west |- hw.east);
+
+  % ---- Output ordering -----------------------------------------------------
+  \node[outputcard,minimum width=4.45cm,minimum height=3.45cm]
+    (out) at (14.90,6.13) {};
+  \node[stepbadge,fill=Teal,draw=Teal] at ($(out.north west)+(0.32,-0.32)$) {3};
+  \node[body,font=\bfseries\fontsize{9.5}{11.5}\selectfont,anchor=north]
+    at ($(out.north)+(0.28,-0.24)$) {Output: one ordering $\sigma$};
+
+  \begin{scope}[shift={(13.98,5.36)}]
+    \foreach \i/\x/\y in {1/0/1.15,5/0.90/1.15,2/1.80/1.15,4/0/0.25,3/0.90/0.25,6/1.80/0.25}{
+      \node[site,fill=white] (s\i) at (\x,\y) {\i};
+    }
+    \draw[Navy,line width=1.2pt] (s1)--(s5)--(s2);
+    \draw[Navy,line width=1.2pt] (s4)--(s3)--(s6);
+    \draw[Navy,line width=1.2pt] (s1)--(s4);
+    \draw[Navy,line width=1.2pt] (s5)--(s3);
+    \draw[Navy,line width=1.2pt] (s2)--(s6);
+    \draw[Orange,line width=2.8pt,opacity=.75] (s1)--(s5);
+    \draw[Blue,line width=2.2pt,opacity=.70] (s4)--(s3);
+  \end{scope}
+  \node[tinylabel,text=Ink] at (14.90,4.76)
+    {Numbers are orbital IDs placed\\on the hardware sites};
+
+  \draw[flow] (task.east) -- node[above,tinylabel,text=Navy] {permutation} (out.west);
+
+  % ---- Energy judge and the resulting quality signal -----------------------
+  \node[judgecard,minimum width=5.00cm,minimum height=1.45cm]
+    (judge) at (14.90,1.95) {};
+  \node[body,font=\bfseries\fontsize{9.5}{11}\selectfont]
+    at ($(judge.center)+(0,0.28)$) {MPS / LUCJ energy judge};
+  \node[smallbody,text width=4.4cm]
+    at ($(judge.center)+(0,-0.30)$)
+    {returns energy and a recovered-correlation score};
+
+  \draw[flow] (out.south) -- (judge.north);
+
+  \node[card,draw=Good,fill=white,minimum width=6.60cm,minimum height=1.30cm]
+    (metric) at (4.90,1.95) {};
+  \node[smallbody,font=\bfseries\fontsize{8.0}{9.6}\selectfont,text=Good,text width=6.0cm]
+    at (metric.center)
+    {Better ordering\\= more correlation energy recovered};
+  \draw[feedback] (judge.west) -- (metric.east);
+
+  \node[smallbody,anchor=west,text=Muted] at (0.40,0.45)
+    {\textbf{Important:} the model does not change the orbitals; it only decides where each orbital is placed.};
+\end{tikzpicture}
+
+% -----------------------------------------------------------------------------
+% Page 2: recommended scorer-first pipeline
+% -----------------------------------------------------------------------------
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (18,10.125);
+
+  \node[title] at (0.35,9.72) {Recommended first system: generate candidates, then score them};
+  \node[subtitle,anchor=west] at (0.37,9.24)
+    {The candidate maker proposes layouts; the scorer predicts which one will work best.};
+
+  % ---- Inputs --------------------------------------------------------------
+  \node[inputcard,minimum width=2.60cm,minimum height=1.35cm] (inmol) at (1.55,7.35) {};
+  \node[body,font=\bfseries\fontsize{8.4}{10}\selectfont]
+    at ($(inmol.center)+(0,0.22)$) {Molecule};
+  \node[smallbody,font=\fontsize{7.0}{8.4}\selectfont] at ($(inmol.center)+(0,-0.27)$)
+    {$t_1,t_2$, orbital energies};
+
+  \node[inputcard,minimum width=2.60cm,minimum height=1.35cm] (inhw) at (1.55,5.35) {};
+  \node[body,font=\bfseries\fontsize{8.4}{10}\selectfont]
+    at ($(inhw.center)+(0,0.22)$) {Hardware graph};
+  \node[smallbody,font=\fontsize{7.0}{8.4}\selectfont] at ($(inhw.center)+(0,-0.27)$)
+    {heavy-hex, square};
+
+  % ---- Candidate maker -----------------------------------------------------
+  \node[card,draw=Blue,line width=1.1pt,minimum width=3.40cm,minimum height=3.60cm]
+    (maker) at (5.30,6.35) {};
+  \node[stepbadge] at ($(maker.north west)+(0.32,-0.32)$) {1};
+  \node[body,font=\bfseries\fontsize{9.2}{11}\selectfont,anchor=north]
+    at ($(maker.north)+(0.22,-0.22)$) {Candidate maker};
+  \node[pill] at ($(maker.center)+(0,0.62)$) {energy ordering};
+  \node[pill] at ($(maker.center)+(0,0.05)$) {Fiedler / $t_2$ heuristic};
+  \node[pill] at ($(maker.center)+(0,-0.52)$) {random layouts};
+  \node[pill] at ($(maker.center)+(0,-1.09)$) {small random tweaks};
+
+  \draw[flow] (inmol.east) -- (maker.west |- inmol.east);
+  \draw[flow] (inhw.east) -- (maker.west |- inhw.east);
+
+  % ---- The candidate set ---------------------------------------------------
+  \node[card,minimum width=1.55cm,minimum height=3.60cm]
+    (layoutset) at (8.45,6.35) {};
+  \node[smallbody,font=\bfseries,text=Navy] at (8.45,7.72) {$K$ layouts};
+  \node[pill,minimum width=1.05cm] at (8.45,7.05) {$\sigma_1$};
+  \node[pill,minimum width=1.05cm] at (8.45,6.40) {$\sigma_2$};
+  \node[tinylabel] at (8.45,5.90) {$\vdots$};
+  \node[pill,minimum width=1.05cm] at (8.45,5.38) {$\sigma_K$};
+  \draw[flow] (maker.east) -- (layoutset.west);
+
+  % ---- Scorer --------------------------------------------------------------
+  \node[modelcard,minimum width=3.50cm,minimum height=3.60cm]
+    (scorer) at (11.90,6.35) {};
+  \node[stepbadge,fill=Orange,draw=Orange] at ($(scorer.north west)+(0.32,-0.32)$) {2};
+  \node[font=\bfseries\fontsize{10}{12}\selectfont] at ($(scorer.center)+(0,0.92)$)
+    {Quality scorer};
+  \node[font=\fontsize{7.8}{9.4}\selectfont,align=center] at ($(scorer.center)+(0,0.10)$)
+    {Reads molecule +\\hardware + one layout};
+  \node[font=\bfseries\fontsize{7.8}{9.4}\selectfont,align=center,text=Ink]
+    at ($(scorer.center)+(0,-0.92)$)
+    {Outputs one number:\\predicted quality};
+  \draw[flow] (layoutset.east) -- (scorer.west);
+
+  % ---- Selection -----------------------------------------------------------
+  \node[outputcard,minimum width=2.90cm,minimum height=1.90cm]
+    (select) at (15.95,6.35) {};
+  \node[body,font=\bfseries] at ($(select.center)+(0,0.26)$)
+    {Best layout};
+  \node[smallbody,font=\fontsize{7.2}{8.6}\selectfont]
+    at ($(select.center)+(0,-0.32)$)
+    {pick the highest\\predicted quality};
+  \draw[flow] (scorer.east) -- (select.west);
+
+  % ---- Training label from MPS --------------------------------------------
+  \node[judgecard,minimum width=7.20cm,minimum height=1.60cm]
+    (mps) at (9.70,2.75) {};
+  \node[body,font=\bfseries\fontsize{9}{10.8}\selectfont] at ($(mps.center)+(0,0.34)$)
+    {MPS provides the training label};
+  \node[smallbody,font=\fontsize{7.2}{8.6}\selectfont,text width=6.6cm]
+    at ($(mps.center)+(0,-0.30)$)
+    {one labeled example = molecule + hardware + layout + energy quality};
+
+  \draw[flow] (8.45,4.55) -- (8.45,3.55);
+  \node[tinylabel,text=Navy,anchor=east] at (8.25,4.05) {evaluate};
+
+  \draw[feedback] (11.90,3.55) -- (11.90,4.55);
+  \node[tinylabel,text=Orange,anchor=west] at (12.10,4.05) {teaches the scorer};
+
+  % ---- Why start here ------------------------------------------------------
+  \node[card,draw=Good,fill=white,minimum width=17.20cm,minimum height=1.05cm]
+    (why) at (9.00,0.72) {};
+  \node[smallbody,font=\bfseries,text=Good] at (1.85,0.72) {Why first?};
+  \node[pill,draw=Good,fill=white,font=\fontsize{6.8}{8}\selectfont]
+    at (5.30,0.72) {heuristics remain candidates};
+  \node[pill,draw=Good,fill=white,font=\fontsize{6.8}{8}\selectfont]
+    at (9.90,0.72) {each MPS run becomes one label};
+  \node[pill,draw=Good,fill=white,font=\fontsize{6.8}{8}\selectfont]
+    at (14.60,0.72) {clear test: rank unseen layouts};
+\end{tikzpicture}
+
+% -----------------------------------------------------------------------------
+% Page 3: learned generator and single-vs-two-model choice
+% -----------------------------------------------------------------------------
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (18,10.125);
+
+  \node[title] at (0.35,9.72) {Later extension: let the model propose new layouts};
+  \node[subtitle,anchor=west] at (0.37,9.24)
+    {Only add this after the scorer can reliably recognize good and bad layouts.};
+
+  % ---- Pipeline row --------------------------------------------------------
+  \node[inputcard,minimum width=2.40cm,minimum height=1.30cm]
+    (inputs) at (1.40,7.15) {};
+  \node[body,font=\bfseries\fontsize{8.6}{10.4}\selectfont]
+    at ($(inputs.center)+(0,0.22)$) {Inputs};
+  \node[smallbody,font=\fontsize{7.0}{8.4}\selectfont]
+    at ($(inputs.center)+(0,-0.26)$) {molecule + hardware};
+
+  \node[modelcard,minimum width=3.60cm,minimum height=2.40cm]
+    (gen) at (5.60,7.15) {};
+  \node[font=\bfseries\fontsize{10.5}{12}\selectfont] at ($(gen.center)+(0,0.58)$)
+    {Layout proposer};
+  \node[font=\fontsize{7.9}{9.5}\selectfont,align=center] at ($(gen.center)+(0,-0.06)$)
+    {(generator / sampler)\\proposes $K$ orderings};
+  \node[font=\fontsize{7.5}{9}\selectfont,text=Muted] at ($(gen.center)+(0,-0.82)$)
+    {``What should we try?''};
+
+  \node[modelcard,minimum width=3.30cm,minimum height=2.40cm]
+    (score) at (10.20,7.15) {};
+  \node[font=\bfseries\fontsize{10.5}{12}\selectfont] at ($(score.center)+(0,0.58)$)
+    {Quality scorer};
+  \node[font=\fontsize{7.9}{9.5}\selectfont,align=center] at ($(score.center)+(0,-0.06)$)
+    {ranks the proposed\\orderings};
+  \node[font=\fontsize{7.5}{9}\selectfont,text=Muted] at ($(score.center)+(0,-0.82)$)
+    {``Which looks best?''};
+
+  \node[judgecard,minimum width=3.40cm,minimum height=2.40cm]
+    (mps2) at (15.20,7.15) {};
+  \node[body,font=\bfseries] at ($(mps2.center)+(0,0.56)$)
+    {MPS judge};
+  \node[smallbody,font=\fontsize{7.4}{8.9}\selectfont]
+    at ($(mps2.center)+(0,-0.06)$)
+    {tests only the\\top few candidates};
+  \node[tinylabel,text=Orange] at ($(mps2.center)+(0,-0.82)$)
+    {expensive but accurate};
+
+  \draw[flow] (inputs.east) -- (gen.west);
+  \draw[flow] (gen.east) -- (score.west);
+  \draw[flow] (score.east) -- (mps2.west);
+
+  % ---- One symmetric feedback bus -----------------------------------------
+  \draw[draw=Orange,densely dashed,line width=1.2pt]
+    (mps2.south) -- (15.20,5.15) -- (5.60,5.15);
+  \draw[feedback] (5.60,5.15) -- (gen.south);
+  \draw[feedback] (10.20,5.15) -- (score.south);
+  \node[tinylabel,text=Orange] at (12.90,4.88)
+    {measured energy updates proposer and scorer};
+
+  % ---- Architecture choice -------------------------------------------------
+  \node[card,minimum width=8.30cm,minimum height=2.75cm,anchor=north west]
+    (sep) at (0.40,4.35) {};
+  \node[body,font=\bfseries\fontsize{9.2}{11}\selectfont,anchor=north]
+    at ($(sep.north)+(0,-0.26)$)
+    {Option A: two models \textcolor{Good}{(recommended)}};
+  \node[pill,minimum width=2.20cm] (ga) at ($(sep.center)+(-1.90,0.32)$) {proposer};
+  \node[pill,minimum width=2.20cm] (sa) at ($(sep.center)+(1.90,0.32)$) {scorer};
+  \draw[flow] (ga.east)--(sa.west);
+  \node[smallbody,text=Muted,text width=7.4cm] at ($(sep.center)+(0,-0.92)$)
+    {Easy to debug and improve independently.\\Existing heuristic candidates can still be mixed in.};
+
+  \node[card,minimum width=8.30cm,minimum height=2.75cm,anchor=north east]
+    (joint) at (17.60,4.35) {};
+  \node[body,font=\bfseries\fontsize{9.2}{11}\selectfont,anchor=north]
+    at ($(joint.north)+(0,-0.26)$) {Option B: shared model, two heads};
+  \node[pill,minimum width=2.40cm] (enc) at ($(joint.center)+(-2.20,0.02)$) {shared encoder};
+  \node[pill,minimum width=1.90cm] (gb) at ($(joint.center)+(2.10,0.42)$) {proposals};
+  \node[pill,minimum width=1.90cm] (sb) at ($(joint.center)+(2.10,-0.38)$) {scores};
+  \coordinate (fork) at ($(joint.center)+(0.05,0.02)$);
+  \draw[flow,-] (enc.east) -- (fork);
+  \draw[flow] (fork) |- (gb.west);
+  \draw[flow] (fork) |- (sb.west);
+  \node[smallbody,text=Muted,text width=7.4cm] at ($(joint.center)+(0,-1.02)$)
+    {Potentially more efficient, but harder to train:\\a bad scorer can mislead the proposer.};
+
+  % ---- Bottom recommendation ----------------------------------------------
+  \node[outputcard,minimum width=17.20cm,minimum height=1.10cm]
+    (rec) at (9.00,0.68) {};
+  \node[smallbody,text=Ink] at (rec.center)
+    {\textbf{Practical plan:}\quad
+     (1) train and validate the scorer \quad
+     (2) compare against correlation-score and Fiedler baselines\\[-0.2ex]
+     (3) add a learned proposer only if it discovers better layouts.};
+\end{tikzpicture}
+
+\end{document}

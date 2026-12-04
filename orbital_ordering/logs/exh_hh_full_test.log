@@ -1,0 +1,21 @@
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/orbital_ordering/exhaustive.py:33: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(args.ckpt, map_location=dev)
+  4/6113 (1s)
+  404/6113 (58s)
+  804/6113 (140s)
+  1204/6113 (224s)
+  1604/6113 (336s)
+  2004/6113 (431s)
+  2404/6113 (531s)
+  2804/6113 (589s)
+  3204/6113 (709s)
+  3604/6113 (831s)
+  4004/6113 (951s)
+  4404/6113 (1074s)
+  4804/6113 (1140s)
+  5204/6113 (1198s)
+  5604/6113 (1256s)
+  6004/6113 (1315s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numpy/lib/_format_impl.py:393: UserWarning: metadata on a dtype is not saved to an npy/npz. Use another format (such as pickle) to store it.
+  d['descr'] = dtype_to_descr(array.dtype)
+saved runs/heavy-hex_full_s0/exhaustive_test.npz; 6113 geometries in 1331s; argmax inside the library for 0.7%

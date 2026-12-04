@@ -1,0 +1,111 @@
+360000 LUCJ evaluations in 10000 jobs: 2500 geometries, 4 bases, 4 model runs
+  200/10000 jobs (83s)
+  400/10000 jobs (139s)
+  600/10000 jobs (194s)
+  800/10000 jobs (249s)
+  1000/10000 jobs (304s)
+  1200/10000 jobs (359s)
+  1400/10000 jobs (416s)
+  1600/10000 jobs (475s)
+  1800/10000 jobs (533s)
+  2000/10000 jobs (592s)
+  2200/10000 jobs (644s)
+  2400/10000 jobs (699s)
+  2600/10000 jobs (753s)
+  2800/10000 jobs (804s)
+  3000/10000 jobs (854s)
+  3200/10000 jobs (910s)
+  3400/10000 jobs (964s)
+  3600/10000 jobs (1018s)
+  3800/10000 jobs (1075s)
+  4000/10000 jobs (1129s)
+  4200/10000 jobs (1182s)
+  4400/10000 jobs (1236s)
+  4600/10000 jobs (1289s)
+  4800/10000 jobs (1344s)
+  5000/10000 jobs (1399s)
+  5200/10000 jobs (1457s)
+  5400/10000 jobs (1518s)
+  5600/10000 jobs (1580s)
+  5800/10000 jobs (1640s)
+  6000/10000 jobs (1701s)
+  6200/10000 jobs (1760s)
+  6400/10000 jobs (1816s)
+  6600/10000 jobs (1867s)
+  6800/10000 jobs (1925s)
+  7000/10000 jobs (1981s)
+  7200/10000 jobs (2039s)
+  7400/10000 jobs (2096s)
+  7600/10000 jobs (2155s)
+  7800/10000 jobs (2212s)
+  8000/10000 jobs (2265s)
+  8200/10000 jobs (2321s)
+  8400/10000 jobs (2376s)
+  8600/10000 jobs (2434s)
+  8800/10000 jobs (2492s)
+  9000/10000 jobs (2548s)
+  9200/10000 jobs (2604s)
+  9400/10000 jobs (2660s)
+  9600/10000 jobs (2716s)
+  9800/10000 jobs (2772s)
+  10000/10000 jobs (2826s)
+
+method                                                  orig  robust
+heavy-hex | best_heuristic                             45.65   39.61
+heavy-hex | best_of_10_random                          42.22   37.75
+heavy-hex | best_of_125_random                         52.64   46.98
+heavy-hex | heavy-hex_factorized_s0:rerank_library     36.59   36.87
+heavy-hex | heavy-hex_factorized_s0:top1               39.55   39.56
+heavy-hex | heavy-hex_factorized_s0:top2               39.41   39.67
+heavy-hex | heavy-hex_factorized_s0:top3               39.79   39.89
+heavy-hex | heavy-hex_factorized_s0:top4               39.69   39.81
+heavy-hex | heavy-hex_factorized_s0:top5               39.88   39.89
+heavy-hex | heavy-hex_full_s0:rerank_library           46.65   46.63
+heavy-hex | heavy-hex_full_s0:top1                     48.71   48.86
+heavy-hex | heavy-hex_full_s0:top2                     48.97   49.31
+heavy-hex | heavy-hex_full_s0:top3                     49.05   49.12
+heavy-hex | heavy-hex_full_s0:top4                     48.71   48.90
+heavy-hex | heavy-hex_full_s0:top5                     48.72   48.93
+heavy-hex | identity                                   26.26   25.26
+heavy-hex | library_best                               54.64   48.22
+heavy-hex | random                                     23.79   23.86
+square | best_heuristic                                76.84   75.64
+square | best_of_10_random                             75.01   73.67
+square | best_of_125_random                            78.03   75.93
+square | identity                                      74.38   74.35
+square | library_best                                  78.55   76.36
+square | random                                        66.39   66.36
+square | square_factorized_s0:rerank_library           74.48   74.50
+square | square_factorized_s0:top1                     74.17   74.38
+square | square_factorized_s0:top2                     74.26   74.36
+square | square_factorized_s0:top3                     74.01   74.23
+square | square_factorized_s0:top4                     73.98   74.13
+square | square_factorized_s0:top5                     74.39   74.45
+square | square_full_s0:rerank_library                 74.80   74.77
+square | square_full_s0:top1                           74.54   74.64
+square | square_full_s0:top2                           74.64   74.58
+square | square_full_s0:top3                           74.64   74.68
+square | square_full_s0:top4                           74.69   74.72
+square | square_full_s0:top5                           74.86   74.84
+heavy-hex | heavy-hex_full_s0:best_of_top1             48.71       -
+heavy-hex | heavy-hex_full_s0:best_of_top2             51.24       -
+heavy-hex | heavy-hex_full_s0:best_of_top3             52.29       -
+heavy-hex | heavy-hex_full_s0:best_of_top4             52.89       -
+heavy-hex | heavy-hex_full_s0:best_of_top5             53.30       -
+square | square_full_s0:best_of_top1                   74.54       -
+square | square_full_s0:best_of_top2                   75.53       -
+square | square_full_s0:best_of_top3                   76.07       -
+square | square_full_s0:best_of_top4                   76.44       -
+square | square_full_s0:best_of_top5                   76.73       -
+heavy-hex | heavy-hex_factorized_s0:best_of_top1       39.55       -
+heavy-hex | heavy-hex_factorized_s0:best_of_top2       42.67       -
+heavy-hex | heavy-hex_factorized_s0:best_of_top3       44.51       -
+heavy-hex | heavy-hex_factorized_s0:best_of_top4       45.38       -
+heavy-hex | heavy-hex_factorized_s0:best_of_top5       46.10       -
+square | square_factorized_s0:best_of_top1             74.17       -
+square | square_factorized_s0:best_of_top2             75.27       -
+square | square_factorized_s0:best_of_top3             75.72       -
+square | square_factorized_s0:best_of_top4             76.04       -
+square | square_factorized_s0:best_of_top5             76.39       -
+
+saved rescore_test_full.json (2839s)

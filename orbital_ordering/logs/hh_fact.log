@@ -1,0 +1,23 @@
+loaded 157968 geometries in 9s; train 69745 val 12550 test 6113
+factorized scorer, 863,778 params
+ep  1 loss 5.5116 | val pick 27.40 regret 19.72 beats-id 65.6% pctile 0.758 rho 0.340 top1 2.9% (train 32s, val-pred 1s, metrics 1s)
+ep  2 loss 5.3576 | val pick 27.57 regret 19.56 beats-id 66.1% pctile 0.762 rho 0.325 top1 3.1% (train 31s, val-pred 1s, metrics 1s)
+ep  3 loss 5.3099 | val pick 27.52 regret 19.61 beats-id 66.5% pctile 0.761 rho 0.336 top1 3.2% (train 31s, val-pred 1s, metrics 1s)
+ep  4 loss 5.2847 | val pick 27.41 regret 19.71 beats-id 65.7% pctile 0.759 rho 0.335 top1 3.1% (train 31s, val-pred 1s, metrics 1s)
+ep  5 loss 5.2684 | val pick 27.99 regret 19.13 beats-id 67.0% pctile 0.768 rho 0.346 top1 3.2% (train 31s, val-pred 1s, metrics 2s)
+ep  6 loss 5.2559 | val pick 27.54 regret 19.58 beats-id 66.3% pctile 0.762 rho 0.338 top1 3.0% (train 31s, val-pred 1s, metrics 1s)
+ep  7 loss 5.2448 | val pick 27.22 regret 19.90 beats-id 66.3% pctile 0.756 rho 0.332 top1 2.9% (train 31s, val-pred 1s, metrics 1s)
+ep  8 loss 5.2353 | val pick 27.77 regret 19.36 beats-id 66.8% pctile 0.766 rho 0.332 top1 2.8% (train 31s, val-pred 1s, metrics 1s)
+ep  9 loss 5.2262 | val pick 27.67 regret 19.45 beats-id 66.9% pctile 0.763 rho 0.333 top1 3.0% (train 31s, val-pred 1s, metrics 1s)
+ep 10 loss 5.2174 | val pick 27.21 regret 19.91 beats-id 66.3% pctile 0.756 rho 0.332 top1 3.2% (train 31s, val-pred 1s, metrics 1s)
+ep 11 loss 5.2089 | val pick 27.12 regret 20.01 beats-id 66.1% pctile 0.756 rho 0.329 top1 2.8% (train 31s, val-pred 1s, metrics 1s)
+ep 12 loss 5.2006 | val pick 27.23 regret 19.89 beats-id 66.6% pctile 0.758 rho 0.326 top1 3.1% (train 30s, val-pred 1s, metrics 1s)
+ep 13 loss 5.1923 | val pick 27.16 regret 19.96 beats-id 66.6% pctile 0.757 rho 0.329 top1 2.9% (train 31s, val-pred 1s, metrics 1s)
+ep 14 loss 5.1840 | val pick 26.78 regret 20.35 beats-id 66.1% pctile 0.752 rho 0.324 top1 2.9% (train 30s, val-pred 1s, metrics 1s)
+ep 15 loss 5.1765 | val pick 26.75 regret 20.37 beats-id 65.8% pctile 0.750 rho 0.322 top1 2.8% (train 29s, val-pred 1s, metrics 1s)
+ep 16 loss 5.1694 | val pick 26.69 regret 20.43 beats-id 65.8% pctile 0.749 rho 0.323 top1 2.8% (train 29s, val-pred 1s, metrics 1s)
+ep 17 loss 5.1635 | val pick 26.59 regret 20.53 beats-id 65.6% pctile 0.747 rho 0.324 top1 2.8% (train 29s, val-pred 1s, metrics 1s)
+ep 18 loss 5.1589 | val pick 26.62 regret 20.50 beats-id 65.6% pctile 0.748 rho 0.321 top1 2.9% (train 28s, val-pred 1s, metrics 1s)
+ep 19 loss 5.1557 | val pick 26.65 regret 20.47 beats-id 65.6% pctile 0.749 rho 0.321 top1 2.9% (train 30s, val-pred 1s, metrics 1s)
+ep 20 loss 5.1540 | val pick 26.67 regret 20.45 beats-id 65.7% pctile 0.749 rho 0.320 top1 2.9% (train 31s, val-pred 1s, metrics 1s)
+best val regret 19.13; saved runs/heavy-hex_factorized_s0/best.pt

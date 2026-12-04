@@ -1,0 +1,14 @@
+{
+ "mode: |w_k w_l| on chain + w^2 on ab sites | heavy-hex": 0.20315770723567023,
+ "mode: w^2 on ab sites only | heavy-hex": 0.3291839011493822,
+ "mode: |w_k w_l| on chain only | heavy-hex": -0.13105141282133015,
+ "MO:   qmi on chain | heavy-hex": -0.0560039750248439,
+ "MO:   exchange on chain | heavy-hex": -0.0029203307520672007,
+ "MO:   t2_coupling on chain | heavy-hex": -0.06547653422833893,
+ "mode: |w_k w_l| on chain + w^2 on ab sites | square": -0.12205820036375228,
+ "mode: w^2 on ab sites only | square": 0.00574137963362271,
+ "mode: |w_k w_l| on chain only | square": -0.12214548215926349,
+ "MO:   qmi on chain | square": -0.04110335064594153,
+ "MO:   exchange on chain | square": 0.006038381489884312,
+ "MO:   t2_coupling on chain | square": -0.050396096225601414
+}

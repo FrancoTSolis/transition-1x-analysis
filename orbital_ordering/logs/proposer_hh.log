@@ -1,0 +1,41 @@
+distilling from heavy-hex_full_s0: 10000 train / 3000 val geometries
+ep  1 loss 9.9028 | val recall of scorer argmax @1 0.1% @5 0.9% @10 2.2% @50 8.0% (10s)
+ep  2 loss 8.2705 | val recall of scorer argmax @1 0.1% @5 2.6% @10 4.6% @50 20.9% (8s)
+ep  3 loss 7.4678 | val recall of scorer argmax @1 2.0% @5 5.5% @10 10.7% @50 26.9% (8s)
+ep  4 loss 6.9959 | val recall of scorer argmax @1 1.1% @5 7.1% @10 12.9% @50 29.1% (8s)
+ep  5 loss 6.6001 | val recall of scorer argmax @1 1.9% @5 9.3% @10 16.4% @50 28.3% (7s)
+ep  6 loss 6.2396 | val recall of scorer argmax @1 0.9% @5 8.1% @10 13.3% @50 27.6% (7s)
+ep  7 loss 5.9528 | val recall of scorer argmax @1 1.4% @5 8.2% @10 14.3% @50 28.7% (6s)
+ep  8 loss 5.6889 | val recall of scorer argmax @1 1.2% @5 7.3% @10 13.0% @50 28.0% (7s)
+ep  9 loss 5.4619 | val recall of scorer argmax @1 2.9% @5 9.3% @10 13.9% @50 27.7% (8s)
+ep 10 loss 5.2719 | val recall of scorer argmax @1 3.4% @5 10.4% @10 15.0% @50 25.5% (9s)
+ep 11 loss 5.1014 | val recall of scorer argmax @1 4.3% @5 8.5% @10 12.4% @50 26.0% (8s)
+ep 12 loss 4.9472 | val recall of scorer argmax @1 3.1% @5 8.2% @10 12.3% @50 24.6% (10s)
+ep 13 loss 4.8099 | val recall of scorer argmax @1 2.5% @5 7.9% @10 12.2% @50 23.7% (7s)
+ep 14 loss 4.6960 | val recall of scorer argmax @1 2.0% @5 7.4% @10 10.9% @50 24.4% (7s)
+ep 15 loss 4.5840 | val recall of scorer argmax @1 3.0% @5 8.2% @10 10.5% @50 24.0% (6s)
+ep 16 loss 4.4858 | val recall of scorer argmax @1 3.4% @5 7.9% @10 10.7% @50 24.4% (7s)
+ep 17 loss 4.4008 | val recall of scorer argmax @1 2.6% @5 7.2% @10 10.5% @50 24.8% (7s)
+ep 18 loss 4.3114 | val recall of scorer argmax @1 1.7% @5 6.9% @10 10.9% @50 22.9% (9s)
+ep 19 loss 4.2430 | val recall of scorer argmax @1 2.9% @5 7.3% @10 11.6% @50 24.8% (9s)
+ep 20 loss 4.1789 | val recall of scorer argmax @1 2.5% @5 7.1% @10 10.4% @50 24.3% (8s)
+ep 21 loss 4.1240 | val recall of scorer argmax @1 2.4% @5 7.1% @10 9.6% @50 25.1% (10s)
+ep 22 loss 4.0666 | val recall of scorer argmax @1 3.0% @5 7.1% @10 9.3% @50 24.0% (9s)
+ep 23 loss 4.0258 | val recall of scorer argmax @1 2.9% @5 7.3% @10 9.8% @50 23.6% (7s)
+ep 24 loss 3.9891 | val recall of scorer argmax @1 3.0% @5 7.1% @10 9.7% @50 23.5% (9s)
+ep 25 loss 3.9578 | val recall of scorer argmax @1 3.0% @5 7.3% @10 9.9% @50 23.1% (9s)
+ep 26 loss 3.9343 | val recall of scorer argmax @1 2.8% @5 6.8% @10 9.0% @50 23.6% (7s)
+ep 27 loss 3.9152 | val recall of scorer argmax @1 2.8% @5 6.9% @10 9.5% @50 23.3% (7s)
+ep 28 loss 3.9019 | val recall of scorer argmax @1 2.8% @5 7.0% @10 9.4% @50 23.2% (6s)
+ep 29 loss 3.8947 | val recall of scorer argmax @1 2.8% @5 6.9% @10 9.3% @50 23.0% (7s)
+ep 30 loss 3.8910 | val recall of scorer argmax @1 2.8% @5 6.9% @10 9.4% @50 23.0% (7s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/orbital_ordering/proposer.py:183: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ck = torch.load(teacher / "best.pt", map_location=dev)
+[val] proposer top- 1 ranked by scorer: gap to exhaustive argmax median 0.9811, in exhaustive top-10 12.7%
+[val] proposer top- 5 ranked by scorer: gap to exhaustive argmax median 0.5210, in exhaustive top-10 25.0%
+[val] proposer top-10 ranked by scorer: gap to exhaustive argmax median 0.4173, in exhaustive top-10 30.9%
+[val] proposer top-50 ranked by scorer: gap to exhaustive argmax median 0.1839, in exhaustive top-10 56.9%
+[test] proposer top- 1 ranked by scorer: gap to exhaustive argmax median 0.4613, in exhaustive top-10 13.0%
+[test] proposer top- 5 ranked by scorer: gap to exhaustive argmax median 0.2393, in exhaustive top-10 35.1%
+[test] proposer top-10 ranked by scorer: gap to exhaustive argmax median 0.1599, in exhaustive top-10 48.3%
+[test] proposer top-50 ranked by scorer: gap to exhaustive argmax median 0.0249, in exhaustive top-10 85.2%

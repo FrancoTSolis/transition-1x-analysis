@@ -78,3 +78,19 @@ ccsd_amplitudes/rl_runs/followups/**/*.npz
 ccsd_amplitudes/rl_runs/followups/**/*.pkl
 ccsd_amplitudes/rl_runs/followups/**/*TNKET*
 ccsd_amplitudes/rl_runs/followups/**/tnq_*/
+
+ccsd_amplitudes/avijit_simulator/conversation_reflection.txt
+
+# Orbital-ordering study: Brandon's raw sweep (42 GB, copy of
+# /global/cfs/cdirs/mp54/orbital_ordering/data), the consolidated file,
+# the venv, and model checkpoints / exhaustive-search arrays. Keep code,
+# logs, JSON results, figures and reports.
+orbital_ordering/data_raw/
+orbital_ordering/consolidated.h5
+orbital_ordering/.venv/
+orbital_ordering/runs*/**/*.pt
+orbital_ordering/runs*/**/*.npz
+orbital_ordering/name_index.json
+orbital_ordering/rsync_data.log
+orbital_ordering/noise_floor_raw.json
+orbital_ordering/rescore_*.json

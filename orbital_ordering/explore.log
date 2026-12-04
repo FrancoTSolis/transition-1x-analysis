@@ -1,0 +1,39 @@
+157968 geometries; split counts train/val/test = [139305, 12550, 6113]
+
+=== 1. summary statistics (compare with Brandon's table) ===
+[heavy-hex] best  49.3 | worst  -36.1 | spread  85.4 | identity  23.3 | best heuristic  40.9 | best of 125 random  47.4 | a random  16.2 | scores<0 15.6%
+[square] best  80.2 | worst   42.2 | spread  38.1 | identity  72.9 | best heuristic  77.9 | best of 125 random  79.7 | a random  67.8 | scores<0  0.1%
+
+=== 2. within-geometry Spearman(pct, score) over the 400 orderings ===
+    (median over geometries; mode space = where the mask acts)
+    score                                             heavy-hex     square
+    mode: |w_k w_l| on chain + w^2 on ab sites            0.203     -0.122
+    mode: w^2 on ab sites only                            0.329      0.006
+    mode: |w_k w_l| on chain only                        -0.131     -0.122
+    MO:   qmi on chain                                   -0.056     -0.041
+    MO:   exchange on chain                              -0.003      0.006
+    MO:   t2_coupling on chain                           -0.065     -0.050
+
+=== 3. pick ONE ordering per geometry, held-out formulas (val+test) ===
+    numbers: mean pct_ccsd of the pick | mean regret vs library best | % geometries where pick beats identity
+  [heavy-hex]
+    identity                                       21.4 |  28.1 |   0.0%
+    a random library ordering                      16.8 |  32.7 |  39.0%
+    best heuristic (oracle, 23 LUCJ calls)         40.6 |   9.0 |  87.1%
+    mode-space score, top of library (0 calls)     27.7 |  21.9 |  61.1%
+    library best (oracle, 400 calls)               49.6 |   0.0 |  99.0%
+  [square]
+    identity                                       71.9 |   7.2 |   0.0%
+    a random library ordering                      65.8 |  13.3 |  24.2%
+    best heuristic (oracle, 23 LUCJ calls)         76.6 |   2.5 |  77.8%
+    mode-space score, top of library (0 calls)     62.8 |  16.3 |  12.4%
+    library best (oracle, 400 calls)               79.0 |   0.0 |  98.5%
+
+=== 4. Jastrow-mode degeneracy ===
+    sigma_1 vs sigma_2       relative gap: median 0.382, <0.05 in 11.0%, <0.01 in  2.3%
+    sigma_2 vs sigma_3       relative gap: median 0.352, <0.05 in  9.5%, <0.01 in  0.9%
+    sigma_3 vs sigma_4       relative gap: median 0.078, <0.05 in 35.3%, <0.01 in  7.6%
+    outer |lam0| vs |lam1|   relative gap: median 0.236, <0.05 in  2.8%, <0.01 in  0.1%
+    sigma_3/sigma_1 median 0.123 (how many modes matter: two large, two small)
+
+    heavy-hex library-best orderings: both ab sites hold one of the 4 largest-|w| modes in 44.3% (identity: 0.0%)
