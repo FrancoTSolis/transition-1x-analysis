@@ -1,0 +1,31 @@
+{
+ "name": "C2H4O_rxn0724_TS",
+ "norb": 16,
+ "nelec": [
+  9,
+  9
+ ],
+ "qubits": 32,
+ "lucj": {
+  "cx": 1396,
+  "depth_cx": 106,
+  "n_ops": 9868,
+  "t_transpile": 0.21956086158752441
+ },
+ "trotter": {
+  "0.001": {
+   "cx": 74080,
+   "depth_cx": 6532,
+   "n_ops": 307932,
+   "t_transpile": 6.797224283218384,
+   "df_rank": 50
+  },
+  "1e-06": {
+   "cx": 162498,
+   "depth_cx": 14422,
+   "n_ops": 675799,
+   "t_transpile": 15.154133558273315,
+   "df_rank": 111
+  }
+ }
+}

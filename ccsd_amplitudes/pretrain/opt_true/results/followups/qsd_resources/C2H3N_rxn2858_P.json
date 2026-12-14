@@ -1,0 +1,31 @@
+{
+ "name": "C2H3N_rxn2858_P",
+ "norb": 15,
+ "nelec": [
+  8,
+  8
+ ],
+ "qubits": 30,
+ "lucj": {
+  "cx": 1236,
+  "depth_cx": 100,
+  "n_ops": 8678,
+  "t_transpile": 0.8471455574035645
+ },
+ "trotter": {
+  "0.001": {
+   "cx": 65984,
+   "depth_cx": 6048,
+   "n_ops": 274030,
+   "t_transpile": 6.36370849609375,
+   "df_rank": 51
+  },
+  "1e-06": {
+   "cx": 107978,
+   "depth_cx": 10224,
+   "n_ops": 457520,
+   "t_transpile": 11.054430484771729,
+   "df_rank": 88
+  }
+ }
+}

@@ -1,0 +1,377 @@
+{
+ "per_molecule": {
+  "C4H5NO_rxn1667_TS": {
+   "k2ft": {
+    "E": -280.09434523850194,
+    "corr_frac": 0.6019258824819848,
+    "t": 312.6889090538025,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn1111_TS": {
+   "k2ft": {
+    "E": -280.1804644606555,
+    "corr_frac": 0.6349700380520376,
+    "t": 325.04542660713196,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn0158_P": {
+   "k2ft": {
+    "E": -280.30152498703853,
+    "corr_frac": 0.6739583318249696,
+    "t": 296.81579995155334,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn0708_R": {
+   "k2ft": {
+    "E": -280.3338699284509,
+    "corr_frac": 0.6923461306262194,
+    "t": 303.2362356185913,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn3871_R": {
+   "k2ft": {
+    "E": -280.3149099736227,
+    "corr_frac": 0.6660857078909829,
+    "t": 290.58973598480225,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn1671_TS": {
+   "k2ft": {
+    "E": -280.1697997213246,
+    "corr_frac": 0.6342137287790837,
+    "t": 283.054345369339,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn4472_P": {
+   "k2ft": {
+    "E": -276.42456304959893,
+    "corr_frac": 0.7191086201447586,
+    "t": 310.2628319263458,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn4065_R": {
+   "k2ft": {
+    "E": -276.54569205846695,
+    "corr_frac": 0.6520712026691349,
+    "t": 321.84076595306396,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn0730_TS": {
+   "k2ft": {
+    "E": -276.3456071399883,
+    "corr_frac": 0.5877747256258661,
+    "t": 315.45474791526794,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn0062_TS": {
+   "k2ft": {
+    "E": -276.43968776854894,
+    "corr_frac": 0.6133468987636642,
+    "t": 320.6990542411804,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn1381_TS": {
+   "k2ft": {
+    "E": -276.35117949726305,
+    "corr_frac": 0.6062429750121177,
+    "t": 321.85301756858826,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn2264_R": {
+   "k2ft": {
+    "E": -276.5629019339276,
+    "corr_frac": 0.648386923145477,
+    "t": 303.7577791213989,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C3H5NO2_rxn3108_TS": {
+   "k2ft": {
+    "E": -316.5793057239948,
+    "corr_frac": 0.6522925422897042,
+    "t": 300.72730469703674,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C3H5NO2_rxn1086_R": {
+   "k2ft": {
+    "E": -316.7533667457375,
+    "corr_frac": 0.7252401543566085,
+    "t": 307.8636019229889,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C3H5NO2_rxn1277_P": {
+   "k2ft": {
+    "E": -316.69697583836194,
+    "corr_frac": 0.711497471178865,
+    "t": 304.4245264530182,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C3H5NO2_rxn0346_TS": {
+   "k2ft": {
+    "E": -316.52829054612505,
+    "corr_frac": 0.6320108115845889,
+    "t": 347.2912709712982,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C3H5NO2_rxn1320_TS": {
+   "k2ft": {
+    "E": -316.5271377324189,
+    "corr_frac": 0.6033070889862847,
+    "t": 303.8168144226074,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C3H5NO2_rxn1092_TS": {
+   "k2ft": {
+    "E": -316.5880668128417,
+    "corr_frac": 0.6429432952791886,
+    "t": 302.11662220954895,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C5H5N_rxn3303_P": {
+   "k2ft": {
+    "E": -243.83319681106192,
+    "corr_frac": 0.7335881295838099,
+    "t": 313.7459135055542,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C5H5N_rxn2354_P": {
+   "k2ft": {
+    "E": -243.7860698629241,
+    "corr_frac": 0.6746824006053725,
+    "t": 311.7480022907257,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C5H5N_rxn2349_R": {
+   "k2ft": {
+    "E": -243.8991700958877,
+    "corr_frac": 0.632845858416426,
+    "t": 315.4102957248688,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C5H5N_rxn0196_R": {
+   "k2ft": {
+    "E": -243.91367673280644,
+    "corr_frac": 0.7580246716824891,
+    "t": 320.2659287452698,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C5H5N_rxn2039_P": {
+   "k2ft": {
+    "E": -243.6386655617023,
+    "corr_frac": 0.6950894031379641,
+    "t": 321.9188802242279,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C5H5N_rxn3306_TS": {
+   "k2ft": {
+    "E": -243.6756892458947,
+    "corr_frac": 0.6751364503858467,
+    "t": 329.86095452308655,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  }
+ },
+ "meta": {
+  "C4H5NO_rxn1667_TS": {
+   "resid": {
+    "k2ft": 0.43051320944345384
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn1111_TS": {
+   "resid": {
+    "k2ft": 0.39285123119718873
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn0158_P": {
+   "resid": {
+    "k2ft": 0.3688637812847327
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn0708_R": {
+   "resid": {
+    "k2ft": 0.3651309898063535
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn3871_R": {
+   "resid": {
+    "k2ft": 0.3911238676570488
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn1671_TS": {
+   "resid": {
+    "k2ft": 0.4009180094007956
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn4472_P": {
+   "resid": {
+    "k2ft": 0.3392258412414279
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn4065_R": {
+   "resid": {
+    "k2ft": 0.3973557431072918
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn0730_TS": {
+   "resid": {
+    "k2ft": 0.39230496928538855
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn0062_TS": {
+   "resid": {
+    "k2ft": 0.41596627071156245
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn1381_TS": {
+   "resid": {
+    "k2ft": 0.4155099494907236
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn2264_R": {
+   "resid": {
+    "k2ft": 0.40035874447433517
+   },
+   "norb": 29
+  },
+  "C3H5NO2_rxn3108_TS": {
+   "resid": {
+    "k2ft": 0.38738397720307366
+   },
+   "norb": 29
+  },
+  "C3H5NO2_rxn1086_R": {
+   "resid": {
+    "k2ft": 0.35499662130877363
+   },
+   "norb": 29
+  },
+  "C3H5NO2_rxn1277_P": {
+   "resid": {
+    "k2ft": 0.350821009964375
+   },
+   "norb": 29
+  },
+  "C3H5NO2_rxn0346_TS": {
+   "resid": {
+    "k2ft": 0.37548747730813953
+   },
+   "norb": 29
+  },
+  "C3H5NO2_rxn1320_TS": {
+   "resid": {
+    "k2ft": 0.35678397342866325
+   },
+   "norb": 29
+  },
+  "C3H5NO2_rxn1092_TS": {
+   "resid": {
+    "k2ft": 0.43901408852899687
+   },
+   "norb": 29
+  },
+  "C5H5N_rxn3303_P": {
+   "resid": {
+    "k2ft": 0.35503984591208027
+   },
+   "norb": 29
+  },
+  "C5H5N_rxn2354_P": {
+   "resid": {
+    "k2ft": 0.3678857474742825
+   },
+   "norb": 29
+  },
+  "C5H5N_rxn2349_R": {
+   "resid": {
+    "k2ft": 0.4119039353588961
+   },
+   "norb": 29
+  },
+  "C5H5N_rxn0196_R": {
+   "resid": {
+    "k2ft": 0.33162505123576264
+   },
+   "norb": 29
+  },
+  "C5H5N_rxn2039_P": {
+   "resid": {
+    "k2ft": 0.380193256458646
+   },
+   "norb": 29
+  },
+  "C5H5N_rxn3306_TS": {
+   "resid": {
+    "k2ft": 0.3624241073509063
+   },
+   "norb": 29
+  }
+ },
+ "args": {
+  "dump": [
+   "rl_runs/k2ft_v1_eval/n29test_k2.pkl"
+  ],
+  "queue_root": "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/rl_queue/k2ft_tn256",
+  "out": "pretrain/opt_true/results/followups/k2ft/energy_n29test_k2ft_v1chi256.json",
+  "skip_keys": [],
+  "only_names": null,
+  "kind": "tn"
+ },
+ "wall_s": 3470.107480287552
+}

@@ -1,0 +1,21 @@
+{
+ "policy": "rl_runs/grpo_n29_tn/policy_last.pt",
+ "train": [
+  "runs_ot/sft_teacher/train_n1516_clean.txt"
+ ],
+ "queue_root": "rl_queue/k2ft_v1",
+ "out": "rl_runs/k2ft_v1",
+ "lam": 0.005,
+ "lr": 3e-05,
+ "zhead_lr": 0.001,
+ "batch": 6,
+ "steps": 100,
+ "save_every": 10,
+ "max_grad_norm": 1.0,
+ "device": "cuda",
+ "seed": 0,
+ "objective": "krylov2",
+ "init": "runs_ot/slotall_T4/best.pt",
+ "prefix_T": 3,
+ "base_policy": "rl_runs/grpo_n29_tn/policy_last.pt"
+}

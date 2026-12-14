@@ -266,6 +266,10 @@ def worker(root, worker_id, max_norb, factory, kinds=("exact",), poll=1.0, max_i
     _dirs(root)
     mine = root / "claimed" / worker_id
     mine.mkdir(parents=True, exist_ok=True)
+    # a restarted worker id means its previous process is gone: hand its unfinished claims back, or the driver
+    # waits for them while this id's fresh heartbeat keeps them from looking stale
+    for f in mine.glob("*.pkl"):
+        f.rename(root / "pending" / f.name)
     cache = EngineCache(factory, max_items=max_items)
     host = socket.gethostname().split(".")[0]
     n_done, last_work = 0, time.time()
@@ -332,15 +336,21 @@ def worker(root, worker_id, max_norb, factory, kinds=("exact",), poll=1.0, max_i
             if t.get("kind") == "grad":
                 n = Z.shape[-1]
                 args_g = (list(W @ Vh), Z[:, np.arange(n - 1), np.arange(1, n)], np.diagonal(Z, axis1=1, axis2=2))
+                fn = eng.krylov2_grad_u if t.get("objective") == "krylov2" else eng.energy_grad_u
                 try:
-                    out, M, gJaa, gJab = eng.energy_grad_u(*args_g)
+                    res = fn(*args_g)
                 except (MemoryError, RuntimeError) as e:
                     if not _is_oom(e):
                         raise
                     while cache._evict(keep=t["name"]):        # make room next to this engine, then retry once
                         pass
-                    out, M, gJaa, gJab = eng.energy_grad_u(*args_g)
-                extra = {"M": np.stack(M), "gJaa": gJaa, "gJab": gJab}
+                    res = fn(*args_g)
+                if len(res) == 5:                              # krylov2: (E2, E1, M, gJaa, gJab)
+                    out, e1, M, gJaa, gJab = res
+                    extra = {"M": np.stack(M), "gJaa": gJaa, "gJab": gJab, "E1": float(e1)}
+                else:
+                    out, M, gJaa, gJab = res
+                    extra = {"M": np.stack(M), "gJaa": gJaa, "gJab": gJab}
             else:
                 out = eng.energy(W @ Vh, Z, t1=t.get("t1"))
             if isinstance(out, tuple):                 # TN engines return (E, info)

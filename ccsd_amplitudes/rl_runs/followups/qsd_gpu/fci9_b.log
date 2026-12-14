@@ -1,0 +1,74 @@
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 36 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H4O_rxn0724_TS] 8 LUCJ states in 70s
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:259: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2H4O_rxn0724_TS] H tables in 35s (dim 11440)
+[C2H4O_rxn0724_TS]   hf           E -150.687986  E0 -150.91725151  F 0.83125  (144s)
+[C2H4O_rxn0724_TS]   pre4         E -150.781385  E0 -150.91725151  F 0.89538  (145s)
+[C2H4O_rxn0724_TS]   rl4L         E -150.834812  E0 -150.91725151  F 0.94001  (145s)
+[C2H4O_rxn0724_TS]   rl4n29f      E -150.834260  E0 -150.91725151  F 0.93774  (145s)
+[C2H4O_rxn0724_TS]   label        E -150.806072  E0 -150.91725151  F 0.90535  (145s)
+[C2H4O_rxn0724_TS]   truncated    E -150.714379  E0 -150.91725151  F 0.88189  (145s)
+[C2H4O_rxn0724_TS]   cdf_lin      E -149.965745  E0 -150.91725151  F 0.28845  (145s)
+[C2H4O_rxn0724_TS]   gft          E -150.844355  E0 -150.91725151  F 0.94726  (145s)
+[C2H4O_rxn0724_TS]   opt_rl4n29f  E -150.879912  E0 -150.91725151  F 0.96992  (145s)
+[C2H4O_rxn0724_TS] E_FCI -150.91725151  spread over starts 0.00e+00 mHa
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 36 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H4O_rxn0724_P] 8 LUCJ states in 488s
+[C2H4O_rxn0724_P] H tables in 1112s (dim 11440)
+[C2H4O_rxn0724_P]   hf           E -150.790203  E0 -151.01019976  F 0.85708  (144s)
+[C2H4O_rxn0724_P]   pre4         E -150.878679  E0 -151.01019976  F 0.90595  (145s)
+[C2H4O_rxn0724_P]   rl4L         E -150.929998  E0 -151.01019976  F 0.94189  (145s)
+[C2H4O_rxn0724_P]   rl4n29f      E -150.932956  E0 -151.01019976  F 0.94786  (145s)
+[C2H4O_rxn0724_P]   label        E -150.932903  E0 -151.01019976  F 0.93879  (145s)
+[C2H4O_rxn0724_P]   truncated    E -150.820021  E0 -151.01019976  F 0.88680  (145s)
+[C2H4O_rxn0724_P]   cdf_lin      E -149.951697  E0 -151.01019976  F 0.36541  (145s)
+[C2H4O_rxn0724_P]   gft          E -150.940255  E0 -151.01019976  F 0.94905  (145s)
+[C2H4O_rxn0724_P]   opt_rl4n29f  E -150.971506  E0 -151.01019976  F 0.97225  (145s)
+[C2H4O_rxn0724_P] E_FCI -151.01019976  spread over starts 0.00e+00 mHa
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 36 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H4O_rxn2507_TS] 8 LUCJ states in 41s
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2H4O_rxn2507_TS] H tables in 1s (dim 11440)
+[C2H4O_rxn2507_TS]   hf           E -150.759791  E0 -150.99869543  F 0.83818  (144s)
+[C2H4O_rxn2507_TS]   pre4         E -150.906759  E0 -150.99869543  F 0.92281  (145s)
+[C2H4O_rxn2507_TS]   rl4L         E -150.913402  E0 -150.99869543  F 0.93219  (145s)
+[C2H4O_rxn2507_TS]   rl4n29f      E -150.917564  E0 -150.99869543  F 0.93570  (145s)
+[C2H4O_rxn2507_TS]   label        E -150.872388  E0 -150.99869543  F 0.88895  (145s)
+[C2H4O_rxn2507_TS]   truncated    E -150.792838  E0 -150.99869543  F 0.87099  (145s)
+[C2H4O_rxn2507_TS]   cdf_lin      E -149.476408  E0 -150.99869543  F 0.12860  (145s)
+[C2H4O_rxn2507_TS]   gft          E -150.926601  E0 -150.99869543  F 0.94288  (145s)
+[C2H4O_rxn2507_TS]   opt_rl4n29f  E -150.954435  E0 -150.99869543  F 0.96612  (145s)
+[C2H4O_rxn2507_TS] E_FCI -150.99869543  spread over starts 1.14e-10 mHa
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 36 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H4O_rxn2507_P] 8 LUCJ states in 11s
+[C2H4O_rxn2507_P] H tables in 0s (dim 11440)
+[C2H4O_rxn2507_P]   hf           E -150.914064  E0 -151.11574970  F 0.87557  (144s)
+[C2H4O_rxn2507_P]   pre4         E -151.031472  E0 -151.11574970  F 0.93213  (145s)
+[C2H4O_rxn2507_P]   rl4L         E -151.052462  E0 -151.11574970  F 0.94547  (145s)
+[C2H4O_rxn2507_P]   rl4n29f      E -151.057702  E0 -151.11574970  F 0.95294  (145s)
+[C2H4O_rxn2507_P]   label        E -151.051370  E0 -151.11574970  F 0.94582  (145s)
+[C2H4O_rxn2507_P]   truncated    E -150.950163  E0 -151.11574970  F 0.90848  (145s)
+[C2H4O_rxn2507_P]   cdf_lin      E -149.891025  E0 -151.11574970  F 0.33495  (145s)
+[C2H4O_rxn2507_P]   gft          E -151.059425  E0 -151.11574970  F 0.95235  (145s)
+[C2H4O_rxn2507_P]   opt_rl4n29f  E -151.085009  E0 -151.11574970  F 0.97839  (145s)
+[C2H4O_rxn2507_P] E_FCI -151.11574970  spread over starts 0.00e+00 mHa
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 100 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H3N_rxn2858_TS] 8 LUCJ states in 11s
+[C2H3N_rxn2858_TS] H tables in 0s (dim 6435)
+[C2H3N_rxn2858_TS]   hf           E -129.982218  E0 -130.25897199  F 0.77669  (37s)
+[C2H3N_rxn2858_TS]   pre4         E -130.146825  E0 -130.25897199  F 0.90068  (38s)
+[C2H3N_rxn2858_TS]   rl4L         E -130.164464  E0 -130.25897199  F 0.91819  (38s)
+[C2H3N_rxn2858_TS]   rl4n29f      E -130.167516  E0 -130.25897199  F 0.92556  (38s)
+[C2H3N_rxn2858_TS]   label        E -130.131772  E0 -130.25897199  F 0.88933  (38s)
+[C2H3N_rxn2858_TS]   truncated    E -130.049201  E0 -130.25897199  F 0.85673  (38s)
+[C2H3N_rxn2858_TS]   cdf_lin      E -129.728799  E0 -130.25897199  F 0.51942  (38s)
+[C2H3N_rxn2858_TS]   gft          E -130.172865  E0 -130.25897199  F 0.93119  (38s)
+[C2H3N_rxn2858_TS]   opt_rl4n29f  E -130.216144  E0 -130.25897199  F 0.96463  (38s)
+[C2H3N_rxn2858_TS] E_FCI -130.25897199  spread over starts 0.00e+00 mHa

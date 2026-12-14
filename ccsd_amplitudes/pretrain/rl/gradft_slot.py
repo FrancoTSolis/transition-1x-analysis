@@ -67,6 +67,8 @@ def main():
     ap.add_argument("--max-grad-norm", type=float, default=1.0)
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--objective", default="energy", choices=["energy", "krylov2"],
+                    help="variational energy, or the two-vector Krylov energy (lowest Ritz value on {psi, H psi})")
     a = ap.parse_args()
     torch.manual_seed(a.seed)
     rng = np.random.default_rng(a.seed)
@@ -102,11 +104,11 @@ def main():
             U, Z = realize(m, to_flat(dK.double(), dZ.double(), m.fi))
             held.append((m, U, Z))
             tasks.append({"name": m.name, "U": U.detach().cpu().numpy(), "Z": Z.detach().cpu().numpy(), "t1": m.t1,
-                          "norb": m.n, "nelec": (m.no, m.no), "kind": "grad"})
+                          "norb": m.n, "nelec": (m.no, m.no), "kind": "grad", "objective": a.objective})
         ids = RQ.submit(ROOT / a.queue_root, tasks)
         res = RQ.collect(ROOT / a.queue_root, ids, stale_s=1800.0)
         t_wait = time.time() - t0
-        loss, rec = 0.0, {}
+        loss, rec, rec1 = 0.0, {}, {}
         for (m, U, Z), tid in zip(held, ids):
             E, info = res[tid]
             if not np.isfinite(E) or "M" not in info:
@@ -115,6 +117,8 @@ def main():
             w = 1.0 / (m.e_hf - m.e_ccsd)
             loss = loss + w * surrogate(U, Z, info, dev) / len(held)
             rec[m.name] = round(100.0 * w * (m.e_hf - E), 3)
+            if "E1" in info:
+                rec1[m.name] = round(100.0 * w * (m.e_hf - info["E1"]), 3)
         if not rec:
             continue
         opt.zero_grad(set_to_none=True)
@@ -123,6 +127,8 @@ def main():
         opt.step()
         r = dict(step=step, corr_mean=float(np.mean(list(rec.values()))), per_mol=rec, grad_norm=gn,
                  t_wait=t_wait, t_step=time.time() - t0, time=time.time())
+        if rec1:
+            r.update(corr1_mean=float(np.mean(list(rec1.values()))), per_mol_e1=rec1)
         log.write(json.dumps(r) + "\n")
         log.flush()
         print(f"step {step:3d}  batch corr {r['corr_mean']:.2f}%  grad {gn:.3e}  wait {t_wait:.0f}s", flush=True)

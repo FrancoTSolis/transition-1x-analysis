@@ -1,0 +1,96 @@
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C3H4_rxn2391_TS] ref 1: LUCJ energy -112.595810 (in its own basis -112.595810, diff -7.0e-11)
+[C3H4_rxn2391_TS] ref 2: LUCJ energy -113.809171 (in its own basis -113.809171, diff -8.3e-09)
+[C3H4_rxn2391_TS] ref 3: LUCJ energy -112.634899 (in its own basis -112.634899, diff -2.8e-08)
+[C3H4_rxn2391_TS]   pre4         single -114.372517  NOQE2 -114.372519  NOQE3 -114.372601  NOQE4 -114.372669
+[C3H4_rxn2391_TS]   rl4n29f      single -114.383707  NOQE2 -114.383713  NOQE3 -114.383908  NOQE4 -114.383956
+[C3H4_rxn2391_TS]   label        single -114.365499  NOQE2 -114.365562  NOQE3 -114.365624  NOQE4 -114.365636
+[C3H4_rxn2391_TS]   truncated    single -114.250545  NOQE2 -114.250775  NOQE3 -114.252371  NOQE4 -114.252386
+[C3H4_rxn2391_TS]   cdf_lin      single -113.045132  NOQE2 -113.045596  NOQE3 -113.810315  NOQE4 -113.810381
+[C3H4_rxn2391_TS]   gft          single -114.381591  NOQE2 -114.381597  NOQE3 -114.381733  NOQE4 -114.381792
+[C3H4_rxn2391_TS]   opt_rl4n29f  single -114.418800  NOQE2 -114.418800  NOQE3 -114.418986  NOQE4 -114.418993
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 36 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H4O_rxn0724_TS] ref 1: LUCJ energy -150.702903 (in its own basis -150.702903, diff +2.6e-09)
+[C2H4O_rxn0724_TS] ref 2: LUCJ energy -149.893068 (in its own basis -149.893068, diff +3.2e-09)
+[C2H4O_rxn0724_TS] ref 3: LUCJ energy -149.561745 (in its own basis -149.561745, diff -7.8e-09)
+[C2H4O_rxn0724_TS]   pre4         single -150.781385  NOQE2 -150.803004  NOQE3 -150.803350  NOQE4 -150.803433
+[C2H4O_rxn0724_TS]   rl4n29f      single -150.834260  NOQE2 -150.838190  NOQE3 -150.838250  NOQE4 -150.838263
+[C2H4O_rxn0724_TS]   label        single -150.806072  NOQE2 -150.817947  NOQE3 -150.817997  NOQE4 -150.818025
+[C2H4O_rxn0724_TS]   truncated    single -150.714379  NOQE2 -150.764338  NOQE3 -150.764454  NOQE4 -150.764558
+[C2H4O_rxn0724_TS]   cdf_lin      single -149.965745  NOQE2 -150.709239  NOQE3 -150.711989  NOQE4 -150.712054
+[C2H4O_rxn0724_TS]   gft          single -150.844355  NOQE2 -150.846583  NOQE3 -150.846659  NOQE4 -150.846684
+[C2H4O_rxn0724_TS]   opt_rl4n29f  single -150.879912  NOQE2 -150.879979  NOQE3 -150.879997  NOQE4 -150.880038
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/numba/cuda/dispatcher.py:537: NumbaPerformanceWarning: Grid size 100 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[C2H3N_rxn2858_TS] ref 1: LUCJ energy -129.587918 (in its own basis -129.587918, diff +1.9e-08)
+[C2H3N_rxn2858_TS] ref 2: LUCJ energy -129.497714 (in its own basis -129.497714, diff +1.4e-08)
+[C2H3N_rxn2858_TS] ref 3: LUCJ energy -128.834752 (in its own basis -128.834752, diff -1.4e-08)
+[C2H3N_rxn2858_TS]   pre4         single -130.146825  NOQE2 -130.147954  NOQE3 -130.148592  NOQE4 -130.148910
+[C2H3N_rxn2858_TS]   rl4n29f      single -130.167516  NOQE2 -130.169510  NOQE3 -130.169799  NOQE4 -130.169809
+[C2H3N_rxn2858_TS]   label        single -130.131772  NOQE2 -130.133175  NOQE3 -130.133203  NOQE4 -130.133997
+[C2H3N_rxn2858_TS]   truncated    single -130.049201  NOQE2 -130.060768  NOQE3 -130.062155  NOQE4 -130.064562
+[C2H3N_rxn2858_TS]   cdf_lin      single -129.728799  NOQE2 -129.785466  NOQE3 -129.826847  NOQE4 -129.829013
+[C2H3N_rxn2858_TS]   gft          single -130.172865  NOQE2 -130.174146  NOQE3 -130.174391  NOQE4 -130.174393
+[C2H3N_rxn2858_TS]   opt_rl4n29f  single -130.216144  NOQE2 -130.216152  NOQE3 -130.216232  NOQE4 -130.216261
+[C2H4O_rxn2507_TS] ref 1: LUCJ energy -150.165508 (in its own basis -150.165508, diff +1.9e-08)
+[C2H4O_rxn2507_TS] ref 2: LUCJ energy -150.330401 (in its own basis -150.330401, diff -3.8e-09)
+[C2H4O_rxn2507_TS] ref 3: LUCJ energy -149.538956 (in its own basis -149.538956, diff -1.6e-08)
+[C2H4O_rxn2507_TS]   pre4         single -150.906759  NOQE2 -150.908228  NOQE3 -150.908644  NOQE4 -150.908644
+[C2H4O_rxn2507_TS]   rl4n29f      single -150.917564  NOQE2 -150.918363  NOQE3 -150.919736  NOQE4 -150.919742
+[C2H4O_rxn2507_TS]   label        single -150.872388  NOQE2 -150.873869  NOQE3 -150.873872  NOQE4 -150.874025
+[C2H4O_rxn2507_TS]   truncated    single -150.792838  NOQE2 -150.802238  NOQE3 -150.803803  NOQE4 -150.804053
+[C2H4O_rxn2507_TS]   cdf_lin      single -149.476408  NOQE2 -150.168039  NOQE3 -150.359895  NOQE4 -150.360795
+[C2H4O_rxn2507_TS]   gft          single -150.926601  NOQE2 -150.927467  NOQE3 -150.928058  NOQE4 -150.928058
+[C2H4O_rxn2507_TS]   opt_rl4n29f  single -150.954435  NOQE2 -150.954467  NOQE3 -150.954702  NOQE4 -150.954703
+[C3H4_rxn2391_P] ref 1: LUCJ energy -114.275181 (in its own basis -114.275181, diff -1.0e-08)
+[C3H4_rxn2391_P] ref 2: LUCJ energy -114.290096 (in its own basis -114.290096, diff -1.6e-08)
+[C3H4_rxn2391_P] ref 3: LUCJ energy -113.412104 (in its own basis -113.412104, diff +5.4e-09)
+[C3H4_rxn2391_P]   pre4         single -114.576884  NOQE2 -114.576923  NOQE3 -114.577539  NOQE4 -114.578148
+[C3H4_rxn2391_P]   rl4n29f      single -114.589195  NOQE2 -114.589635  NOQE3 -114.590528  NOQE4 -114.591435
+[C3H4_rxn2391_P]   label        single -114.581834  NOQE2 -114.583626  NOQE3 -114.584750  NOQE4 -114.585508
+[C3H4_rxn2391_P]   truncated    single -114.457028  NOQE2 -114.457299  NOQE3 -114.457378  NOQE4 -114.463227
+[C3H4_rxn2391_P]   cdf_lin      single -114.005345  NOQE2 -114.351359  NOQE3 -114.402618  NOQE4 -114.418987
+[C3H4_rxn2391_P]   gft          single -114.591647  NOQE2 -114.592493  NOQE3 -114.593557  NOQE4 -114.594011
+[C3H4_rxn2391_P]   opt_rl4n29f  single -114.620759  NOQE2 -114.620762  NOQE3 -114.620772  NOQE4 -114.620774
+[C3H4_rxn2391_R] ref 1: LUCJ energy -114.318358 (in its own basis -114.318358, diff -3.5e-08)
+[C3H4_rxn2391_R] ref 2: LUCJ energy -114.321374 (in its own basis -114.321374, diff -1.8e-08)
+[C3H4_rxn2391_R] ref 3: LUCJ energy -113.779962 (in its own basis -113.779962, diff +4.6e-08)
+[C3H4_rxn2391_R]   pre4         single -114.611085  NOQE2 -114.612983  NOQE3 -114.613475  NOQE4 -114.613482
+[C3H4_rxn2391_R]   rl4n29f      single -114.626479  NOQE2 -114.627832  NOQE3 -114.628085  NOQE4 -114.628086
+[C3H4_rxn2391_R]   label        single -114.608387  NOQE2 -114.609819  NOQE3 -114.610290  NOQE4 -114.610295
+[C3H4_rxn2391_R]   truncated    single -114.501255  NOQE2 -114.509151  NOQE3 -114.514983  NOQE4 -114.517743
+[C3H4_rxn2391_R]   cdf_lin      single -114.302339  NOQE2 -114.431005  NOQE3 -114.463817  NOQE4 -114.465159
+[C3H4_rxn2391_R]   gft          single -114.626397  NOQE2 -114.628583  NOQE3 -114.629134  NOQE4 -114.629354
+[C3H4_rxn2391_R]   opt_rl4n29f  single -114.650839  NOQE2 -114.650900  NOQE3 -114.650915  NOQE4 -114.650945
+[C2H4O_rxn0724_P] ref 1: LUCJ energy -149.959525 (in its own basis -149.959525, diff +1.8e-08)
+[C2H4O_rxn0724_P] ref 2: LUCJ energy -149.244814 (in its own basis -149.244814, diff -7.7e-09)
+[C2H4O_rxn0724_P] ref 3: LUCJ energy -149.863017 (in its own basis -149.863017, diff -9.7e-10)
+[C2H4O_rxn0724_P]   pre4         single -150.878679  NOQE2 -150.883251  NOQE3 -150.883258  NOQE4 -150.883454
+[C2H4O_rxn0724_P]   rl4n29f      single -150.932956  NOQE2 -150.934395  NOQE3 -150.937367  NOQE4 -150.937851
+[C2H4O_rxn0724_P]   label        single -150.932903  NOQE2 -150.934193  NOQE3 -150.934199  NOQE4 -150.934597
+[C2H4O_rxn0724_P]   truncated    single -150.820021  NOQE2 -150.825008  NOQE3 -150.838531  NOQE4 -150.840231
+[C2H4O_rxn0724_P]   cdf_lin      single -149.951697  NOQE2 -149.979407  NOQE3 -149.979534  NOQE4 -149.987887
+[C2H4O_rxn0724_P]   gft          single -150.940255  NOQE2 -150.941177  NOQE3 -150.942098  NOQE4 -150.942710
+[C2H4O_rxn0724_P]   opt_rl4n29f  single -150.971506  NOQE2 -150.971698  NOQE3 -150.971698  NOQE4 -150.971827
+[C2H4O_rxn2507_P] ref 1: LUCJ energy -150.636087 (in its own basis -150.636087, diff +2.3e-08)
+[C2H4O_rxn2507_P] ref 2: LUCJ energy -149.780204 (in its own basis -149.780204, diff -2.6e-08)
+[C2H4O_rxn2507_P] ref 3: LUCJ energy -149.056723 (in its own basis -149.056723, diff +2.7e-08)
+[C2H4O_rxn2507_P]   pre4         single -151.031472  NOQE2 -151.031898  NOQE3 -151.031938  NOQE4 -151.031989
+[C2H4O_rxn2507_P]   rl4n29f      single -151.057702  NOQE2 -151.058262  NOQE3 -151.058300  NOQE4 -151.058310
+[C2H4O_rxn2507_P]   label        single -151.051370  NOQE2 -151.051385  NOQE3 -151.051510  NOQE4 -151.051520
+[C2H4O_rxn2507_P]   truncated    single -150.950163  NOQE2 -150.950263  NOQE3 -150.953551  NOQE4 -150.953642
+[C2H4O_rxn2507_P]   cdf_lin      single -149.891025  NOQE2 -150.674505  NOQE3 -150.697991  NOQE4 -150.699769
+[C2H4O_rxn2507_P]   gft          single -151.059425  NOQE2 -151.059544  NOQE3 -151.059690  NOQE4 -151.059691
+[C2H4O_rxn2507_P]   opt_rl4n29f  single -151.085009  NOQE2 -151.085438  NOQE3 -151.085458  NOQE4 -151.085460
+[C2H3N_rxn2858_P] ref 1: LUCJ energy -129.590969 (in its own basis -129.590969, diff -5.2e-08)
+[C2H3N_rxn2858_P] ref 2: LUCJ energy -129.319037 (in its own basis -129.319037, diff +3.9e-08)
+[C2H3N_rxn2858_P] ref 3: LUCJ energy -129.304040 (in its own basis -129.304040, diff +1.7e-08)
+[C2H3N_rxn2858_P]   pre4         single -130.318222  NOQE2 -130.318520  NOQE3 -130.319784  NOQE4 -130.320108
+[C2H3N_rxn2858_P]   rl4n29f      single -130.330564  NOQE2 -130.331691  NOQE3 -130.332741  NOQE4 -130.333077
+[C2H3N_rxn2858_P]   label        single -130.316701  NOQE2 -130.317832  NOQE3 -130.317852  NOQE4 -130.319382
+[C2H3N_rxn2858_P]   truncated    single -130.208110  NOQE2 -130.212785  NOQE3 -130.215821  NOQE4 -130.225328
+[C2H3N_rxn2858_P]   cdf_lin      single -128.005738  NOQE2 -129.593397  NOQE3 -129.613940  NOQE4 -129.633922
+[C2H3N_rxn2858_P]   gft          single -130.330416  NOQE2 -130.330606  NOQE3 -130.331399  NOQE4 -130.331478
+[C2H3N_rxn2858_P]   opt_rl4n29f  single -130.368524  NOQE2 -130.368594  NOQE3 -130.368633  NOQE4 -130.368860

@@ -1,0 +1,9 @@
+[C2H3N_rxn2858_P] LUCJ: {'cx': 1236, 'depth_cx': 100, 'n_ops': 8678, 't_transpile': 0.8471455574035645}
+[C2H3N_rxn2858_P] Trotter step, DF tol 0.001 (rank 51): {'cx': 65984, 'depth_cx': 6048, 'n_ops': 274030, 't_transpile': 6.36370849609375, 'df_rank': 51}
+[C2H3N_rxn2858_P] Trotter step, DF tol 1e-06 (rank 88): {'cx': 107978, 'depth_cx': 10224, 'n_ops': 457520, 't_transpile': 11.054430484771729, 'df_rank': 88}
+[C2H4O_rxn0724_TS] LUCJ: {'cx': 1396, 'depth_cx': 106, 'n_ops': 9868, 't_transpile': 0.21956086158752441}
+[C2H4O_rxn0724_TS] Trotter step, DF tol 0.001 (rank 50): {'cx': 74080, 'depth_cx': 6532, 'n_ops': 307932, 't_transpile': 6.797224283218384, 'df_rank': 50}
+[C2H4O_rxn0724_TS] Trotter step, DF tol 1e-06 (rank 111): {'cx': 162498, 'depth_cx': 14422, 'n_ops': 675799, 't_transpile': 15.154133558273315, 'df_rank': 111}
+[C3H4_rxn2391_TS] LUCJ: {'cx': 1400, 'depth_cx': 106, 'n_ops': 9906, 't_transpile': 0.18429970741271973}
+[C3H4_rxn2391_TS] Trotter step, DF tol 0.001 (rank 52): {'cx': 77024, 'depth_cx': 6792, 'n_ops': 320092, 't_transpile': 6.501912832260132, 'df_rank': 52}
+[C3H4_rxn2391_TS] Trotter step, DF tol 1e-06 (rank 104): {'cx': 153238, 'depth_cx': 13544, 'n_ops': 635648, 't_transpile': 11.883884906768799, 'df_rank': 104}

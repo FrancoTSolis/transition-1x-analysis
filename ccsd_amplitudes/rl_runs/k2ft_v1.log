@@ -1,0 +1,134 @@
+18 training molecules
+step   1  batch corr 97.92%  grad 3.465e-01  wait 50s
+step   2  batch corr 97.82%  grad 4.293e-01  wait 46s
+step   3  batch corr 98.33%  grad 1.803e-01  wait 34s
+step   4  batch corr 98.08%  grad 1.733e-01  wait 32s
+step   5  batch corr 98.52%  grad 3.519e-01  wait 62s
+step   6  batch corr 97.99%  grad 1.963e-01  wait 44s
+step   7  batch corr 97.81%  grad 2.028e-01  wait 44s
+step   8  batch corr 98.23%  grad 1.804e-01  wait 60s
+step   9  batch corr 97.96%  grad 2.306e-01  wait 64s
+step  10  batch corr 98.40%  grad 2.201e-01  wait 40s
+step  11  batch corr 97.74%  grad 2.265e-01  wait 48s
+step  12  batch corr 98.18%  grad 2.244e-01  wait 50s
+step  13  batch corr 98.68%  grad 1.933e-01  wait 54s
+step  14  batch corr 97.90%  grad 2.436e-01  wait 58s
+step  15  batch corr 98.83%  grad 1.791e-01  wait 52s
+step  16  batch corr 98.36%  grad 1.968e-01  wait 52s
+step  17  batch corr 97.74%  grad 1.997e-01  wait 50s
+step  18  batch corr 97.93%  grad 2.029e-01  wait 50s
+step  19  batch corr 98.59%  grad 1.122e-01  wait 50s
+step  20  batch corr 98.55%  grad 1.194e-01  wait 48s
+step  21  batch corr 98.54%  grad 1.708e-01  wait 50s
+step  22  batch corr 98.15%  grad 1.928e-01  wait 483s
+step  23  batch corr 98.17%  grad 1.641e-01  wait 28s
+step  24  batch corr 98.26%  grad 1.944e-01  wait 18s
+step  25  batch corr 99.08%  grad 1.202e-01  wait 18s
+step  26  batch corr 98.60%  grad 2.149e-01  wait 18s
+step  27  batch corr 98.29%  grad 2.441e-01  wait 18s
+step  28  batch corr 98.54%  grad 1.397e-01  wait 16s
+step  29  batch corr 98.38%  grad 1.901e-01  wait 18s
+step  30  batch corr 98.83%  grad 1.774e-01  wait 18s
+step  31  batch corr 98.93%  grad 1.700e-01  wait 18s
+step  32  batch corr 98.66%  grad 1.197e-01  wait 18s
+step  33  batch corr 98.51%  grad 1.784e-01  wait 18s
+step  34  batch corr 98.89%  grad 1.804e-01  wait 18s
+step  35  batch corr 98.30%  grad 1.366e-01  wait 19s
+step  36  batch corr 98.44%  grad 1.202e-01  wait 18s
+step  37  batch corr 98.55%  grad 2.620e-01  wait 18s
+  step 38: C2H4O_rxn0723_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 924.81 MiB is free. Including non-PyTorch memory, this process has 10.99 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.39 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  38  batch corr 98.99%  grad 3.168e-01  wait 18s
+step  39  batch corr 98.80%  grad 1.579e-01  wait 20s
+  step 40: C2H4O_rxn0721_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 882.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 40: C2N2_rxn3923_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 882.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.40 GiB is allocated by PyTorch, and 1.46 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  40  batch corr 98.57%  grad 1.066e-01  wait 18s
+  step 41: C2H4O_rxn2506_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 882.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 41: C2H4O_rxn0723_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 882.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  41  batch corr 98.28%  grad 2.402e-01  wait 18s
+  step 42: C2H4O_rxn0722_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 882.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 42: C2H4O_rxn0721_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 882.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  42  batch corr 99.12%  grad 1.554e-01  wait 18s
+step  43  batch corr 98.71%  grad 2.457e-01  wait 21s
+step  44  batch corr 98.93%  grad 1.766e-01  wait 18s
+  step 45: C2H4O_rxn2506_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 734.81 MiB is free. Including non-PyTorch memory, this process has 11.18 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.58 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 45: C2H4O_rxn0722_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 734.81 MiB is free. Including non-PyTorch memory, this process has 11.18 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.57 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  45  batch corr 99.36%  grad 1.189e-01  wait 18s
+  step 46: C2H4O_rxn0722_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 734.81 MiB is free. Including non-PyTorch memory, this process has 11.18 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.57 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  46  batch corr 98.92%  grad 1.143e-01  wait 18s
+step  47  batch corr 98.82%  grad 1.933e-01  wait 20s
+  step 48: C2H4O_rxn2506_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.42 GiB is allocated by PyTorch, and 1.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 48: C2H4O_rxn0723_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  48  batch corr 98.87%  grad 1.488e-01  wait 18s
+  step 49: C2H4O_rxn0723_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 49: C2H4O_rxn0722_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  49  batch corr 98.99%  grad 1.837e-01  wait 18s
+  step 50: C2H4O_rxn0721_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 50: C2H4O_rxn0721_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  50  batch corr 99.34%  grad 1.524e-01  wait 18s
+  step 51: C2N2_rxn3923_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.39 GiB is allocated by PyTorch, and 1.47 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 51: C2H4O_rxn2506_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  51  batch corr 99.46%  grad 1.091e-01  wait 18s
+  step 52: C2H4O_rxn0721_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 52: C2H4O_rxn0723_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  52  batch corr 98.99%  grad 8.044e-02  wait 24s
+  step 53: C2H4O_rxn2506_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.42 GiB is allocated by PyTorch, and 1.44 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 53: C2N2_rxn3923_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  53  batch corr 98.91%  grad 2.476e-01  wait 18s
+  step 54: C2N2_rxn3923_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.39 GiB is allocated by PyTorch, and 1.47 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  54  batch corr 99.20%  grad 1.805e-01  wait 18s
+step  55  batch corr 99.07%  grad 1.457e-01  wait 18s
+  step 56: C2H4O_rxn0723_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 356.81 MiB is free. Including non-PyTorch memory, this process has 11.54 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.94 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  56  batch corr 99.10%  grad 1.500e-01  wait 18s
+step  57  batch corr 98.67%  grad 1.601e-01  wait 48s
+  step 58: C2N2_rxn3923_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 58: C2H4O_rxn0722_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  58  batch corr 98.91%  grad 1.319e-01  wait 18s
+  step 59: C2H4O_rxn0722_TS failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 59: C2H4O_rxn0723_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  59  batch corr 98.80%  grad 9.271e-02  wait 16s
+  step 60: C2H4O_rxn0723_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 60: C2N2_rxn3923_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.39 GiB is allocated by PyTorch, and 1.47 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  60  batch corr 98.83%  grad 1.342e-01  wait 48s
+  step 61: C2H4O_rxn0723_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.44 GiB is allocated by PyTorch, and 1.42 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+  step 61: C2H4O_rxn0721_P failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 886.81 MiB is free. Including non-PyTorch memory, this process has 11.03 GiB memory in use. Of the allocated memory 9.43 GiB is allocated by PyTorch, and 1.43 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  61  batch corr 98.88%  grad 1.062e-01  wait 19s
+step  62  batch corr 99.37%  grad 1.233e-01  wait 18s
+step  63  batch corr 98.58%  grad 1.372e-01  wait 18s
+step  64  batch corr 99.10%  grad 1.515e-01  wait 16s
+step  65  batch corr 99.02%  grad 1.402e-01  wait 16s
+step  66  batch corr 98.75%  grad 1.641e-01  wait 16s
+step  67  batch corr 99.30%  grad 7.259e-02  wait 16s
+step  68  batch corr 98.83%  grad 1.056e-01  wait 20s
+step  69  batch corr 98.61%  grad 1.012e-01  wait 19s
+step  70  batch corr 99.26%  grad 1.396e-01  wait 18s
+step  71  batch corr 99.04%  grad 1.677e-01  wait 18s
+step  72  batch corr 98.87%  grad 1.278e-01  wait 18s
+step  73  batch corr 98.61%  grad 1.141e-01  wait 18s
+step  74  batch corr 98.75%  grad 1.550e-01  wait 18s
+step  75  batch corr 98.72%  grad 1.829e-01  wait 18s
+step  76  batch corr 98.51%  grad 1.680e-01  wait 22s
+step  77  batch corr 99.13%  grad 8.761e-02  wait 18s
+step  78  batch corr 99.63%  grad 8.071e-02  wait 18s
+step  79  batch corr 99.21%  grad 1.365e-01  wait 18s
+step  80  batch corr 98.89%  grad 1.474e-01  wait 18s
+step  81  batch corr 99.35%  grad 1.204e-01  wait 18s
+step  82  batch corr 99.02%  grad 8.447e-02  wait 18s
+step  83  batch corr 99.21%  grad 8.614e-02  wait 18s
+step  84  batch corr 99.12%  grad 1.607e-01  wait 18s
+step  85  batch corr 99.25%  grad 7.987e-02  wait 18s
+step  86  batch corr 98.63%  grad 9.070e-02  wait 18s
+step  87  batch corr 99.23%  grad 1.124e-01  wait 18s
+step  88  batch corr 99.23%  grad 9.002e-02  wait 18s
+step  89  batch corr 98.67%  grad 1.070e-01  wait 18s
+step  90  batch corr 99.01%  grad 1.233e-01  wait 18s
+step  91  batch corr 99.05%  grad 1.020e-01  wait 18s
+step  92  batch corr 98.66%  grad 1.575e-01  wait 18s
+step  93  batch corr 99.07%  grad 1.024e-01  wait 18s
+step  94  batch corr 99.29%  grad 1.163e-01  wait 18s
+  step 95: C2H4O_rxn0723_R failed (OutOfMemoryError: CUDA out of memory. Tried to allocate 1000.00 MiB. GPU 0 has a total capacity of 11.90 GiB of which 922.81 MiB is free. Including non-PyTorch memory, this process has 10.99 GiB memory in use. Of the allocated memory 9.42 GiB is allocated by PyTorch, and 1.40 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables))
+step  95  batch corr 99.36%  grad 1.024e-01  wait 18s
+step  96  batch corr 99.42%  grad 1.807e-01  wait 18s
+step  97  batch corr 99.24%  grad 1.080e-01  wait 18s
+step  98  batch corr 99.12%  grad 1.462e-01  wait 18s
+step  99  batch corr 99.36%  grad 1.267e-01  wait 20s
+step 100  batch corr 99.40%  grad 1.171e-01  wait 18s

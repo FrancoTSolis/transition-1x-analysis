@@ -1,0 +1,42 @@
+[C2HNO_rxn4439_P] 7 LUCJ states in 70s
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2HNO_rxn4439_P] H tables in 1s (dim 19448)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/qsd_gpu.py", line 139, in <module>
+    main()
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/qsd_gpu.py", line 135, in main
+    run_molecule(name, cands.get(name, {}), a, res)
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/qsd_gpu.py", line 101, in run_molecule
+    lz = fg.lanczos(v0, a.m)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/fci_gpu.py", line 69, in lanczos
+    v_prev = torch.zeros_like(v)
+             ^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.64 GiB. GPU 0 has a total capacity of 39.49 GiB of which 4.69 GiB is free. Process 3695571 has 16.93 GiB memory in use. Including non-PyTorch memory, this process has 17.86 GiB memory in use. Of the allocated memory 17.30 GiB is allocated by PyTorch, and 71.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+[C2HNO_rxn4439_P] 7 LUCJ states in 59s
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2HNO_rxn4439_P] H tables in 1s (dim 19448)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/qsd_gpu.py", line 139, in <module>
+    main()
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/qsd_gpu.py", line 135, in main
+    run_molecule(name, cands.get(name, {}), a, res)
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/qsd_gpu.py", line 101, in run_molecule
+    lz = fg.lanczos(v0, a.m)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/followups/fci_gpu.py", line 69, in lanczos
+    v_prev = torch.zeros_like(v)
+             ^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 5.64 GiB. GPU 0 has a total capacity of 39.49 GiB of which 5.61 GiB is free. Process 3711252 has 16.01 GiB memory in use. Including non-PyTorch memory, this process has 17.86 GiB memory in use. Of the allocated memory 17.30 GiB is allocated by PyTorch, and 71.62 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,38 @@
+[C3H4_rxn2391_TS] 1 LUCJ states in 10s
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C3H4_rxn2391_TS] H tables in 0s (dim 12870)
+[C3H4_rxn2391_TS]   k2ft         E -114.379227  E0 -114.47154583  F 0.91452  (202s)
+[C3H4_rxn2391_TS] E_FCI -114.47154583  spread over starts 3.13e-10 mHa
+[C2H4O_rxn0724_TS] 1 LUCJ states in 5s
+[C2H4O_rxn0724_TS] H tables in 0s (dim 11440)
+[C2H4O_rxn0724_TS]   k2ft         E -150.835824  E0 -150.91725151  F 0.94308  (128s)
+[C2H4O_rxn0724_TS] E_FCI -150.91725151  spread over starts 2.84e-11 mHa
+[C2H3N_rxn2858_TS] 1 LUCJ states in 2s
+[C2H3N_rxn2858_TS] H tables in 0s (dim 6435)
+[C2H3N_rxn2858_TS]   k2ft         E -130.162580  E0 -130.25897199  F 0.92626  (37s)
+[C2H3N_rxn2858_TS] E_FCI -130.25897199  spread over starts 0.00e+00 mHa
+[C2H4O_rxn2507_TS] 1 LUCJ states in 4s
+[C2H4O_rxn2507_TS] H tables in 0s (dim 11440)
+[C2H4O_rxn2507_TS]   k2ft         E -150.925204  E0 -150.99869543  F 0.94591  (127s)
+[C2H4O_rxn2507_TS] E_FCI -150.99869543  spread over starts 1.14e-10 mHa
+[C3H4_rxn2391_P] 1 LUCJ states in 6s
+[C3H4_rxn2391_P] H tables in 0s (dim 12870)
+[C3H4_rxn2391_P]   k2ft         E -114.593767  E0 -114.65813805  F 0.95494  (270s)
+[C3H4_rxn2391_P] E_FCI -114.65813805  spread over starts 1.42e-11 mHa
+[C3H4_rxn2391_R] 1 LUCJ states in 4s
+[C3H4_rxn2391_R] H tables in 0s (dim 12870)
+[C3H4_rxn2391_R]   k2ft         E -114.627194  E0 -114.68136264  F 0.96210  (296s)
+[C3H4_rxn2391_R] E_FCI -114.68136264  spread over starts 2.84e-11 mHa
+[C2H4O_rxn0724_P] 1 LUCJ states in 5s
+[C2H4O_rxn0724_P] H tables in 0s (dim 11440)
+[C2H4O_rxn0724_P]   k2ft         E -150.938037  E0 -151.01019976  F 0.95214  (187s)
+[C2H4O_rxn0724_P] E_FCI -151.01019976  spread over starts 1.14e-10 mHa
+[C2H4O_rxn2507_P] 1 LUCJ states in 4s
+[C2H4O_rxn2507_P] H tables in 0s (dim 11440)
+[C2H4O_rxn2507_P]   k2ft         E -151.060220  E0 -151.11574970  F 0.95992  (187s)
+[C2H4O_rxn2507_P] E_FCI -151.11574970  spread over starts 2.84e-11 mHa
+[C2H3N_rxn2858_P] 1 LUCJ states in 2s
+[C2H3N_rxn2858_P] H tables in 0s (dim 6435)
+[C2H3N_rxn2858_P]   k2ft         E -130.335039  E0 -130.40775311  F 0.94742  (55s)
+[C2H3N_rxn2858_P] E_FCI -130.40775311  spread over starts 5.68e-11 mHa

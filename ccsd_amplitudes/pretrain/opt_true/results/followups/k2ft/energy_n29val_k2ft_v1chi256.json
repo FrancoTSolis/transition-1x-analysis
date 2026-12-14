@@ -1,0 +1,317 @@
+{
+ "per_molecule": {
+  "C3H5N3_rxn0063_P": {
+   "k2ft": {
+    "E": -276.5614323752159,
+    "corr_frac": 0.6843781923728807,
+    "t": 334.8236744403839,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn0068_TS": {
+   "k2ft": {
+    "E": -276.25088642989715,
+    "corr_frac": 0.617588627035032,
+    "t": 332.0792911052704,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn0729_TS": {
+   "k2ft": {
+    "E": -276.3943388721596,
+    "corr_frac": 0.6137047735262744,
+    "t": 370.91963744163513,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn1376_TS": {
+   "k2ft": {
+    "E": -276.3378770599284,
+    "corr_frac": 0.6080472082621579,
+    "t": 328.78103852272034,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn1919_P": {
+   "k2ft": {
+    "E": -276.5792948569945,
+    "corr_frac": 0.7416000756775936,
+    "t": 309.9338569641113,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn2004_TS": {
+   "k2ft": {
+    "E": -276.35620840754905,
+    "corr_frac": 0.6413086856841038,
+    "t": 328.3548438549042,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn3526_P": {
+   "k2ft": {
+    "E": -276.446481020863,
+    "corr_frac": 0.6250068502851935,
+    "t": 335.44420194625854,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn4064_TS": {
+   "k2ft": {
+    "E": -276.376052655162,
+    "corr_frac": 0.6518139985190556,
+    "t": 318.8715069293976,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C3H5N3_rxn4071_P": {
+   "k2ft": {
+    "E": -276.4756371536641,
+    "corr_frac": 0.6935251314210876,
+    "t": 320.2288339138031,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn0162_TS": {
+   "k2ft": {
+    "E": -280.13480130290003,
+    "corr_frac": 0.6649411295893137,
+    "t": 327.8012993335724,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn0435_P": {
+   "k2ft": {
+    "E": -280.1433776148788,
+    "corr_frac": 0.6572388872958078,
+    "t": 324.7242841720581,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn1429_TS": {
+   "k2ft": {
+    "E": -280.13837314429,
+    "corr_frac": 0.6164131749112539,
+    "t": 296.1594092845917,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn2706_TS": {
+   "k2ft": {
+    "E": -280.07575089131626,
+    "corr_frac": 0.630211270467534,
+    "t": 277.24781823158264,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn2714_P": {
+   "k2ft": {
+    "E": -280.2663683931345,
+    "corr_frac": 0.7056911857342755,
+    "t": 269.3580720424652,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn3003_P": {
+   "k2ft": {
+    "E": -280.1811618766971,
+    "corr_frac": 0.675921744510884,
+    "t": 293.9763743877411,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn3131_P": {
+   "k2ft": {
+    "E": -280.19131657094323,
+    "corr_frac": 0.6407654845717131,
+    "t": 319.7092134952545,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn3138_TS": {
+   "k2ft": {
+    "E": -280.1144822039069,
+    "corr_frac": 0.623736738195359,
+    "t": 269.9036331176758,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn3139_TS": {
+   "k2ft": {
+    "E": -280.1417950311074,
+    "corr_frac": 0.6416138747479184,
+    "t": 269.9906716346741,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn3828_TS": {
+   "k2ft": {
+    "E": -280.1916666864547,
+    "corr_frac": 0.7185500566398697,
+    "t": 284.3366234302521,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn3833_TS": {
+   "k2ft": {
+    "E": -280.18858565656393,
+    "corr_frac": 0.7237563587459861,
+    "t": 269.8663866519928,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  }
+ },
+ "meta": {
+  "C3H5N3_rxn0063_P": {
+   "resid": {
+    "k2ft": 0.39110967305133526
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn0068_TS": {
+   "resid": {
+    "k2ft": 0.3962223456170907
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn0729_TS": {
+   "resid": {
+    "k2ft": 0.4097219363844442
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn1376_TS": {
+   "resid": {
+    "k2ft": 0.41274018635851595
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn1919_P": {
+   "resid": {
+    "k2ft": 0.3340362616156647
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn2004_TS": {
+   "resid": {
+    "k2ft": 0.40223457348979513
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn3526_P": {
+   "resid": {
+    "k2ft": 0.42381907041035305
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn4064_TS": {
+   "resid": {
+    "k2ft": 0.4062996331406365
+   },
+   "norb": 29
+  },
+  "C3H5N3_rxn4071_P": {
+   "resid": {
+    "k2ft": 0.3767359463069177
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn0162_TS": {
+   "resid": {
+    "k2ft": 0.3997872267065103
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn0435_P": {
+   "resid": {
+    "k2ft": 0.4224501237797688
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn1429_TS": {
+   "resid": {
+    "k2ft": 0.391605881262925
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn2706_TS": {
+   "resid": {
+    "k2ft": 0.40658977649062295
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn2714_P": {
+   "resid": {
+    "k2ft": 0.36173489277045945
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn3003_P": {
+   "resid": {
+    "k2ft": 0.39012569517128237
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn3131_P": {
+   "resid": {
+    "k2ft": 0.3917720479624339
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn3138_TS": {
+   "resid": {
+    "k2ft": 0.40990733933978846
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn3139_TS": {
+   "resid": {
+    "k2ft": 0.40959881684457
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn3828_TS": {
+   "resid": {
+    "k2ft": 0.38104927071340094
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn3833_TS": {
+   "resid": {
+    "k2ft": 0.35757248856718316
+   },
+   "norb": 29
+  }
+ },
+ "args": {
+  "dump": [
+   "rl_runs/k2ft_v1_eval/n29val_k2.pkl"
+  ],
+  "queue_root": "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/rl_queue/k2ft_tn256",
+  "out": "pretrain/opt_true/results/followups/k2ft/energy_n29val_k2ft_v1chi256.json",
+  "skip_keys": [],
+  "only_names": null,
+  "kind": "tn"
+ },
+ "wall_s": 3057.722898721695
+}

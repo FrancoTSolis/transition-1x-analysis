@@ -132,21 +132,24 @@ def link_tables(norb: int, k: int):
 
 class LUCJGradGPU:
     def __init__(self, one_body, two_body, constant, norb, nelec, t1=None, n_reps=2, device="cuda",
-                 e_hf=None, e_ccsd=None, name=None, wtile=None, verbose=False):
+                 e_hf=None, e_ccsd=None, name=None, wtile=None, verbose=False, dtype=torch.complex64,
+                 alloc_buffers=True):
         self.norb, self.k = int(norb), int(nelec[0])
         assert nelec[0] == nelec[1]
+        assert dtype in (torch.complex64, torch.complex128)
         self.n_reps = n_reps
         self.device = torch.device(device)
         if self.device.index is None:
             self.device = torch.device("cuda", torch.cuda.current_device())
         self.e_hf, self.e_ccsd, self.name = e_hf, e_ccsd, name
-        self.cdtype = torch.complex64
+        self.cdtype = dtype
+        self.rdtype = torch.float32 if dtype == torch.complex64 else torch.float64
         n, k = self.norb, self.k
         t0 = time.time()
         with torch.cuda.device(self.device):
             # kernels / tables of the energy engine (no state buffer, tiny workspace)
             self.eng = LUCJEnergyGPU(one_body, two_body, constant, n, nelec, device=self.device,
-                                     alloc_state=False, tile=32)
+                                     dtype=dtype, alloc_state=False, tile=32)
             self.be = self.eng.backend
             assert self.be.name == "numba", "the numba backend is required"
             self.g = self.eng.g
@@ -164,14 +167,15 @@ class LUCJGradGPU:
         self.verbose = verbose
         dev = self.device
         with torch.cuda.device(dev):
-            self.phi = torch.empty((dim, dim), device=dev, dtype=self.cdtype)
-            self.lam = torch.empty((dim, dim), device=dev, dtype=self.cdtype)
-            self.sig = torch.empty((dim, dim), device=dev, dtype=self.cdtype)
+            if alloc_buffers:
+                self.phi = torch.empty((dim, dim), device=dev, dtype=self.cdtype)
+                self.lam = torch.empty((dim, dim), device=dev, dtype=self.cdtype)
+                self.sig = torch.empty((dim, dim), device=dev, dtype=self.cdtype)
             free = torch.cuda.mem_get_info(dev)[0]
             K = self.K2
             NP = self.npair
             # W tile (B, NP+1, dim) + gather G (B, K, dim) + gathered (B, dim, K-1)  complex
-            per_b = 8 * dim * (NP + 1 + K + K)
+            per_b = (8 if dtype == torch.complex64 else 16) * dim * (NP + 1 + K + K)
             self.B = wtile or max(8, min(256, int(0.5 * (free - 0.5e9) / per_b)))
         if verbose:
             print(f"[grad] {name} norb {n} k {k} dim {dim} npair {self.npair} B {self.B} build {self.t_build:.1f}s",
@@ -208,40 +212,59 @@ class LUCJGradGPU:
         occ = tb["occ"].astype(np.float64)
         src, exc_p, exc_s, diagP = tb["src"], tb["exc_p"], tb["exc_s"], tb["diagP"]   # src[:, -1] = self
         # C2[a, P, e]: sum_Q (P|Q) (Ft_Q phi)[a] = sum_e C2[a,P,e] phi[src(a,e)];  extra row P = npair: g
-        Vext = np.concatenate([PQ, gP[None]], 0)                                # (npair+1, npair)
-        C2 = np.empty((dim, npair + 1, K), dtype=np.float64)
-        C2[:, :, :-1] = np.transpose(Vext[:, exc_p], (1, 0, 2)) * exc_s[:, None, :]
-        C2[:, :, -1] = (occ - hf) @ Vext[:, diagP].T
-        # dense Ha' = Bt_g + 1/2 sum_P Ft_P Y_P,  Y_P[s, src(s,e')] = C2[s, P, e']
-        #   (Ft_P Y_P)[a, :] = sum_e s(a,e) Y_{P(a,e)}[src(a,e), :]  +  sum_q (occ[a,q]-hf[q]) Y_{qq}[a, :]
-        Ha = np.zeros(dim * dim)
-        rows = np.repeat(np.arange(dim), K)
-        Ha += np.bincount(rows * dim + src.reshape(-1), weights=C2[:, npair, :].reshape(-1), minlength=dim * dim)
-        Koff = K - 1
-        chunk = max(1, int(4e7 // (Koff * K)))
-        for a0 in range(0, dim, chunk):
-            a1 = min(dim, a0 + chunk)
-            s_ae = src[a0:a1, :Koff]                                           # (A, Koff)
-            P_ae = exc_p[a0:a1]                                                # (A, Koff)
-            w = exc_s[a0:a1][:, :, None] * C2[s_ae, P_ae, :]                   # (A, Koff, K)
-            cols = src[s_ae]                                                   # (A, Koff, K)
-            rr = np.arange(a0, a1)[:, None, None]
-            Ha += 0.5 * np.bincount((rr * dim + cols).reshape(-1), weights=w.reshape(-1), minlength=dim * dim)
-            # diagonal part: sum_q (occ[a,q]-hf[q]) Y_qq[a, :]
-            dq = (occ[a0:a1] - hf)                                             # (A, n)
-            wd = np.einsum("aq,aqe->ae", dq, C2[a0:a1][:, diagP, :])           # (A, K)
-            Ha += 0.5 * np.bincount((np.arange(a0, a1)[:, None] * dim + src[a0:a1]).reshape(-1),
-                                    weights=wd.reshape(-1), minlength=dim * dim)
-        Ha = Ha.reshape(dim, dim)
-        self.Ha_asym = float(np.abs(Ha - Ha.T).max())
-        Ha = 0.5 * (Ha + Ha.T)
+        # (assembled on the GPU in float64; the NumPy scatter-adds took minutes from norb 17 on)
+        f64 = dict(device=dev, dtype=torch.float64)
         with torch.cuda.device(dev):
-            self.Ha = torch.as_tensor(Ha, device=dev, dtype=torch.float32)
-            self.C2 = torch.as_tensor(C2[:, :npair, :], device=dev, dtype=torch.float32).contiguous()
+            Vext = torch.as_tensor(np.concatenate([PQ, gP[None]], 0), **f64)    # (npair+1, npair)
+            exc_p_t = torch.as_tensor(exc_p, device=dev)
+            exc_s_t = torch.as_tensor(exc_s, **f64)
+            src_t = torch.as_tensor(src, device=dev)
+            dq_all = torch.as_tensor(occ - hf, **f64)                           # (dim, n)
+            diagP_t = torch.as_tensor(diagP, device=dev)
+            C2 = torch.empty((dim, npair + 1, K), **f64)
+            for a0 in range(0, dim, 4096):
+                a1 = min(dim, a0 + 4096)
+                C2[a0:a1, :, :-1] = Vext[:, exc_p_t[a0:a1]].permute(1, 0, 2) * exc_s_t[a0:a1, None, :]
+            C2[:, :, -1] = dq_all @ Vext[:, diagP_t].T
+            # dense Ha' = Bt_g + 1/2 sum_P Ft_P Y_P,  Y_P[s, src(s,e')] = C2[s, P, e']
+            #   (Ft_P Y_P)[a, :] = sum_e s(a,e) Y_{P(a,e)}[src(a,e), :]  +  sum_q (occ[a,q]-hf[q]) Y_{qq}[a, :]
+            Ha = torch.zeros(dim * dim, **f64)
+            rows = torch.arange(dim, device=dev).repeat_interleave(K)
+            Ha.index_add_(0, rows * dim + src_t.reshape(-1), C2[:, npair, :].reshape(-1))
+            Koff = K - 1
+            chunk = max(1, int(4e7 // (Koff * K)))
+            for a0 in range(0, dim, chunk):
+                a1 = min(dim, a0 + chunk)
+                s_ae = src_t[a0:a1, :Koff]                                     # (A, Koff)
+                P_ae = exc_p_t[a0:a1]                                          # (A, Koff)
+                w = exc_s_t[a0:a1][:, :, None] * C2[s_ae, P_ae, :]             # (A, Koff, K)
+                cols = src_t[s_ae]                                             # (A, Koff, K)
+                rr = torch.arange(a0, a1, device=dev)[:, None, None]
+                Ha.index_add_(0, (rr * dim + cols).reshape(-1), 0.5 * w.reshape(-1))
+                # diagonal part: sum_q (occ[a,q]-hf[q]) Y_qq[a, :]
+                wd = torch.einsum("aq,aqe->ae", dq_all[a0:a1], C2[a0:a1][:, diagP_t, :])   # (A, K)
+                Ha.index_add_(0, (torch.arange(a0, a1, device=dev)[:, None] * dim + src_t[a0:a1]).reshape(-1),
+                              0.5 * wd.reshape(-1))
+                del w, cols, wd
+            Ha = Ha.view(dim, dim)
+            self.C2 = C2[:, :npair, :].to(self.rdtype).contiguous()
+            del C2, Vext
+            # symmetrize in row blocks straight into the engine's dtype (full-size temporaries do not fit 12 GB
+            # cards from norb 17 on)
+            self.Ha = torch.empty((dim, dim), device=dev, dtype=self.rdtype)
+            self.Ha_asym = 0.0
+            for r0 in range(0, dim, 2048):
+                r1 = min(dim, r0 + 2048)
+                d_ = Ha[r0:r1] - Ha[:, r0:r1].T
+                self.Ha_asym = max(self.Ha_asym, float(d_.abs().max()))
+                self.Ha[r0:r1] = (Ha[r0:r1] - 0.5 * d_).to(self.rdtype)
+                del d_
+            del Ha
+            torch.cuda.empty_cache()
             # gather index into W (B, npair*dim) for the alpha application: P(a,e)*dim + src(a,e)
             self.widx = (torch.as_tensor(exc_p, device=dev) * dim
                          + torch.as_tensor(src[:, :Koff], device=dev)).reshape(-1)
-            self.wsgn = torch.as_tensor(exc_s, device=dev, dtype=torch.float32)
+            self.wsgn = torch.as_tensor(exc_s, device=dev, dtype=self.rdtype)
             # the same alpha application as one sparse matrix S (dim, npair*dim):
             #   S[a, P(a,e)*dim + src(a,e)] = s(a,e);  S[a, (qq)*dim + a] = occ[a,q] - hf[q]
             rr = np.repeat(np.arange(dim), Koff)
@@ -252,21 +275,20 @@ class LUCJGradGPU:
             cc = np.concatenate([cc, diagP[aq[1]] * dim + aq[0]])
             vv = np.concatenate([vv, (occ - hf)[aq]])
             Ssp = torch.sparse_coo_tensor(np.stack([rr, cc]), vv, (dim, npair * dim)).coalesce()
-            self.S = Ssp.to(device=dev, dtype=torch.float32).to_sparse_csr()
-            self.dq = torch.as_tensor(occ - hf, device=dev, dtype=torch.float32)   # (dim, n)
+            self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+            self.dq = torch.as_tensor(occ - hf, device=dev, dtype=self.rdtype)   # (dim, n)
             self.diagP_t = torch.as_tensor(diagP, device=dev)
             self.src_t = torch.as_tensor(src, device=dev)
             P1, Q1, lsrc, lsgn = link_tables(n, k)
             self.lP = torch.as_tensor(P1, device=dev)
             self.lQ = torch.as_tensor(Q1, device=dev)
             self.lsrc = torch.as_tensor(lsrc, device=dev)
-            self.lsgn = torch.as_tensor(lsgn, device=dev, dtype=torch.float32)
-            self.occf = torch.as_tensor(occ, device=dev, dtype=torch.float32)
+            self.lsgn = torch.as_tensor(lsgn, device=dev, dtype=self.rdtype)
+            self.occf = torch.as_tensor(occ, device=dev, dtype=self.rdtype)
             self.occd = torch.as_tensor(occ, device=dev, dtype=torch.float64)
-        del Ha, C2
 
     def sigma(self, psi, out):
-        """out <- (H - c - E0) psi for a symmetric CI matrix psi (complex64)."""
+        """out <- (H - c - E0) psi for a symmetric CI matrix psi (the engine's complex dtype)."""
         dim, B, npair = self.dim, self.B, self.npair
         Kfull = self.K2
         prev = torch.backends.cuda.matmul.allow_tf32
@@ -373,6 +395,17 @@ class LUCJGradGPU:
             grad += [grad_params_from_N(N), gJaa[r], gJab[r]]
         return E, np.concatenate(grad)
 
+    def krylov2_grad(self, x):
+        """(E2, E1, dE2/dx) for the parameter vector x (as energy_grad)."""
+        n, R = self.norb, self.n_reps
+        Ks, Jaa, Jab = unpack_x(np.asarray(x, dtype=np.float64), n, R)
+        E2, E1, M, gJaa, gJab = self.krylov2_grad_u([scipy.linalg.expm(K) for K in Ks], Jaa, Jab)
+        grad = []
+        for r in range(R):
+            N = scipy.linalg.expm_frechet(Ks[r], M[r], compute_expm=False)
+            grad += [grad_params_from_N(N), gJaa[r], gJab[r]]
+        return E2, E1, np.concatenate(grad)
+
     @torch.no_grad()
     def energy_grad_u(self, Us, Jaa, Jab, want_grad=True):
         """Energy for given orbital rotations Us (R unitaries) and Jastrow phases; with want_grad also the
@@ -397,6 +430,70 @@ class LUCJGradGPU:
             # keeps it orthogonal to psi under float32 rounding)
             lam.copy_(sig)
             lam.add_(phi, alpha=-e_rel)
+        return (E,) + self._adjoint(Ws, Us, Jaa, Jab)
+
+    def _dot(self, a, b, rows=2048):
+        """<a|b> with float64 accumulation (complex64 products summed in complex128)."""
+        s = 0j
+        for r0 in range(0, self.dim, rows):
+            s += complex((a[r0:r0 + rows].conj() * b[r0:r0 + rows]).sum(dtype=torch.complex128))
+        return s
+
+    @torch.no_grad()
+    def krylov2_grad_u(self, Us, Jaa, Jab, want_grad=True):
+        """Two-vector Krylov energy E2 = lowest eigenvalue of H on span{psi, H psi}, and its gradient.
+
+        With moments mu_j = <psi|H^j|psi> (H shifted by const + E0), E2 solves the pencil
+        ([[mu1, mu2], [mu2, mu3]], [[1, mu1], [mu1, mu2]]) with eigenvector c (c^T S c = 1), and
+        dE2 = sum_j w_j dmu_j,  w = (-E2 c0^2, c0^2 - 2 E2 c0 c1, 2 c0 c1 - E2 c1^2, c1^2),  dmu_j = 2 Re<dpsi|H^j psi>,
+        so the adjoint sweep runs with the cotangent sum_j w_j H^j psi.
+        Returns (E2, E1, M, gJaa, gJab), E1 the variational energy."""
+        n, R = self.norb, self.n_reps
+        Ws = [Us[0].conj().T] + [Us[r].conj().T @ Us[r - 1] for r in range(1, R)] + [self.F @ Us[-1]]
+        phi, lam, sig = self.phi, self.lam, self.sig
+        with torch.cuda.device(self.device):
+            if not hasattr(self, "sig2"):
+                self.sig2 = torch.empty_like(phi)
+                self.sig3 = torch.empty_like(phi)
+            self._slater(phi, Ws[0])
+            for r in range(R):
+                self._phase(phi, Jaa[r], Jab[r])
+                self._rotate(phi, Ws[r + 1])
+            self.be.symmetrize(self.be.arr(phi), self.dim)
+            phi.div_(math.sqrt(self._dot(phi, phi).real))
+            self.sigma(phi, sig)
+            self.be.symmetrize(self.be.arr(sig), self.dim)
+            self.sigma(sig, self.sig2)
+            mu1 = self._dot(phi, sig).real
+            mu2 = self._dot(sig, sig).real
+            mu3 = self._dot(sig, self.sig2).real
+            S = np.array([[1.0, mu1], [mu1, mu2]])
+            Hm = np.array([[mu1, mu2], [mu2, mu3]])
+            ev, vec = scipy.linalg.eigh(Hm, S)
+            e2, c = float(ev[0]), vec[:, 0]
+            shift = self.const + self.E0
+            if not want_grad:
+                return e2 + shift, mu1 + shift
+            self.be.symmetrize(self.be.arr(self.sig2), self.dim)
+            self.sigma(self.sig2, self.sig3)
+            c = c / math.sqrt(c @ S @ c)
+            w = (-e2 * c[0] ** 2, c[0] ** 2 - 2 * e2 * c[0] * c[1], 2 * c[0] * c[1] - e2 * c[1] ** 2, c[1] ** 2)
+            lam.copy_(sig).mul_(w[1])
+            lam.add_(self.sig2, alpha=w[2])
+            lam.add_(self.sig3, alpha=w[3])
+            lam.add_(phi, alpha=w[0])
+            lam.add_(phi, alpha=-self._dot(phi, lam).real)       # drop the component along psi (norm direction)
+            self.be.symmetrize(self.be.arr(lam), self.dim)
+            self.n_calls += 1
+        return (e2 + shift, mu1 + shift) + self._adjoint(Ws, Us, Jaa, Jab)
+
+    @torch.no_grad()
+    def _adjoint(self, Ws, Us, Jaa, Jab):
+        """Adjoint sweep from the final state self.phi with cotangent self.lam (both consumed); dE = 2 Re <dpsi|lam>.
+        Returns (M, gJaa, gJab) with dE = 2 Re tr(M_r dU_r)."""
+        n, R = self.norb, self.n_reps
+        phi, lam = self.phi, self.lam
+        with torch.cuda.device(self.device):
             grads_W = [None] * (R + 1)
             gJaa = np.zeros((R, n - 1))
             gJab = np.zeros((R, n))
@@ -427,7 +524,7 @@ class LUCJGradGPU:
             M[r] += (Us[r - 1] @ Gam[r]).conj().T
             M[r - 1] += Gam[r] @ Us[r].conj().T
         M[R - 1] += Gam[R] @ self.F                                           # W_f = F U_L
-        return E, M, gJaa, gJab
+        return M, gJaa, gJab
 
     def corr_pct(self, E):
         return 100.0 * (self.e_hf - E) / (self.e_hf - self.e_ccsd)

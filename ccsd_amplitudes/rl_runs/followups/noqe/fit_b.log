@@ -1,0 +1,13 @@
+[C2H4O_rxn0724_TS] ground-reference check: dE_CCSD -2.8e-13  dE_HF -2.8e-13  max | |t2| - |t2_dataset| | 2.9e-09
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[C2H4O_rxn0724_TS] ref 1: 8^2 -> 9^2 (|t2| 0.202)  E_det -150.169215  E_corr-ref -150.892130 (ccsd)  (11s)
+[C2H4O_rxn0724_TS] ref 2: 7^2 -> 10^2 (|t2| 0.074)  E_det -149.663167  E_corr-ref -149.962890 (mp2)  (20s)
+[C2H4O_rxn0724_TS] ref 3: 5^2 -> 10^2 (|t2| 0.040)  E_det -149.365388  E_corr-ref -149.689614 (mp2)  (18s)
+[C2H4O_rxn0724_P] ground-reference check: dE_CCSD +6.4e-08  dE_HF -1.1e-13  max | |t2| - |t2_dataset| | 8.2e-07
+[C2H4O_rxn0724_P] ref 1: 8^2 -> 10^2 (|t2| 0.096)  E_det -149.825550  E_corr-ref -150.068990 (mp2)  (14s)
+[C2H4O_rxn0724_P] ref 2: 5^2 -> 13^2 (|t2| 0.092)  E_det -149.089824  E_corr-ref -149.279244 (mp2)  (18s)
+[C2H4O_rxn0724_P] ref 3: 7^2 -> 9^2 (|t2| 0.070)  E_det -149.729779  E_corr-ref -150.086796 (mp2)  (20s)
+[C2H3N_rxn2858_TS] ground-reference check: dE_CCSD -6.6e-09  dE_HF -5.7e-14  max | |t2| - |t2_dataset| | 2.4e-08
+[C2H3N_rxn2858_TS] ref 1: 7^2 -> 8^2 (|t2| 0.279)  E_det -129.536248  E_corr-ref -129.197459 (mp2)  (12s)
+[C2H3N_rxn2858_TS] ref 2: 6^2 -> 9^2 (|t2| 0.135)  E_det -129.187777  E_corr-ref -129.431786 (mp2)  (14s)
+[C2H3N_rxn2858_TS] ref 3: 3^2 -> 10^2 (|t2| 0.067)  E_det -128.636033  E_corr-ref -128.885567 (mp2)  (10s)
