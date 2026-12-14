@@ -1,2 +1,6 @@
 /xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
   self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2H4O_rxn0724_TS] NOQE start 10.19 -> optimized 2.29 x CCSD error (153 evals, 2510s); single-reference L-BFGS ceiling 4.82
+[C3H4_rxn2391_TS] NOQE start 6.15 -> optimized 2.09 x CCSD error (154 evals, 4175s); single-reference L-BFGS ceiling 3.70
+[C2H3N_rxn2858_TS] NOQE start 6.83 -> optimized 1.45 x CCSD error (153 evals, 655s); single-reference L-BFGS ceiling 3.28
+[C2H4O_rxn2507_TS] NOQE start 6.97 -> optimized 1.87 x CCSD error (156 evals, 1601s); single-reference L-BFGS ceiling 3.91

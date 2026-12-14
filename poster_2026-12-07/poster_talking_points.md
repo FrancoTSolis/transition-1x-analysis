@@ -542,7 +542,8 @@
 * **有道理**：能量奖励按激发能惩罚混进来的激发态成分，高能成分罚得最重；但 Krylov 最容易滤掉高能成分，最难滤的是低能激发态。针对 Krylov 训练会把重点转向压低低能激发态。
 * **额外好处**：算它不需要精确基态（不像 fidelity 或 Brandon 的 HF 振幅指标）。
 * **更进一步**：用真机会跑的版本当奖励（固定 $K$、时间演化、有限 shots），直接优化端到端结果。我们还没做过。
-* **12 月 12 日做了一个相近的实验**：用精确梯度直接对 LUCJ 能量微调（见第六部分第 6 节）。能量涨了 1.7 个点，但保真度几乎没变，追平 CCSD 仍要 3 个向量。直接对 Krylov 能量微调还没做。
+* **12 月 12 日做了一个相近的实验**：用精确梯度直接对 LUCJ 能量微调（见第六部分第 6 节）。能量涨了 1.7 个点，但保真度几乎没变，追平 CCSD 仍要 3 个向量。
+* **12 月 14 日直接对 2 向量 Krylov 能量做了微调**（见第七部分第 8 节）：结果和能量微调差不多，追平 CCSD 还是 3 个向量。
 
 ## 10. 必须主动说明的数据边界
 
@@ -667,3 +668,135 @@
 4. **小分子上最强的是测试时优化**：几分钟 GPU 就能到上限；但这些分子经典 FCI 也能解，本来就用不着量子计算机。网络一次前向的价值在大分子上。
 
 * **英文一句话**：*“RL is useful, but it has to be done at the target size. We tried the cheaper alternatives: supervised learning on optimized parameters collapses on held-out molecules, exact-gradient fine-tuning on small molecules does not transfer to 29 orbitals, and best-of-N sampling gains at most a point. RL remains the tool where the objective has no gradient, such as tensor-network energies, QSCI, or noisy Krylov estimates on hardware.”*
+
+---
+
+# 第七部分：从 QSD 角度补的实验（12 月 13–14 日）
+
+> 起因：我们的目标一直是 QSD（量子子空间对角化），poster 底栏也是按这个写的。这一部分把 QSD 角度还缺的东西补上：带采样噪声的时间演化 Krylov、门数账、17 轨道的 FCI 分子、NOQE，另外试了直接拿 Krylov 能量当训练目标。
+>
+> 代码都在 `ccsd_amplitudes/pretrain/followups/`：GPU 上的 FCI 空间计算 `fci_gpu.py` / `qsd_gpu.py`，时间演化加噪声 `qsd_realtime.py`，门数 `qsd_resources.py`，NOQE `noqe.py` / `noqe_opt.py`；Krylov 能量训练 `ccsd_amplitudes/pretrain/rl/gradft_slot.py --objective krylov2`。结果在 `ccsd_amplitudes/pretrain/opt_true/results/followups/` 下同名目录里。
+
+## 1. 先说结论
+
+* **起点越好，Krylov 越抗噪声。** 没有噪声时，网络起点比 HF 省 2 个向量（追平 CCSD 3 个对 5 个）。加上采样噪声以后差距变大：噪声 $10^{-5}$ 时 HF 在 10 个向量内追不上 CCSD，网络 5 个就够；噪声 $10^{-4}$ 时 HF 和逐分子拟合都追不上，网络 9 个；噪声 $10^{-3}$ 时谁都追不上，但网络的误差不到 HF 的一半。
+* **省掉的向量很值钱。** 一步时间演化（Trotter 步）要 7.4 万到 16 万个双比特门，整个 LUCJ 起点只要 1,400 个。
+* **17 轨道（34 比特）的 4 个过渡态上结论一样**：HF 5 个向量、网络 3 个、逐分子优化的上限 2 个；到化学精度 HF 8 个都不够，网络 6 个。加噪声以后差距同样变大。
+* **NOQE 本身有潜力，缺的是好的激发参考态。** 激发参考态的关联电路如果直接从 CCSD/MP2 振幅来，NOQE 只比单个 LUCJ 好 2 mHa 左右；但把各个参考态的关联电路针对 NOQE 能量优化以后，4 个过渡态的误差中位数从 CCSD 的 6.9 倍降到 2.0 倍，比单个 LUCJ 优化到收敛（3.8 倍）好将近一倍，而且不需要时间演化。
+* **直接拿 2 向量 Krylov 能量训练网络**：没见过的分子上 2 向量能量涨了约 1 个点，但 9 个 FCI 分子追平 CCSD 仍要 3 个向量；29 轨道测试集 66.1%（GRPO 模型 66.5%）。
+
+## 2. 新名词
+
+* **时间演化 Krylov（实时 Krylov）**：真机上没法直接作用 $H^k$（$H$ 不是幺正的），所以用时间演化电路 $e^{-iHk\Delta t}$ 生成 Krylov 向量。每多一个向量，就要多一条演化时间更长、更深的电路。poster 上用的是理想版（$H^k$，Lanczos）；这一部分用的是真机版，并且加了采样噪声。
+* **采样噪声、shots**：量子计算机测一个矩阵元要重复测很多次（shots）取平均，$N$ 次的统计误差大约是 $1/\sqrt{N}$。这里的噪声大小 $\varepsilon$ 是相对误差，$\varepsilon = 10^{-3}$ 大约相当于每个重叠矩阵元测 $2\times10^{6}$ 次（哈密顿量矩阵元还要更多）。
+* **Trotter 步**：把 $e^{-iH\Delta t}$ 拆成一串能直接做的门；一步就是一组这样的门。步数越多越准，也越深。
+* **CX 门**：最常用的双比特门。真机上错误主要来自双比特门，所以数 CX 门大致就是在数成本。
+* **NOQE**（nonorthogonal quantum eigensolver，非正交量子本征求解器）：选几个不同的参考行列式，每个配一个 LUCJ 关联电路，得到几个“关联参考态”；在量子计算机上测它们两两之间的重叠和哈密顿量矩阵元，再在经典电脑上解一个小的广义本征值问题。不需要时间演化，也不需要变分优化循环。
+* **激发参考态**：和 HF 不同的另一个闭壳层行列式，这里取“两个电子一起从占据轨道跳到空轨道”的那几个（成对双激发），按 CCSD 振幅大小挑最重要的 3 个。
+* **NOCI**：只用这几个裸行列式（不加关联电路）的同一套计算，作为最低基线。
+
+## 3. 新工具：GPU 上的精确 FCI 空间计算
+
+* 把项目里已有的 GPU $H\psi$（原来只用于算梯度）改成双精度，一次 Lanczos 就能同时得到：精确 FCI 能量、起点和精确基态的重叠（保真度）、理想 Krylov 曲线、时间演化 Krylov 需要的全部矩阵元。
+* 核对过：$H\psi$ 和 PySCF 相对误差 $5\times10^{-16}$；FCI 能量和以前的 CPU 结果差 $10^{-8}$ mHa；保真度完全一致。16 轨道一次 80 步的 Lanczos 约 3 分钟（原来 CPU 上约 1 小时），17 轨道也能做了。
+
+## 4. 带采样噪声的时间演化 Krylov（9 个 FCI 分子）
+
+数字是“追平 CCSD 需要的向量数”（9 个分子的误差中位数不超过 CCSD 误差）；10 个向量内追不上的写“追不上”，括号里是 10 个向量内能达到的最小误差是 CCSD 误差的几倍。
+
+| 噪声 $\varepsilon$ | HF | 逐分子拟合（label） | 网络 + GRPO | + 能量微调 | 逐分子优化（上限） |
+|:--|:--|:--|:--|:--|:--|
+| 0（无噪声） | 5 | 4 | 3 | 3 | 2 |
+| $10^{-6}$ | 10 | 7 | 4 | 4 | 2 |
+| $10^{-5}$ | 追不上（1.41） | 9 | 5 | 5 | 2 |
+| $10^{-4}$ | 追不上（2.42） | 追不上（1.17） | 9 | 9 | 4 |
+| $10^{-3}$ | 追不上（3.96） | 追不上（2.83） | 追不上（1.94） | 追不上（1.59） | 追不上（1.14） |
+| $10^{-2}$ | 追不上（7.29） | 追不上（7.92） | 追不上（6.30） | 追不上（5.62） | 追不上（4.05） |
+
+* **为什么差距会变大**：噪声会把基态信号淹没，起点和基态的重叠越大，信号越强；向量越少，噪声被放大得越少。这和 Epperly–Lin–Nakatsukasa 的误差上界说的一致（第五部分第 6 题）。
+* **局限**：假设时间演化是精确的（没有 Trotter 误差）；噪声模型是对每个矩阵元加高斯噪声，哈密顿量矩阵元的噪声按谱宽度的一半缩放；“最小误差”是事后挑最好的向量数。
+
+## 5. 门数账
+
+| 分子（量子比特） | LUCJ 起点（CX 门 / CX 深度） | 一个 Trotter 步，DF 秩 50 左右 | 一个 Trotter 步，DF 秩约 100 |
+|:--|--:|--:|--:|
+| C2H4O 过渡态（32） | 1,396 / 106 | 74,080 / 6,532 | 162,498 / 14,422 |
+| C3H4 过渡态（32） | 1,400 / 106 | 77,024 / 6,792 | 153,238 / 13,544 |
+| C2H3N 产物（30） | 1,236 / 100 | 65,984 / 6,048 | 107,978 / 10,224 |
+
+* **怎么读**：DF（双因子分解）是把哈密顿量拆成可以直接做的门的一种标准方法，秩越高越准，门越多。LUCJ 是方格连接、不需要 SWAP；Trotter 步的相位部分要全连接，所以表里的数是下限。
+* **净账**：从 5 个向量降到 3 个，省掉的是演化时间最长的两条电路，最深的一条至少少 2 个 Trotter 步（15 万到 32 万个 CX 门）；LUCJ 起点每条电路只多 1,400 个。哪怕在没有噪声的容错量子计算机上，这笔账也是赚的。
+
+## 6. 17 轨道的 FCI 分子（34 比特，C2HNO 的 4 个过渡态）
+
+| 起点 | 保真度（中位数） | 追平 CCSD 需要的向量数 | 到化学精度需要的向量数 | 噪声 $10^{-5}$ 时追平 CCSD | 噪声 $10^{-3}$ 时最小误差 |
+|:--|--:|--:|--:|:--|--:|
+| Hartree–Fock | 0.779 | 5 | 8 个不够 | 追不上 | 3.51 |
+| 逐分子拟合（label） | 0.874 | 3 | 7 | 7 | 1.99 |
+| 预训练网络 | 0.861 | 4 | 8 | 9 | 2.39 |
+| 网络 + GRPO | 0.910 | 3 | 6 | 6 | 1.38 |
+| 逐分子优化（上限） | 0.951 | 2 | 5 | 2 | 0.94 |
+
+* 这 4 个过渡态以前没有 FCI，是用新的 GPU 工具第一次算出来的（每个起点一次 100 步 Lanczos）。
+* 17 轨道上逐分子拟合离网络更近一些（保真度 0.874 对 0.910），但到化学精度和有噪声时，网络仍然明显更好。
+* **要说明的**：GRPO 第二段用这批 C2HNO 分子挑过 checkpoint，所以网络这几行可能偏乐观；HF、逐分子拟合不受影响。
+
+## 7. NOQE
+
+**做法**（9 个 FCI 分子）：参考态 = HF + 3 个成对双激发行列式。每个激发参考态先在自己的轨道顺序下做 CCSD（不收敛就用 MP2 振幅，27 个里只有 4 个 CCSD 收敛），再拟合 LUCJ 关联电路（和 label 同一套设置）；HF 参考态的关联电路分别用网络、逐分子拟合等，比较谁做出来的 NOQE 好。全部在 FCI 空间里精确计算。
+
+| HF 参考态用的关联电路 | 单个 LUCJ | NOQE（2 个参考态） | NOQE（4 个参考态） |
+|:--|--:|--:|--:|
+| 只用裸行列式（NOCI，4 个） | 29.58（HF） | — | 25.26 |
+| Lin 的截断起点 | 26.17 | 22.82 | 20.95 |
+| 逐分子拟合（label） | 14.34 | 12.81 | 12.80 |
+| 网络 + GRPO | 10.71 | 10.20 | 10.19 |
+| 逐分子优化（上限） | 4.82 | 4.81 | 4.80 |
+
+（数字是误差是 CCSD 误差的几倍，9 个分子取中位数。）
+
+* **这样做出来的 NOQE 几乎不比单个 LUCJ 好**：网络起点只多 2 mHa 左右，误差仍是 CCSD 的 10 倍。原因是激发参考态的关联电路很差（它们的能量比 HF 还高 0.4–1.9 Hartree）。
+* **NOQE 本身的潜力**：在 4 个过渡态上，从上面的 NOQE（HF 参考态用网络输出）出发，把 4 个参考态的关联电路一起针对 NOQE 能量优化（150 步 L-BFGS，还没完全收敛）：
+
+  | 过渡态 | NOQE（CCSD/MP2 关联电路） | NOQE（优化后） | 单个 LUCJ 优化到收敛 |
+  |:--|--:|--:|--:|
+  | C2H4O_rxn0724_TS | 10.19 | 2.29 | 4.82 |
+  | C3H4_rxn2391_TS | 6.15 | 2.09 | 3.70 |
+  | C2H3N_rxn2858_TS | 6.83 | 1.45 | 3.28 |
+  | C2H4O_rxn2507_TS | 6.97 | 1.87 | 3.91 |
+  | 中位数 | 6.90 | 1.98 | 3.81 |
+
+  在 C2H4O_rxn0724_TS 上，只优化 3 个激发参考态、HF 参考态保持网络输出，也能降到 3.31 倍。
+* **结论**：NOQE 的空间主要在激发参考态的关联电路上；网络现在的输出已经是不错的 HF 参考态。优化后的 NOQE 仍在 CCSD 的 1.5–2.3 倍，没追平 CCSD；Krylov 用 3 个向量就能追平，但要深得多的电路。
+
+## 8. 直接拿 Krylov 能量当训练目标
+
+* **做法**：训练目标换成 2 向量 Krylov 能量 $E_2$（$\{\psi, H\psi\}$ 张成的空间里的最低本征值），用伴随法算精确梯度（和有限差分对到 $10^{-8}$），其余设置和能量微调完全一样：从 GRPO 模型出发、18 个 15–16 轨道分子、100 步。
+* **挑 checkpoint**：在 9 个 C2HNO 结构上看 $E_2$ 的恢复率；单个分子“2 个向量追平 CCSD”等价于 $E_2$ 低于 CCSD 能量，所以不需要 FCI。第 70 步最好：中位数 97.0% → 97.9%，但 9 个里一个都没有低于 CCSD。
+
+| 起点 | 保真度（中位数） | 2 个向量时误差是 CCSD 误差的几倍 | 追平 CCSD 需要的向量数 | 到化学精度需要的向量数 |
+|:--|--:|--:|--:|--:|
+| 网络 + GRPO | 0.942 | 2.02 | 3 | 5 |
+| + 能量微调 | 0.947 | 1.68 | 3 | 5 |
+| + Krylov 能量微调 | 0.947 | 1.80 | 3 | 5 |
+| 逐分子优化（上限） | 0.972 | 0.87 | 2 | 4 |
+
+* 有噪声时 Krylov 能量微调略好一点：噪声 $10^{-4}$ 时 8 个向量追平 CCSD（GRPO 模型 9 个）。
+* 29 轨道：测试集 66.50% → 66.11%（−0.39 ± 0.21，24 个里 9 个提高），验证集 65.45% → 65.88%（+0.42 ± 0.20）。比能量微调伤得少，但没超过 66.5%。
+
+## 9. NOQE 能量能不能当训练目标
+
+* **有空间**：上面的优化说明，针对 NOQE 能量调好的关联电路能把误差从 CCSD 的 6.9 倍降到 2.0 倍（4 个过渡态的中位数），其中大部分来自激发参考态。
+* **还没训练，因为缺输入**：现在的网络只认识 HF 参考态的 CCSD 振幅。要让它给激发参考态出关联电路，需要用激发行列式上的 CCSD/MP2 振幅做新的训练数据；NOQE 能量的精确梯度已经写好了（`noqe_opt.py`），可以直接接到训练里。
+
+## 10. 被问到时怎么答
+
+* **“好的起点到真机上还有用吗？”** *“Under sampling noise the advantage grows. With exact time evolution and Gaussian noise on the Krylov matrices, Hartree–Fock no longer reaches CCSD within ten vectors at a relative noise of 1e-5, while our start needs five; at 1e-3 nothing reaches CCSD, but our error is half of Hartree–Fock's.”*
+* **“LUCJ 准备态本身不也要门吗？”** *“About 1,400 two-qubit gates, against 74,000 to 162,000 for a single double-factorized Trotter step of the same molecule. Saving two Krylov vectors removes at least two Trotter steps from the deepest circuit.”*
+* **“NOQE 呢？”** *“With references correlated by CCSD or MP2 amplitudes, NOQE barely improves on the single LUCJ state. Optimizing the references' correlators for the NOQE energy cuts the error from about seven to two times the CCSD error (median of four transition states), against 3.8 for the best single LUCJ state, so NOQE is promising if we can learn those correlators.”*
+
+## 11. 数据边界
+
+1. 9 个 FCI 分子在 GRPO 第一段、17 轨道的 C2HNO 在 GRPO 第二段都用来挑过 checkpoint；HF、逐分子拟合、Lin 的起点不受影响。
+2. 时间演化假设精确（没有 Trotter 误差），噪声是简化模型。
+3. NOQE 的优化只做了 4 个过渡态，150 步还没完全收敛；激发参考态只试了成对双激发。

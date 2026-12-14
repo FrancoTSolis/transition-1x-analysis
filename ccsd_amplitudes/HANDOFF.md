@@ -50,6 +50,19 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   test24 (66.5 → 65.3, 4/24 better); Krylov vectors to CCSD stay at 3. Numbers in
   `pretrain/opt_true/results/followups/gradft/summary.json`; write-up in `../poster_2026-12-07/poster_talking_points.md`
   (part 6).
+* **QSD follow-ups (13–14 Dec).** Full write-up in `../poster_2026-12-07/poster_talking_points.md` (part 7).
+  * One GPU Lanczos per start (`pretrain/followups/fci_gpu.py`, `qsd_gpu.py`) gives the FCI energy, the
+    ground-state fidelity, power-Krylov energies and real-time Krylov matrices; norb 17 is now routine. FCI exists for
+    the 9 small_val molecules and the 4 C2HNO norb-17 TSs.
+  * Real-time Krylov with sampling noise (`qsd_realtime.py`): the learned start's lead over HF grows with noise (9
+    molecules: at relative noise 1e-5 HF never reaches CCSD within 10 vectors, rl4n29f needs 5; at 1e-3 its best error
+    is half of HF's).
+  * Gate counts (`qsd_resources.py`): LUCJ 1.4k CX vs 74k–162k CX per double-factorized Trotter step (32 qubits).
+  * NOQE (`noqe.py`): with CCSD/MP2-correlated paired-excitation references it barely beats one LUCJ state; with
+    all correlators optimized for the NOQE energy (`noqe_opt.py`) the 4 TSs go from 6.9 to 2.0 x the CCSD error
+    (single-LUCJ L-BFGS ceiling 3.8), mostly from the excited references.
+  * Krylov-energy fine-tuning (`gradft_slot.py --objective krylov2`, run `rl_runs/k2ft_v1`, step 70): 2-vector
+    error 2.02 -> 1.80 x CCSD on the 9 molecules, still 3 vectors to CCSD; n29 test 66.50 -> 66.11.
 * **NERSC.** The 2027 ERCAP GPU note (`docs/nersc_2027_gpu_budget.md`, model `docs/nersc_2027_cost_model.py`) asks
   for 10,000 node-hours. It went to Brandon; the deadline was 5 Oct 2026.
 
@@ -65,7 +78,11 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
 | `pretrain/rl/tn_energy_v1.py` | frozen zip-up engine. **Every n29 number in the docs used it** (`--tn-impl v1`) |
 | `pretrain/rl/tn_sampler.py` | perfect MPS sampling on the GPU, plus integrals in the samples' basis (F·S, not MO); tests in `tests/test_tn_sampler.py` |
 | `pretrain/rl/reward_queue.py`, `launch_workers.sh` | shared-filesystem energy queue. GPU guard: ≤ 2 user GPUs per machine on scai3–7. `worker --kind exact\|tn\|grad --chi --tn-impl --zip-margin --block2-threads`; env `THREADS`, `WORKER_ARGS` |
-| `pretrain/rl/gradft_slot.py`, `sft_slot.py` | exact-gradient energy fine-tuning of a GRPO policy (adjoint gradients from `--kind grad` workers); SFT on L-BFGS targets from `ucj_init/opt_policy_family.py` (negative result) |
+| `pretrain/rl/gradft_slot.py`, `sft_slot.py` | exact-gradient energy fine-tuning of a GRPO policy (adjoint gradients from `--kind grad` workers; `--objective krylov2` for the two-vector Krylov energy); SFT on L-BFGS targets from `ucj_init/opt_policy_family.py` (negative result) |
+| `pretrain/rl/krylov2_eval.py` | two-vector Krylov energies E2 of policy dumps (E2 below E_CCSD = two vectors beat CCSD; no FCI needed) |
+| `pretrain/followups/fci_gpu.py`, `qsd_gpu.py`, `qsd_gpu_report.py` | GPU FCI-space Lanczos (complex128 `LUCJGradGPU.sigma`): FCI energy, fidelity (Gauss weight), Krylov curves, Lanczos coefficients per start |
+| `pretrain/followups/qsd_realtime.py`, `qsd_resources.py` | real-time Krylov with sampling noise from the stored coefficients; LUCJ vs Trotter-step gate counts |
+| `pretrain/followups/noqe.py`, `noqe_opt.py`, `noqe_report.py` | NOQE with LUCJ-correlated references (fit on CPU, solve on GPU); joint optimization of all references for the NOQE energy |
 | `pretrain/rl/queue_eval.py` | evaluate a task pickle through a queue (`--kind tn`, `--only-names`, `--skip-keys`) |
 | `pretrain/rl/report_tables.py` | prints every table of `docs/rl_larger_molecules.md` |
 | `pretrain/rl/hamiltonian.py`, `generate_compressed_targets.py` | active-space Hamiltonians (CPU, seconds); optimize=True labels (`--maxiter`, default 500) |
@@ -108,7 +125,7 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   * use `expanse/expanse.py`;
   * never print or copy the TOTP seed;
   * never touch the remote `fermi_arc/` directory, the conda env `negf`, or the original batch_screen project.
-* **Processes.** Never kill processes you did not start. As of 29 Oct (07:00) nothing from this project runs on scai2, scai3 or scai7.
+* **Processes.** Never kill processes you did not start. As of 14 Dec (05:00) nothing from this project runs on scai2, scai3 or scai7.
 * **Marp.** The system node is v6 and cannot run the installed marp-cli 4.5, which needs Node ≥ 22.12. PDF export also
   needs a Chrome (set `CHROME_PATH`). Download both into a scratch directory; they are not installed.
 
@@ -122,6 +139,16 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   A wait loop that runs `pgrep -f "<pattern>"` on its own command line matches itself and never exits.
 * **Env placement.** In `VAR=x cd dir && cmd`, VAR applies to `cd` only. On 12 Dec this started two workers without
   `CUDA_VISIBLE_DEVICES`, on another user's GPU 0. Workers now refuse to start unless it names exactly one GPU.
+* **Restarting jobs over ssh.** A `pgrep -f` pattern inside `ssh host "...; relaunch ..."` matches that remote shell
+  (the relaunch text contains the pattern) and kills the session. Put kill-and-relaunch steps in a script file
+  (`rl_runs/restart_*.sh`).
+* **`LUCJGradGPU.sigma` needs symmetric CI matrices.** Rounding leaves an antisymmetric part that it maps
+  non-Hermitianly; over ~40 Lanczos steps this produced eigenvalues 10 Ha below FCI. Symmetrize every vector
+  (`FCIGPU.symmetrize`).
+* **Gradient checks need complex128.** Complex64 energies carry ~1e-7 Ha of rounding, so finite differences with step
+  1e-4 are pure noise; complex64 gradients themselves agree with complex128 to ~1e-3.
+* **scai3 GPUs 4/5 are contested.** Another user's script launches vLLM jobs on whichever scai3 GPU looks free; two
+  of our norb-17 jobs collided with it on 14 Dec. Prefer scai7 or check for it first.
 * **GPU memory.** An exact norb-18 worker next to TN workers on a 40 GB A100 ran out of memory. Size workers by the
   nvidia-smi footprint, which is 2–3× torch's allocated memory.
 * **Absolute values.** MPS χ256 (v1, zip margin 1.5) is 0.4–1.5 points below converged at n29. Comparisons between

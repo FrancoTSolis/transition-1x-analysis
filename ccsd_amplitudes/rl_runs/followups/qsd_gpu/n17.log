@@ -42,3 +42,23 @@
 [C2HNO_rxn4441_TS]   truncated    E -202.823902  E0 -203.08758244  F 0.84556  (745s)
 [C2HNO_rxn4441_TS]   cdf_lin      E -202.574856  E0 -203.08758244  F 0.53545  (675s)
 [C2HNO_rxn4441_TS]   gft          E -202.987517  E0 -203.08758244  F 0.92083  (555s)
+[C2HNO_rxn4441_TS]   opt_rl4n29f  E -203.029800  E0 -203.08758244  F 0.95248  (554s)
+[C2HNO_rxn4441_TS] E_FCI -203.08758244  spread over starts 2.84e-11 mHa
+[C2HNO_rxn4442_TS] 8 LUCJ states in 17s
+[C2HNO_rxn4442_TS] H tables in 0s (dim 19448)
+[C2HNO_rxn4442_TS]   hf           E -202.716883  E0 -203.02343006  F 0.77950  (551s)
+[C2HNO_rxn4442_TS]   pre4         E -202.842623  E0 -203.02343006  F 0.84840  (683s)
+[C2HNO_rxn4442_TS]   rl4L         E -202.902113  E0 -203.02343006  F 0.89685  (823s)
+[C2HNO_rxn4442_TS]   rl4n29f      E -202.903078  E0 -203.02343006  F 0.90172  (822s)
+[C2HNO_rxn4442_TS]   label        E -202.873624  E0 -203.02343006  F 0.87835  (822s)
+[C2HNO_rxn4442_TS]   truncated    E -202.754605  E0 -203.02343006  F 0.83217  (707s)
+[C2HNO_rxn4442_TS]   cdf_lin      E -202.592501  E0 -203.02343006  F 0.64329  (527s)
+[C2HNO_rxn4442_TS]   gft          E -202.912962  E0 -203.02343006  F 0.91029  (552s)
+[C2HNO_rxn4442_TS]   opt_rl4n29f  E -202.963010  E0 -203.02343006  F 0.95018  (554s)
+[C2HNO_rxn4442_TS] E_FCI -203.02343006  spread over starts 0.00e+00 mHa
+[C2HNO_rxn4439_TS] 8 LUCJ states in 99s
+[C2HNO_rxn4439_TS] H tables in 0s (dim 19448)
+[C2HNO_rxn4439_TS] E_FCI -203.03467135  spread over starts 2.84e-11 mHa
+[C2HNO_rxn4440_TS] 8 LUCJ states in 93s
+[C2HNO_rxn4440_TS] H tables in 0s (dim 19448)
+[C2HNO_rxn4440_TS] E_FCI -203.04328822  spread over starts 2.84e-11 mHa

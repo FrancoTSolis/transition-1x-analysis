@@ -124,11 +124,12 @@ def run(name, a):
     x0 = np.concatenate([r["x0"] for r in nq.refs])
     e_start = nq(x0, want_grad=False)
     hist = []
+    P = nq.np_ if a.freeze_ground else 0       # with a frozen ground reference only the excited ones move
 
     def fun(x):
-        E, g = nq(x)
+        E, g = nq(np.concatenate([x0[:P], x]))
         hist.append(E)
-        return E, g
+        return E, g[P:]
 
     if a.check_grad:
         E, g = nq(x0)
@@ -139,21 +140,22 @@ def run(name, a):
         fd = (nq(x0 + h * d, want_grad=False) - nq(x0 - h * d, want_grad=False)) / (2 * h)
         print(f"[{name}] gradient check: FD {fd:+.6e} adjoint {float(g @ d):+.6e}", flush=True)
     t0 = time.time()
-    r = scipy.optimize.minimize(fun, x0, jac=True, method="L-BFGS-B",
+    r = scipy.optimize.minimize(fun, x0[P:], jac=True, method="L-BFGS-B",
                                 options=dict(maxiter=a.maxiter, maxfun=a.maxiter + 20, maxcor=20))
     d = np.load(ROOT / "rhf_hamiltonians" / f"{name}.npz")
     fid = json.load(open(ROOT / "pretrain" / "opt_true" / "results" / "followups" / "qsd_fidelity" / f"{name}.json"))
     e_fci, e_cc = fid["e_fci"], float(d["e_ccsd"])
     cei = json.load(open(ROOT / "pretrain" / "opt_true" / "results" / "followups" / "qsd_ceiling" / f"{name}.json"))
     e_single_opt = cei["starts"][f"opt_{a.ground}"]["e_start"]
-    rec = dict(name=name, ground=a.ground, n_refs=len(nq.refs), e_fci=e_fci, e_ccsd=e_cc, e_noqe_start=e_start,
+    rec = dict(name=name, ground=a.ground, freeze_ground=a.freeze_ground, n_refs=len(nq.refs), e_fci=e_fci,
+               e_ccsd=e_cc, e_noqe_start=e_start,
                e_noqe_opt=float(r.fun), n_evals=nq.n_eval, history=hist, e_single_opt=e_single_opt,
                t=time.time() - t0, message=str(r.message))
     ratio = lambda E: (E - e_fci) / (e_cc - e_fci)  # noqa: E731
     print(f"[{name}] NOQE start {ratio(e_start):.2f} -> optimized {ratio(r.fun):.2f} x CCSD error "
           f"({nq.n_eval} evals, {rec['t']:.0f}s); single-reference L-BFGS ceiling {ratio(e_single_opt):.2f}", flush=True)
     RES.mkdir(parents=True, exist_ok=True)
-    json.dump(rec, open(RES / f"{name}__{a.ground}.json", "w"), indent=1)
+    json.dump(rec, open(RES / f"{name}__{a.ground}{'__exonly' if a.freeze_ground else ''}.json", "w"), indent=1)
 
 
 def main():
@@ -163,6 +165,7 @@ def main():
     ap.add_argument("--n-ex", type=int, default=3)
     ap.add_argument("--maxiter", type=int, default=100)
     ap.add_argument("--check-grad", action="store_true")
+    ap.add_argument("--freeze-ground", action="store_true", help="optimize only the excited references")
     a = ap.parse_args()
     for name in a.names:
         run(name, a)
