@@ -1,0 +1,41 @@
+{
+ "per_molecule": {
+  "C2H3N_rxn2857_P": {
+   "rl4n29f": {
+    "E": -130.3842994045235,
+    "corr_frac": 0.7377213312867974
+   },
+   "sftp3": {
+    "E": -130.38898771046152,
+    "corr_frac": 0.7605128827967923
+   }
+  },
+  "C2H3N_rxn2857_R": {
+   "rl4n29f": {
+    "E": -130.43746871614562,
+    "corr_frac": 0.7409617593088371
+   },
+   "sftp3": {
+    "E": -130.43580451610003,
+    "corr_frac": 0.7335523243348173
+   }
+  },
+  "C2H3N_rxn2857_TS": {
+   "rl4n29f": {
+    "E": -130.28487625448122,
+    "corr_frac": 0.6804692694788321
+   },
+   "sftp3": {
+    "E": -130.29401832105845,
+    "corr_frac": 0.7238666561158178
+   }
+  }
+ },
+ "args": {
+  "dump": [
+   "runs_ot/energy_tasks/sft_pilot_train3.pkl"
+  ],
+  "out": "pretrain/opt_true/results/sft/energy_pilot_train3.json"
+ },
+ "wall_s": 9.888034105300903
+}

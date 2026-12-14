@@ -359,12 +359,25 @@ class LUCJGradGPU:
         return (-2.0 * same.imag).cpu().numpy(), (-2.0 * ab.imag).cpu().numpy()
 
     # ------------------------------------------------------------------ public
-    @torch.no_grad()
     def energy_grad(self, x, want_grad=True):
         n, R = self.norb, self.n_reps
         x = np.asarray(x, dtype=np.float64)
         Ks, Jaa, Jab = unpack_x(x, n, R)
         Us = [scipy.linalg.expm(K) for K in Ks]
+        if not want_grad:
+            return self.energy_grad_u(Us, Jaa, Jab, want_grad=False)
+        E, M, gJaa, gJab = self.energy_grad_u(Us, Jaa, Jab)
+        grad = []
+        for r in range(R):
+            N = scipy.linalg.expm_frechet(Ks[r], M[r], compute_expm=False)
+            grad += [grad_params_from_N(N), gJaa[r], gJab[r]]
+        return E, np.concatenate(grad)
+
+    @torch.no_grad()
+    def energy_grad_u(self, Us, Jaa, Jab, want_grad=True):
+        """Energy for given orbital rotations Us (R unitaries) and Jastrow phases; with want_grad also the
+        matrices M_r with dE = 2 Re tr(M_r dU_r) and the Jastrow gradients (gJaa (R, n-1), gJab (R, n))."""
+        n, R = self.norb, self.n_reps
         Ws = [Us[0].conj().T] + [Us[r].conj().T @ Us[r - 1] for r in range(1, R)] + [self.F @ Us[-1]]
         phi, lam, sig = self.phi, self.lam, self.sig
         with torch.cuda.device(self.device):
@@ -414,11 +427,7 @@ class LUCJGradGPU:
             M[r] += (Us[r - 1] @ Gam[r]).conj().T
             M[r - 1] += Gam[r] @ Us[r].conj().T
         M[R - 1] += Gam[R] @ self.F                                           # W_f = F U_L
-        grad = []
-        for r in range(R):
-            N = scipy.linalg.expm_frechet(Ks[r], M[r], compute_expm=False)
-            grad += [grad_params_from_N(N), gJaa[r], gJab[r]]
-        return E, np.concatenate(grad)
+        return E, M, gJaa, gJab
 
     def corr_pct(self, E):
         return 100.0 * (self.e_hf - E) / (self.e_hf - self.e_ccsd)

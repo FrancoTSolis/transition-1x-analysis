@@ -1,0 +1,21 @@
+{
+ "policy": "rl_runs/grpo_n29_tn/policy_last.pt",
+ "train": [
+  "runs_ot/sft_teacher/pilot_train.txt"
+ ],
+ "val": [
+  "runs_ot/sft_teacher/pilot_val.txt"
+ ],
+ "out": "rl_runs/sft_slot_pilot_lr1e-4",
+ "lam": 0.005,
+ "wz": 1.0,
+ "lr": 0.0001,
+ "zhead_lr": 0.001,
+ "batch": 4,
+ "steps": 1500,
+ "eval_every": 25,
+ "seed": 0,
+ "init": "runs_ot/slotall_T4/best.pt",
+ "prefix_T": 3,
+ "base_policy": "rl_runs/grpo_n29_tn/policy_last.pt"
+}

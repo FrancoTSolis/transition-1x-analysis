@@ -1,0 +1,13 @@
+== scai3 GPU 0: runs_ot/sft_teacher/stream_c.txt (Fri Dec 11 11:08:35 AM PST 2026)
+[C3HN_rxn2586_P] norb 17: 61.53% -> 78.30% in 60 evals (904s), |a*-a0| 2.322
+[C3HN_rxn2586_R] norb 17: 68.20% -> 82.73% in 60 evals (904s), |a*-a0| 1.750
+[C3HN_rxn2586_TS] norb 17: 61.63% -> 78.52% in 60 evals (905s), |a*-a0| 2.200
+[C3HN_rxn2587_P] norb 17: 65.18% -> 83.16% in 60 evals (904s), |a*-a0| 2.065
+[C3HN_rxn2587_R] norb 17: 68.20% -> 82.76% in 60 evals (904s), |a*-a0| 1.778
+[C2HNO_rxn4439_P] norb 17: 68.75% -> 83.66% in 60 evals (557s), |a*-a0| 1.587
+[C2HNO_rxn4439_R] norb 17: 71.44% -> 85.74% in 60 evals (556s), |a*-a0| 1.855
+[C2HNO_rxn4439_TS] norb 17: 68.50% -> 85.30% in 60 evals (559s), |a*-a0| 1.762
+[C2HNO_rxn4440_P] norb 17: 66.24% -> 89.77% in 60 evals (566s), |a*-a0| 1.910
+[C2HNO_rxn4440_R] norb 17: 71.44% -> 85.72% in 60 evals (575s), |a*-a0| 1.823
+[C2HNO_rxn4440_TS] norb 17: 67.94% -> 85.90% in 60 evals (558s), |a*-a0| 1.874
+== exit 0 (Fri Dec 11 01:27:30 PM PST 2026)

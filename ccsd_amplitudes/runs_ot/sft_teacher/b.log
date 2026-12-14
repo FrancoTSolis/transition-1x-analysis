@@ -1,0 +1,12 @@
+== scai2 GPU 3: runs_ot/sft_teacher/stream_b.txt (Fri Dec 11 11:08:34 AM PST 2026)
+[C2H3N_rxn2857_R] norb 15: 74.10% -> 87.22% in 60 evals (128s), |a*-a0| 1.450
+[C2H3N_rxn2858_R] norb 15: 74.10% -> 87.23% in 60 evals (130s), |a*-a0| 1.456
+[C2H4O_rxn0721_R] norb 16: 72.70% -> 85.24% in 60 evals (511s), |a*-a0| 1.434
+[C2H4O_rxn0722_P] norb 16: 71.20% -> 87.12% in 60 evals (510s), |a*-a0| 1.520
+[C2H4O_rxn0722_TS] norb 16: 67.70% -> 83.30% in 60 evals (512s), |a*-a0| 1.600
+[C2H4O_rxn0723_R] norb 16: 72.70% -> 85.24% in 60 evals (513s), |a*-a0| 1.435
+[C2H4O_rxn0724_R] norb 16: 72.70% -> 85.26% in 60 evals (513s), |a*-a0| 1.459
+[C2H4O_rxn2506_R] norb 16: 75.50% -> 88.57% in 60 evals (514s), |a*-a0| 1.700
+[C2H4O_rxn2507_R] norb 16: 75.50% -> 88.59% in 60 evals (514s), |a*-a0| 1.726
+[C2N2_rxn3923_R] norb 16: 68.48% -> 83.58% in 60 evals (514s), |a*-a0| 1.834
+== exit 0 (Fri Dec 11 12:23:18 PM PST 2026)

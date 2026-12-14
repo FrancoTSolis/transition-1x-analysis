@@ -78,6 +78,9 @@ ccsd_amplitudes/rl_runs/followups/**/*.npz
 ccsd_amplitudes/rl_runs/followups/**/*.pkl
 ccsd_amplitudes/rl_runs/followups/**/*TNKET*
 ccsd_amplitudes/rl_runs/followups/**/tnq_*/
+# SFT / exact-gradient fine-tuning (Dec 2026): task pickles and teacher arrays are regenerable
+ccsd_amplitudes/rl_runs/**/*.pkl
+ccsd_amplitudes/runs_ot/sft_teacher/*.npz
 
 ccsd_amplitudes/avijit_simulator/conversation_reflection.txt
 

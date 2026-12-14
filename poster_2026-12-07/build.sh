@@ -1,20 +1,27 @@
 #!/bin/bash
-# Copies the figures into figs/ and renders poster.pdf (48 x 36 in) plus a 1/4-scale PNG preview.
-# Needs Node >= 22.12 for marp-cli 4.5 and a Chrome; the paths below are the scratch installs on scai2.
-set -e
+# Render the existing vector figures and Markdown as an 18 x 24 in portrait PDF.
+# To refresh the data figures, run ccsd_amplitudes/slides/make_boss_figs.py from the repo.
+set -euo pipefail
 cd "$(dirname "$0")"
-R=..
-mkdir -p figs
-cp $R/ccsd_amplitudes/slides/fig_v5_sizes.png $R/ccsd_amplitudes/slides/fig_brandon_convergence.png figs/
-cp $R/ccsd_amplitudes/slides/fig_qsd_poster.png figs/ 2>/dev/null || echo "fig_qsd_poster.png not made yet"
-cp $R/orbital_ordering/figs/fig_pareto.png $R/orbital_ordering/slides/figs/slide_fig1_topologies.png figs/
-NODE=${NODE:-/tmp/node22/bin/node}
-MARP=${MARP:-/home/fts/miniconda3/lib/node_modules/@marp-team/marp-cli/marp-cli.js}
-export CHROME_PATH=${CHROME_PATH:-/home/fts/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome}
-$NODE $MARP poster.md --theme-set poster.css --html --allow-local-files --pdf -o poster.pdf
-${PY:-/home/fts/miniconda3/bin/python3} -c "
+
+for figure in figs/{pipeline,heavy_hex_lattice,slotnet,parameter_sizes,layout_heavy_hex,qsd_triptych}.svg; do
+  if [[ ! -s "$figure" ]]; then
+    printf 'Missing %s; run ccsd_amplitudes/slides/make_boss_figs.py first.\n' "$figure" >&2
+    exit 1
+  fi
+done
+
+NODE="${NODE:-/tmp/node22/bin/node}"
+MARP="${MARP:-$HOME/miniconda3/lib/node_modules/@marp-team/marp-cli/marp-cli.js}"
+export CHROME_PATH="${CHROME_PATH:-$HOME/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome}"
+"$NODE" "$MARP" poster.md --theme-set poster.css --html --allow-local-files --pdf -o poster.pdf
+
+"${PY:-$HOME/miniconda3/bin/python3}" - <<'PY'
 import fitz
-p = fitz.open('poster.pdf')[0]
-p.get_pixmap(dpi=24).save('poster_preview.png')
-print('page', p.rect.width / 72, 'x', p.rect.height / 72, 'in -> poster_preview.png')
-"
+
+with fitz.open("poster.pdf") as doc:
+    if len(doc) != 1 or tuple(doc[0].rect)[2:] != (1296.0, 1728.0):
+        raise SystemExit("Expected a single 18 × 24 inch portrait page.")
+    doc[0].get_pixmap(dpi=72).save("poster_preview.png")
+    print("Verified 18 × 24 inch portrait PDF; preview saved to poster_preview.png")
+PY

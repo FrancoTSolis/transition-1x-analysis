@@ -1,0 +1,50 @@
+== scai2 GPU 3: C3H4_rxn2391_R C3H4_rxn2391_P (Thu Dec 10 08:18:57 PM PST 2026)
+[C3H4_rxn2391_R] FCI vector loaded, E -114.6813626425
+== scai2 GPU 3: C3H4_rxn2391_R C3H4_rxn2391_P (Thu Dec 10 08:19:46 PM PST 2026)
+[C3H4_rxn2391_R] FCI vector loaded, E -114.6813626425
+Terminated
+== exit 143 (Thu Dec 10 08:20:14 PM PST 2026)
+[C3H4_rxn2391_R] 6 LUCJ states on the GPU in 81s
+[C3H4_rxn2391_R]   hf         F 0.8614  c_HF 1.0000  E err   236.03 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   pre4       F 0.9447  c_HF 0.9469  E err    70.28 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   rl4L       F 0.9527  c_HF 0.9255  E err    60.35 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   rl4n29f    F 0.9583  c_HF 0.9387  E err    54.88 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   label      F 0.9402  c_HF 0.9409  E err    72.98 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   truncated  F 0.8903  c_HF 0.9927  E err   180.11 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   cdf_lin    F 0.7143  c_HF 0.8200  E err   379.02 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]     pre4       Krylov dim  1: err    70.277 mHa  (190s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  2: err    13.299 mHa  (381s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  3: err     4.316 mHa  (550s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  4: err     1.640 mHa  (720s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  5: err     0.742 mHa  (862s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  6: err     0.354 mHa  (988s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  7: err     0.177 mHa  (1144s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  8: err     0.090 mHa  (1314s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  9: err     0.047 mHa  (1462s)
+[C3H4_rxn2391_R]     pre4       Krylov dim 10: err     0.025 mHa  (1608s)
+[C3H4_rxn2391_R]     pre4       Krylov dim 11: err     0.013 mHa  (1732s)
+[C3H4_rxn2391_R]     pre4       Krylov dim 12: err     0.008 mHa  (1865s)
+[C3H4_rxn2391_R] done (24 contractions, 1865s)
+[C3H4_rxn2391_P] FCI vector loaded, E -114.6581380459
+[C3H4_rxn2391_P] 6 LUCJ states on the GPU in 57s
+[C3H4_rxn2391_P]   hf         F 0.8388  c_HF 1.0000  E err   237.57 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_P]   pre4       F 0.9356  c_HF 0.9319  E err    81.25 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_P]   rl4L       F 0.9438  c_HF 0.9119  E err    75.46 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_P]   rl4n29f    F 0.9481  c_HF 0.9214  E err    68.94 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_P]   label      F 0.9385  c_HF 0.9225  E err    76.30 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_P]   truncated  F 0.8665  c_HF 0.9927  E err   201.11 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_P]   cdf_lin    F 0.5092  c_HF 0.6837  E err   652.79 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_P]     pre4       Krylov dim  1: err    81.254 mHa  (142s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  2: err    15.410 mHa  (281s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  3: err     5.194 mHa  (407s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  4: err     2.209 mHa  (553s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  5: err     1.131 mHa  (705s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  6: err     0.596 mHa  (855s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  7: err     0.318 mHa  (995s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  8: err     0.172 mHa  (1135s)
+[C3H4_rxn2391_P]     pre4       Krylov dim  9: err     0.093 mHa  (1278s)
+[C3H4_rxn2391_P]     pre4       Krylov dim 10: err     0.049 mHa  (1415s)
+[C3H4_rxn2391_P]     pre4       Krylov dim 11: err     0.026 mHa  (1519s)
+[C3H4_rxn2391_P]     pre4       Krylov dim 12: err     0.014 mHa  (1638s)
+[C3H4_rxn2391_P] done (24 contractions, 1638s)
+== exit 0 (Thu Dec 10 09:24:52 PM PST 2026)

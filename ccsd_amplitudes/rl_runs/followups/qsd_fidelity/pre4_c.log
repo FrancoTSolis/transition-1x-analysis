@@ -1,0 +1,14 @@
+== scai1 GPU 1: C3H4_rxn2391_R C3H4_rxn2391_TS (Thu Dec 10 06:37:56 PM PST 2026)
+[C3H4_rxn2391_R] FCI vector loaded, E -114.6813626425
+[C3H4_rxn2391_R] 6 LUCJ states on the GPU in 1470s
+[C3H4_rxn2391_R]   hf         F 0.8614  c_HF 1.0000  E err   236.03 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   pre4       F 0.9447  c_HF 0.9469  E err    70.28 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   rl4L       F 0.9527  c_HF 0.9255  E err    60.35 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   rl4n29f    F 0.9583  c_HF 0.9387  E err    54.88 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   label      F 0.9402  c_HF 0.9409  E err    72.98 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   truncated  F 0.8903  c_HF 0.9927  E err   180.11 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]   cdf_lin    F 0.7143  c_HF 0.8200  E err   379.02 mHa  sym_err 0.0e+00
+[C3H4_rxn2391_R]     pre4       Krylov dim  1: err    70.277 mHa  (672s)
+[C3H4_rxn2391_R]     pre4       Krylov dim  2: err    13.299 mHa  (1285s)
+Terminated
+== exit 143 (Thu Dec 10 08:17:28 PM PST 2026)

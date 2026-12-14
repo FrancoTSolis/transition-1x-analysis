@@ -1,0 +1,20 @@
+{
+ "policy": "rl_runs/grpo_n29_tn/policy_last.pt",
+ "train": [
+  "runs_ot/sft_teacher/gradft_test2.txt"
+ ],
+ "queue_root": "rl_queue/gradft_test",
+ "out": "rl_runs/gradft_test",
+ "lam": 0.005,
+ "lr": 0.0001,
+ "zhead_lr": 0.001,
+ "batch": 2,
+ "steps": 3,
+ "save_every": 10,
+ "max_grad_norm": 1.0,
+ "device": "cuda",
+ "seed": 0,
+ "init": "runs_ot/slotall_T4/best.pt",
+ "prefix_T": 3,
+ "base_policy": "rl_runs/grpo_n29_tn/policy_last.pt"
+}

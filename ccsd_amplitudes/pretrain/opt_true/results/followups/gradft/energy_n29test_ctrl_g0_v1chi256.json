@@ -1,0 +1,77 @@
+{
+ "per_molecule": {
+  "C4H5NO_rxn1667_TS": {
+   "g0": {
+    "E": -280.0969937117056,
+    "corr_frac": 0.6088911205265001,
+    "t": 415.2943203449249,
+    "worker": "local-gpu3-b",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn1111_TS": {
+   "g0": {
+    "E": -280.190124270439,
+    "corr_frac": 0.6582968083499517,
+    "t": 416.38405752182007,
+    "worker": "local-gpu3-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn0158_P": {
+   "g0": {
+    "E": -280.30171954669294,
+    "corr_frac": 0.6744622471326938,
+    "t": 408.26216888427734,
+    "worker": "local-gpu2-a",
+    "error": null
+   }
+  },
+  "C4H5NO_rxn0708_R": {
+   "g0": {
+    "E": -280.33193135738725,
+    "corr_frac": 0.6873826916195604,
+    "t": 420.2283732891083,
+    "worker": "local-gpu2-b",
+    "error": null
+   }
+  }
+ },
+ "meta": {
+  "C4H5NO_rxn1667_TS": {
+   "resid": {
+    "g0": 0.4254678410657336
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn1111_TS": {
+   "resid": {
+    "g0": 0.35522757274405975
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn0158_P": {
+   "resid": {
+    "g0": 0.3608065127301808
+   },
+   "norb": 29
+  },
+  "C4H5NO_rxn0708_R": {
+   "resid": {
+    "g0": 0.3466242495461518
+   },
+   "norb": 29
+  }
+ },
+ "args": {
+  "dump": [
+   "rl_runs/gradft_v1_eval/n29test_ctrl_g0.pkl"
+  ],
+  "queue_root": "/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/rl_queue/gradft_tn256",
+  "out": "pretrain/opt_true/results/followups/gradft/energy_n29test_ctrl_g0_v1chi256.json",
+  "skip_keys": [],
+  "only_names": null,
+  "kind": "tn"
+ },
+ "wall_s": 422.27655935287476
+}

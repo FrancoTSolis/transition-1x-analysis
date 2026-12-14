@@ -44,6 +44,12 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
 * **Reaction barriers.** 2-layer LUCJ overestimates barriers by ~15 kcal/mol against CCSD(T) (CCSD: 4.6).
 * **Engines.** The dm TN engine is accurate to 44 orbitals. MPS sampling works at 58 qubits (χ512 ≡ exact for QSCI).
   The diagonalization (1–2 M determinants at norb 29) is the bottleneck.
+* **Beyond GRPO (11–12 Dec).** SFT on L-BFGS-refined parameters collapses on held-out molecules (9 FCI molecules:
+  70.3 → 54.5–58.3 %). Exact-gradient energy fine-tuning from `rl4n29f` (`pretrain/rl/gradft_slot.py`, 18 molecules of
+  norb 15–16, 100 steps) gains +3.8 on the norb-17 C2HNO set and +1.7 on the 9 FCI molecules, but loses 1.2 on n29
+  test24 (66.5 → 65.3, 4/24 better); Krylov vectors to CCSD stay at 3. Numbers in
+  `pretrain/opt_true/results/followups/gradft/summary.json`; write-up in `../poster_2026-12-07/poster_talking_points.md`
+  (part 6).
 * **NERSC.** The 2027 ERCAP GPU note (`docs/nersc_2027_gpu_budget.md`, model `docs/nersc_2027_cost_model.py`) asks
   for 10,000 node-hours. It went to Brandon; the deadline was 5 Oct 2026.
 
@@ -58,7 +64,8 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
 | `pretrain/rl/tn_energy.py` | MPS energy, density-matrix engine (`method="dm"` on CUDA, `"zipup"` on CPU); verified |
 | `pretrain/rl/tn_energy_v1.py` | frozen zip-up engine. **Every n29 number in the docs used it** (`--tn-impl v1`) |
 | `pretrain/rl/tn_sampler.py` | perfect MPS sampling on the GPU, plus integrals in the samples' basis (F·S, not MO); tests in `tests/test_tn_sampler.py` |
-| `pretrain/rl/reward_queue.py`, `launch_workers.sh` | shared-filesystem energy queue. GPU guard: ≤ 2 user GPUs per machine on scai3–7. `worker --kind exact\|tn --chi --tn-impl --zip-margin --block2-threads`; env `THREADS`, `WORKER_ARGS` |
+| `pretrain/rl/reward_queue.py`, `launch_workers.sh` | shared-filesystem energy queue. GPU guard: ≤ 2 user GPUs per machine on scai3–7. `worker --kind exact\|tn\|grad --chi --tn-impl --zip-margin --block2-threads`; env `THREADS`, `WORKER_ARGS` |
+| `pretrain/rl/gradft_slot.py`, `sft_slot.py` | exact-gradient energy fine-tuning of a GRPO policy (adjoint gradients from `--kind grad` workers); SFT on L-BFGS targets from `ucj_init/opt_policy_family.py` (negative result) |
 | `pretrain/rl/queue_eval.py` | evaluate a task pickle through a queue (`--kind tn`, `--only-names`, `--skip-keys`) |
 | `pretrain/rl/report_tables.py` | prints every table of `docs/rl_larger_molecules.md` |
 | `pretrain/rl/hamiltonian.py`, `generate_compressed_targets.py` | active-space Hamiltonians (CPU, seconds); optimize=True labels (`--maxiter`, default 500) |
@@ -113,6 +120,8 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   `stale_s=1800`. Old orphan results in `rl_queue/*/done` are harmless.
 * **Backgrounding.** `cmd | tail && nohup x &` backgrounds the whole `&&` list; this once submitted an evaluation twice.
   A wait loop that runs `pgrep -f "<pattern>"` on its own command line matches itself and never exits.
+* **Env placement.** In `VAR=x cd dir && cmd`, VAR applies to `cd` only. On 12 Dec this started two workers without
+  `CUDA_VISIBLE_DEVICES`, on another user's GPU 0. Workers now refuse to start unless it names exactly one GPU.
 * **GPU memory.** An exact norb-18 worker next to TN workers on a 40 GB A100 ran out of memory. Size workers by the
   nvidia-smi footprint, which is 2–3× torch's allocated memory.
 * **Absolute values.** MPS χ256 (v1, zip margin 1.5) is 0.4–1.5 points below converged at n29. Comparisons between

@@ -1,0 +1,16 @@
+== scai1 GPU 0: C2H4O_rxn0724_P C3H4_rxn2391_P (Thu Dec 10 06:37:56 PM PST 2026)
+[C2H4O_rxn0724_P] FCI vector loaded, E -151.0101997608
+[C2H4O_rxn0724_P] 6 LUCJ states on the GPU in 828s
+[C2H4O_rxn0724_P]   hf         F 0.8571  c_HF 1.0000  E err   220.00 mHa  sym_err 0.0e+00
+[C2H4O_rxn0724_P]   pre4       F 0.9059  c_HF 0.9249  E err   131.52 mHa  sym_err 0.0e+00
+[C2H4O_rxn0724_P]   rl4L       F 0.9419  c_HF 0.9287  E err    80.20 mHa  sym_err 0.0e+00
+[C2H4O_rxn0724_P]   rl4n29f    F 0.9479  c_HF 0.9413  E err    77.24 mHa  sym_err 0.0e+00
+[C2H4O_rxn0724_P]   label      F 0.9388  c_HF 0.9376  E err    77.30 mHa  sym_err 0.0e+00
+[C2H4O_rxn0724_P]   truncated  F 0.8868  c_HF 0.9873  E err   190.18 mHa  sym_err 0.0e+00
+[C2H4O_rxn0724_P]   cdf_lin    F 0.3654  c_HF 0.6082  E err  1058.50 mHa  sym_err 0.0e+00
+[C2H4O_rxn0724_P]     pre4       Krylov dim  1: err   131.521 mHa  (644s)
+[C2H4O_rxn0724_P]     pre4       Krylov dim  2: err    25.630 mHa  (1207s)
+[C2H4O_rxn0724_P]     pre4       Krylov dim  3: err     8.118 mHa  (1738s)
+[C2H4O_rxn0724_P]     pre4       Krylov dim  4: err     3.283 mHa  (2254s)
+Terminated
+== exit 143 (Thu Dec 10 08:17:26 PM PST 2026)

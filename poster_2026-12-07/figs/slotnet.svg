@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="516.24pt" height="143.28pt" viewBox="0 0 516.24 143.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.8.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 143.28 
+L 516.24 143.28 
+L 516.24 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 12.241083 66.138048 
+L 142.234445 66.138048 
+L 142.234445 15.932736 
+L 12.241083 15.932736 
+z
+" clip-path="url(#p04ad0f0ce2)" style="fill: #ffffff; stroke: #c5d0dc; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 143.73474 40.966618 
+Q 153.724433 40.966618 162.428388 40.966618 
+" clip-path="url(#p04ad0f0ce2)" style="fill: none; stroke: #236aa6; stroke-width: 1.15; stroke-linecap: round"/>
+    <path d="M 158.028388 38.766618 
+L 162.428388 40.966618 
+L 158.028388 43.166618 
+z
+" clip-path="url(#p04ad0f0ce2)" style="fill: #236aa6; stroke: #236aa6; stroke-width: 1.15; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 165.915406 66.138048 
+L 298.428019 66.138048 
+L 298.428019 15.932736 
+L 165.915406 15.932736 
+z
+" clip-path="url(#p04ad0f0ce2)" style="fill: #edf4fb; stroke: #236aa6; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 299.926592 40.966618 
+Q 311.934038 40.966618 322.655745 40.966618 
+" clip-path="url(#p04ad0f0ce2)" style="fill: none; stroke: #236aa6; stroke-width: 1.15; stroke-linecap: round"/>
+    <path d="M 318.255745 38.766618 
+L 322.655745 40.966618 
+L 318.255745 43.166618 
+z
+" clip-path="url(#p04ad0f0ce2)" style="fill: #236aa6; stroke: #236aa6; stroke-width: 1.15; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 326.139782 66.138048 
+L 503.495067 66.138048 
+L 503.495067 15.932736 
+L 326.139782 15.932736 
+z
+" clip-path="url(#p04ad0f0ce2)" style="fill: #ffffff; stroke: #c5d0dc; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 77.237764 81.833085 
+Q 77.237764 75.087208 77.237764 69.62707 
+" clip-path="url(#p04ad0f0ce2)" style="fill: none; stroke: #236aa6; stroke-width: 1.15; stroke-linecap: round"/>
+    <path d="M 75.037764 74.02707 
+L 77.237764 69.62707 
+L 79.437764 74.02707 
+z
+" clip-path="url(#p04ad0f0ce2)" style="fill: #236aa6; stroke: #236aa6; stroke-width: 1.15; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 414.817425 66.138048 
+L 414.817425 83.331648 
+L 77.237764 83.331648 
+" clip-path="url(#p04ad0f0ce2)" style="fill: none; stroke: #236aa6; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #183458; font: 700 13px 'DejaVu Sans'; text-anchor: middle" x="77.237764" y="34.581517" transform="rotate(-0 77.237764 34.581517)">Pair tokens</text>
+   </g>
+   <g id="text_2">
+    <!-- Chemistry frame, $t_2$, -->
+    <g style="fill: #4e5e70" transform="translate(20.005764 47.004946)">
+     <text>
+      <tspan style="font: 11.2px 'DejaVu Sans'" x="0 7.855225 14.985352 21.906738 32.865601 35.991211 41.852417 46.263428 50.888672 57.546387 61.122437 65.083008 69.708252 76.602173 87.561035 94.482422 98.058472 111.356628" y="-0.640625">Chemistry frame, ,</tspan>
+      <tspan style="font: oblique 11.2px 'DejaVu Sans'" x="101.634521" y="-0.640625">t</tspan>
+      <tspan style="font: 7.84px 'DejaVu Sans'" x="106.045532" y="1.1640625">2</tspan>
+     </text>
+    </g>
+    <text style="fill: #4e5e70; font: 11.2px 'DejaVu Sans'" transform="translate(17.365889 59.824553)">residual and gradient</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #183458; font: 700 14.9px 'DejaVu Sans'; text-anchor: middle" x="232.171713" y="35.105798" transform="rotate(-0 232.171713 35.105798)">SlotNet</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #4e5e70; font: 11.1px 'DejaVu Sans'" transform="translate(182.981369 47.044981)">4 attention layers</text>
+    <text style="fill: #4e5e70; font: 11.1px 'DejaVu Sans'" transform="translate(170.599666 59.727581)">Predict a rotation step</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #183458; font: 700 13.8px 'DejaVu Sans'; text-anchor: middle" x="414.817425" y="34.802267" transform="rotate(-0 414.817425 34.802267)">Rotate and refit</text>
+   </g>
+   <g id="text_6">
+    <!-- $U\leftarrow U\exp(\Delta K)$ -->
+    <g style="fill: #4e5e70" transform="translate(375.190425 45.68654)">
+     <text>
+      <tspan style="font: oblique 11.9px 'DejaVu Sans'" x="0 23.268738 66.588135" y="-0.890625">UUK</tspan>
+      <tspan style="font: 11.9px 'DejaVu Sans'" x="11.005249 31.960449 39.266357 46.293945 53.831787 58.464661 74.375305" y="-0.890625">←exp(Δ)</tspan>
+     </text>
+    </g>
+    <!-- Solve for $J^*(U)$ -->
+    <g style="fill: #4e5e70" transform="translate(371.560925 61.50521)">
+     <text>
+      <tspan style="font: 11.9px 'DejaVu Sans'" x="0 7.537842 14.803162 18.102417 25.130005 32.435913 36.210632 40.391235 47.656555 52.538757 68.381189 81.705774" y="-0.171875">Solve for ()</tspan>
+      <tspan style="font: oblique 11.9px 'DejaVu Sans'" x="56.313477 73.014062" y="-0.171875">JU</tspan>
+      <tspan style="font: 8.33px 'DejaVu Sans'" x="62.277338" y="-4.765625">*</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="fill: #236aa6; font: 11.6px 'DejaVu Sans'; text-anchor: middle" x="245.523744" y="97.261329" transform="rotate(-0 245.523744 97.261329)">Reuse the model on the updated orbitals</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #4e5e70; font: 11.1px 'DejaVu Sans'; text-anchor: middle" x="256.608449" y="124.908218" transform="rotate(-0 256.608449 124.908218)">Initialize from geometry; fine-tune the fourth update on energy (GRPO).</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p04ad0f0ce2">
+   <rect x="6.19488" y="2.8656" width="503.85024" height="137.5488"/>
+  </clipPath>
+ </defs>
+</svg>

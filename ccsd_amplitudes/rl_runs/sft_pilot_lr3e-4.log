@@ -1,0 +1,25 @@
+train 15 molecules, val 3
+{"step": 0, "train_loss": 0.01423, "train_resid_frac": 1.0, "val_loss": 0.01351, "val_resid_frac": 1.0, "time": 1797021077.31224}
+{"step": 25, "train_loss": 0.01046, "train_resid_frac": 0.78387, "val_loss": 0.0125, "val_resid_frac": 0.91329, "time": 1797021084.27923, "batch_loss": 0.01167, "grad_norm": 0.03363}
+{"step": 50, "train_loss": 0.00722, "train_resid_frac": 0.55554, "val_loss": 0.01231, "val_resid_frac": 0.95047, "time": 1797021090.70599, "batch_loss": 0.00643, "grad_norm": 0.03504}
+{"step": 75, "train_loss": 0.00458, "train_resid_frac": 0.33759, "val_loss": 0.0115, "val_resid_frac": 1.02853, "time": 1797021096.86374, "batch_loss": 0.00528, "grad_norm": 0.0244}
+{"step": 100, "train_loss": 0.00285, "train_resid_frac": 0.19549, "val_loss": 0.0123, "val_resid_frac": 1.27145, "time": 1797021102.96021, "batch_loss": 0.00318, "grad_norm": 0.01571}
+{"step": 125, "train_loss": 0.00167, "train_resid_frac": 0.12286, "val_loss": 0.01301, "val_resid_frac": 1.38553, "time": 1797021108.664, "batch_loss": 0.00157, "grad_norm": 0.01248}
+{"step": 150, "train_loss": 0.001, "train_resid_frac": 0.08373, "val_loss": 0.01265, "val_resid_frac": 1.31549, "time": 1797021114.73218, "batch_loss": 0.00086, "grad_norm": 0.00876}
+{"step": 175, "train_loss": 0.00059, "train_resid_frac": 0.04959, "val_loss": 0.01292, "val_resid_frac": 1.39053, "time": 1797021120.2508, "batch_loss": 0.00054, "grad_norm": 0.00767}
+{"step": 200, "train_loss": 0.0004, "train_resid_frac": 0.03352, "val_loss": 0.01314, "val_resid_frac": 1.37864, "time": 1797021126.75647, "batch_loss": 0.00037, "grad_norm": 0.00863}
+{"step": 225, "train_loss": 0.00026, "train_resid_frac": 0.0222, "val_loss": 0.01318, "val_resid_frac": 1.42537, "time": 1797021133.17625, "batch_loss": 0.00022, "grad_norm": 0.00652}
+{"step": 250, "train_loss": 0.00019, "train_resid_frac": 0.01542, "val_loss": 0.01336, "val_resid_frac": 1.45893, "time": 1797021139.58499, "batch_loss": 0.00019, "grad_norm": 0.00679}
+{"step": 275, "train_loss": 0.00021, "train_resid_frac": 0.01633, "val_loss": 0.01321, "val_resid_frac": 1.42401, "time": 1797021146.24616, "batch_loss": 0.00029, "grad_norm": 0.00892}
+{"step": 300, "train_loss": 0.00013, "train_resid_frac": 0.01069, "val_loss": 0.01319, "val_resid_frac": 1.41141, "time": 1797021152.06262, "batch_loss": 9e-05, "grad_norm": 0.00584}
+{"step": 325, "train_loss": 8e-05, "train_resid_frac": 0.00568, "val_loss": 0.0133, "val_resid_frac": 1.42597, "time": 1797021158.64938, "batch_loss": 0.00011, "grad_norm": 0.0081}
+{"step": 350, "train_loss": 7e-05, "train_resid_frac": 0.00487, "val_loss": 0.01323, "val_resid_frac": 1.40765, "time": 1797021165.06281, "batch_loss": 5e-05, "grad_norm": 0.0047}
+{"step": 375, "train_loss": 4e-05, "train_resid_frac": 0.00346, "val_loss": 0.01332, "val_resid_frac": 1.41838, "time": 1797021171.84648, "batch_loss": 5e-05, "grad_norm": 0.00506}
+{"step": 400, "train_loss": 5e-05, "train_resid_frac": 0.00402, "val_loss": 0.01317, "val_resid_frac": 1.39227, "time": 1797021178.6905, "batch_loss": 4e-05, "grad_norm": 0.00484}
+{"step": 425, "train_loss": 3e-05, "train_resid_frac": 0.00256, "val_loss": 0.01329, "val_resid_frac": 1.41534, "time": 1797021184.87084, "batch_loss": 3e-05, "grad_norm": 0.00273}
+{"step": 450, "train_loss": 3e-05, "train_resid_frac": 0.00209, "val_loss": 0.01316, "val_resid_frac": 1.39531, "time": 1797021191.28707, "batch_loss": 2e-05, "grad_norm": 0.00272}
+{"step": 475, "train_loss": 4e-05, "train_resid_frac": 0.00371, "val_loss": 0.01313, "val_resid_frac": 1.39604, "time": 1797021197.87724, "batch_loss": 4e-05, "grad_norm": 0.00529}
+{"step": 500, "train_loss": 3e-05, "train_resid_frac": 0.00253, "val_loss": 0.01312, "val_resid_frac": 1.39348, "time": 1797021204.36719, "batch_loss": 3e-05, "grad_norm": 0.00517}
+{"step": 525, "train_loss": 4e-05, "train_resid_frac": 0.00301, "val_loss": 0.01311, "val_resid_frac": 1.39774, "time": 1797021211.00457, "batch_loss": 3e-05, "grad_norm": 0.00359}
+{"step": 550, "train_loss": 3e-05, "train_resid_frac": 0.00207, "val_loss": 0.01314, "val_resid_frac": 1.40856, "time": 1797021217.60238, "batch_loss": 3e-05, "grad_norm": 0.00558}
+{"step": 575, "train_loss": 4e-05, "train_resid_frac": 0.00291, "val_loss": 0.01309, "val_resid_frac": 1.36577, "time": 1797021224.24503, "batch_loss": 3e-05, "grad_norm": 0.00512}

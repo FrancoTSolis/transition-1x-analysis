@@ -2,11 +2,14 @@
 """Shared-filesystem reward queue: GRPO drivers submit LUCJ energy tasks, GPU workers on any machine claim them.
 
 Layout under <root> (on the shared /xuanwu-tank filesystem, visible from scai1-7):
-    pending/n<norb>_<na>_<nb>__<task_id>.pkl      task waiting for a worker (size in the name for routing)
+    pending/n<norb>_<na>_<nb>__<name>__<task_id>.pkl   task waiting for a worker (size and molecule in the name for
+                                                       routing; a worker first claims molecules it has cached)
     claimed/<worker>/<same file name>             task being computed (atomic rename = claim)
     done/<task_id>.pkl                            result {"id", "E", "info", "worker", "t"}
     workers/<worker>.json                         heartbeat {"host", "gpu", "max_norb", "time", "n_done"}
-Task pickle: {"id", "name", "U", "Z", "t1", "norb", "nelec", "kind"}.
+Task pickle: {"id", "name", "U", "Z", "t1", "norb", "nelec", "kind"}.  Kind "grad" (exact energy and its adjoint
+gradient, ucj_init.lucj_grad_gpu) also returns info["M"] (R, n, n) with dE = 2 Re tr(M_r dU_r) and info["gJaa"],
+info["gJab"] (dE/dZ on the (p, p+1) and (p, p) entries).
 
 Driver side:   ids = submit(root, tasks);  res = collect(root, ids)   (requeues tasks of dead workers)
 Worker side:   python3 -m pretrain.rl.reward_queue worker --root R --worker-id W --max-norb 18 [--dtype complex64]
@@ -50,7 +53,7 @@ def submit(root, tasks):
         tid = uuid.uuid4().hex[:16]
         t = dict(t, id=tid)
         na, nb = t["nelec"]
-        fn = f"n{t['norb']:02d}_{na}_{nb}__{tid}.pkl"
+        fn = f"n{t['norb']:02d}_{na}_{nb}__{t['name']}__{tid}.pkl"
         tmp = root / "pending" / (fn + ".tmp")
         with open(tmp, "wb") as f:
             pickle.dump(t, f)
@@ -152,27 +155,48 @@ def guard(extra=1, gpu=None):
     return len(g) + extra <= GPU_LIMIT, host, len(g)
 
 
+def _is_oom(e):
+    """GPU memory exhaustion: torch's CUDA OOM (a RuntimeError) or the engines' own budget MemoryError."""
+    return isinstance(e, MemoryError) or "out of memory" in str(e).lower()
+
+
 class EngineCache:
     """LRU cache of per-molecule energy engines (Hamiltonian tensors + string tables live on the GPU)."""
 
     def __init__(self, factory, max_items=4):
         self.factory, self.max_items, self.d = factory, max_items, OrderedDict()
 
+    def _evict(self, keep=None):
+        """Drop the least recently used engine other than `keep`; False if there is none."""
+        victim = next((k for k in self.d if k != keep), None)
+        if victim is None:
+            return False
+        old = self.d.pop(victim)
+        del old
+        import gc
+        gc.collect()
+        try:
+            import torch
+            torch.cuda.empty_cache()
+        except Exception:  # noqa: BLE001
+            pass
+        return True
+
     def get(self, name, norb, nelec):
         if name in self.d:
             self.d.move_to_end(name)
             return self.d[name]
         while len(self.d) >= self.max_items:
-            _, old = self.d.popitem(last=False)
-            del old
-            import gc
-            gc.collect()
+            self._evict()
+        while True:
+            # the GPU may hold less than max_items engines (other users' jobs, larger molecules): on running out of
+            # memory while building, free the least recently used engine and retry
             try:
-                import torch
-                torch.cuda.empty_cache()
-            except Exception:  # noqa: BLE001
-                pass
-        eng = self.factory(name, norb, nelec)
+                eng = self.factory(name, norb, nelec)
+                break
+            except (MemoryError, RuntimeError) as e:
+                if not _is_oom(e) or not self._evict():
+                    raise
         self.d[name] = eng
         return eng
 
@@ -186,6 +210,17 @@ def default_exact_factory(dtype_name="complex64", max_mem_gb=None):
         return LUCJEnergyGPU(d["one_body"], d["two_body"], float(d["constant"]), int(d["norb"]),
                              (int(d["nelec_a"]), int(d["nelec_b"])), device="cuda",
                              dtype=getattr(torch, dtype_name), max_mem_gb=max_mem_gb)
+    return make
+
+
+def grad_factory(wtile=32):
+    """Exact energy + adjoint gradient engines (ucj_init.lucj_grad_gpu); the final rotation comes from the dataset's
+    t1.  A small W tile keeps several engines on one GPU (the default sizes the tile to half the free memory)."""
+    def make(name, norb, nelec):
+        import numpy as np
+        from ucj_init.lucj_grad_gpu import LUCJGradGPU
+        t1 = np.load(ROOT / "rhf_dataset" / f"{name}.npz")["t1"].astype(np.float64)
+        return LUCJGradGPU.from_npz(name, ham_dir=ROOT / "rhf_hamiltonians", t1=t1, wtile=wtile, device="cuda")
     return make
 
 
@@ -262,9 +297,11 @@ def worker(root, worker_id, max_norb, factory, kinds=("exact",), poll=1.0, max_i
                 hb_path.unlink(missing_ok=True)
                 break
         cands = sorted((root / "pending").glob("n*.pkl"))
-        # largest systems first (they are the bottleneck), only sizes this GPU can hold
+        # molecules already in this worker's cache first, then the largest systems (they are the bottleneck);
+        # only sizes this GPU can hold
         cands = [f for f in cands if int(f.name[1:3]) <= max_norb]
-        cands.sort(key=lambda f: -int(f.name[1:3]))
+        parts = lambda f: f.name.split("__")  # noqa: E731
+        cands.sort(key=lambda f: (not (len(parts(f)) == 3 and parts(f)[1] in cache.d), -int(f.name[1:3])))
         claimed = None
         for f in cands:
             try:
@@ -290,8 +327,22 @@ def worker(root, worker_id, max_norb, factory, kinds=("exact",), poll=1.0, max_i
             eng = cache.get(t["name"], t["norb"], tuple(t["nelec"]))
             U = np.asarray(t["U"], dtype=np.complex128)
             W, _, Vh = np.linalg.svd(U)
-            out = eng.energy(W @ Vh, np.asarray(t["Z"], dtype=np.float64), t1=t.get("t1"))
+            Z = np.asarray(t["Z"], dtype=np.float64)
             extra = {}
+            if t.get("kind") == "grad":
+                n = Z.shape[-1]
+                args_g = (list(W @ Vh), Z[:, np.arange(n - 1), np.arange(1, n)], np.diagonal(Z, axis1=1, axis2=2))
+                try:
+                    out, M, gJaa, gJab = eng.energy_grad_u(*args_g)
+                except (MemoryError, RuntimeError) as e:
+                    if not _is_oom(e):
+                        raise
+                    while cache._evict(keep=t["name"]):        # make room next to this engine, then retry once
+                        pass
+                    out, M, gJaa, gJab = eng.energy_grad_u(*args_g)
+                extra = {"M": np.stack(M), "gJaa": gJaa, "gJab": gJab}
+            else:
+                out = eng.energy(W @ Vh, Z, t1=t.get("t1"))
             if isinstance(out, tuple):                 # TN engines return (E, info)
                 out, tinfo = out
                 extra = {k: float(v) for k, v in tinfo.items() if k in ("discarded_sum", "max_bond", "t_total")}
@@ -324,7 +375,8 @@ def main():
     w.add_argument("--max-items", type=int, default=1)
     w.add_argument("--idle-exit", type=float, default=None, help="exit after this many idle seconds")
     w.add_argument("--no-guard", action="store_true")
-    w.add_argument("--kind", default="exact", choices=["exact", "tn"])
+    w.add_argument("--kind", default="exact", choices=["exact", "tn", "grad"])
+    w.add_argument("--wtile", type=int, default=32, help="W tile of the gradient engines (--kind grad)")
     w.add_argument("--chi", type=int, default=256, help="MPS bond dimension for --kind tn")
     w.add_argument("--zip-margin", type=float, default=1.5, help="zip-up margin for --kind tn")
     w.add_argument("--block2-threads", type=int, default=1, help="CPU threads for block2 <H> (--kind tn)")
@@ -338,6 +390,11 @@ def main():
               f"{'OK' if ok else 'REFUSE'}")
         sys.exit(0 if ok else 1)
     if args.cmd == "worker":
+        gpu = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+        if not gpu or "," in gpu:
+            # an unpinned worker lands on GPU 0, which is usually someone else's
+            print("refusing to start: set CUDA_VISIBLE_DEVICES to exactly one GPU", flush=True)
+            sys.exit(2)
         if not args.no_guard:
             ok, host, n = guard(1, os.environ.get("CUDA_VISIBLE_DEVICES"))
             if not ok:
@@ -345,8 +402,8 @@ def main():
                 sys.exit(2)
         sys.path.insert(0, str(ROOT))
         fac = (tn_factory(args.chi, args.basis_cache, zip_margin=args.zip_margin, impl=args.tn_impl,
-                          block2_threads=args.block2_threads)
-               if args.kind == "tn"
+                          block2_threads=args.block2_threads) if args.kind == "tn"
+               else grad_factory(args.wtile) if args.kind == "grad"
                else default_exact_factory(args.dtype, args.max_mem_gb))
         worker(args.root, args.worker_id, args.max_norb, fac, kinds=(args.kind,), max_items=args.max_items,
                idle_exit=args.idle_exit)
