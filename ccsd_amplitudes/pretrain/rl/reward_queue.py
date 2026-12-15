@@ -333,7 +333,17 @@ def worker(root, worker_id, max_norb, factory, kinds=("exact",), poll=1.0, max_i
             W, _, Vh = np.linalg.svd(U)
             Z = np.asarray(t["Z"], dtype=np.float64)
             extra = {}
-            if t.get("kind") == "grad":
+            if t.get("kind") == "noqe":
+                from pretrain.rl.noqe_ft import noqe_task
+                try:
+                    out, extra = noqe_task(eng, t)
+                except (MemoryError, RuntimeError) as e:
+                    if not _is_oom(e):
+                        raise
+                    while cache._evict(keep=t["name"]):
+                        pass
+                    out, extra = noqe_task(eng, t)
+            elif t.get("kind") == "grad":
                 n = Z.shape[-1]
                 args_g = (list(W @ Vh), Z[:, np.arange(n - 1), np.arange(1, n)], np.diagonal(Z, axis1=1, axis2=2))
                 fn = eng.krylov2_grad_u if t.get("objective") == "krylov2" else eng.energy_grad_u
@@ -385,7 +395,7 @@ def main():
     w.add_argument("--max-items", type=int, default=1)
     w.add_argument("--idle-exit", type=float, default=None, help="exit after this many idle seconds")
     w.add_argument("--no-guard", action="store_true")
-    w.add_argument("--kind", default="exact", choices=["exact", "tn", "grad"])
+    w.add_argument("--kind", default="exact", choices=["exact", "tn", "grad", "noqe"])
     w.add_argument("--wtile", type=int, default=32, help="W tile of the gradient engines (--kind grad)")
     w.add_argument("--chi", type=int, default=256, help="MPS bond dimension for --kind tn")
     w.add_argument("--zip-margin", type=float, default=1.5, help="zip-up margin for --kind tn")
@@ -413,7 +423,7 @@ def main():
         sys.path.insert(0, str(ROOT))
         fac = (tn_factory(args.chi, args.basis_cache, zip_margin=args.zip_margin, impl=args.tn_impl,
                           block2_threads=args.block2_threads) if args.kind == "tn"
-               else grad_factory(args.wtile) if args.kind == "grad"
+               else grad_factory(args.wtile) if args.kind in ("grad", "noqe")
                else default_exact_factory(args.dtype, args.max_mem_gb))
         worker(args.root, args.worker_id, args.max_norb, fac, kinds=(args.kind,), max_items=args.max_items,
                idle_exit=args.idle_exit)

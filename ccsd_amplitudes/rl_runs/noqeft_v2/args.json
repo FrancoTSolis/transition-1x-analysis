@@ -1,0 +1,27 @@
+{
+ "eval": false,
+ "policy": "rl_runs/grpo_n29_tn/policy_last.pt",
+ "policy_tags": [],
+ "names_file": null,
+ "train": [
+  "runs_ot/sft_teacher/train_n1516_clean.txt"
+ ],
+ "queue_root": "rl_queue/noqeft_v1",
+ "out": "rl_runs/noqeft_v2",
+ "n_ex": 3,
+ "lam": 0.005,
+ "lr": 3e-05,
+ "zhead_lr": 0.001,
+ "batch": 6,
+ "steps": 100,
+ "save_every": 10,
+ "max_grad_norm": 1.0,
+ "device": "cuda",
+ "seed": 0,
+ "dtype": "complex128",
+ "freeze_ground": true,
+ "ground_policy": null,
+ "init": "runs_ot/slotall_T4/best.pt",
+ "prefix_T": 3,
+ "base_policy": "rl_runs/grpo_n29_tn/policy_last.pt"
+}

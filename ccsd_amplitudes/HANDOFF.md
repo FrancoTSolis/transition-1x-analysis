@@ -63,6 +63,11 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
     (single-LUCJ L-BFGS ceiling 3.8), mostly from the excited references.
   * Krylov-energy fine-tuning (`gradft_slot.py --objective krylov2`, run `rl_runs/k2ft_v1`, step 70): 2-vector
     error 2.02 -> 1.80 x CCSD on the 9 molecules, still 3 vectors to CCSD; n29 test 66.50 -> 66.11.
+  * NOQE-energy fine-tuning (`pretrain/rl/noqe_ft.py`, 15 Dec; the network reads an excited reference through
+    permuted frame rows and its own t2/t1): joint training (`rl_runs/noqeft_v1`) only improves the ground reference
+    (excited NOQE weights ~0.03 swamp their gradients); with the ground frozen (`noqeft_v2`, `noqeft_v3`) the
+    excited references improve on the training molecules but not on the held-out C2HNO set or the 9 FCI molecules
+    (median 10.46 x CCSD vs 10.19 with CCSD/MP2-fit excited correlators; per-molecule optimum 1.98 on the TSs).
 * **NERSC.** The 2027 ERCAP GPU note (`docs/nersc_2027_gpu_budget.md`, model `docs/nersc_2027_cost_model.py`) asks
   for 10,000 node-hours. It went to Brandon; the deadline was 5 Oct 2026.
 
@@ -80,6 +85,7 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
 | `pretrain/rl/reward_queue.py`, `launch_workers.sh` | shared-filesystem energy queue. GPU guard: ≤ 2 user GPUs per machine on scai3–7. `worker --kind exact\|tn\|grad --chi --tn-impl --zip-margin --block2-threads`; env `THREADS`, `WORKER_ARGS` |
 | `pretrain/rl/gradft_slot.py`, `sft_slot.py` | exact-gradient energy fine-tuning of a GRPO policy (adjoint gradients from `--kind grad` workers; `--objective krylov2` for the two-vector Krylov energy); SFT on L-BFGS targets from `ucj_init/opt_policy_family.py` (negative result) |
 | `pretrain/rl/krylov2_eval.py` | two-vector Krylov energies E2 of policy dumps (E2 below E_CCSD = two vectors beat CCSD; no FCI needed) |
+| `pretrain/rl/noqe_ft.py` | NOQE-energy fine-tuning (`reward_queue worker --kind noqe`; `--freeze-ground`) and NOQE evaluation of policies (`--eval`, `--ground-policy`); reference inputs from `runs_ot/noqe/<name>.npz` (`noqe.py --stage fit`) |
 | `pretrain/followups/fci_gpu.py`, `qsd_gpu.py`, `qsd_gpu_report.py` | GPU FCI-space Lanczos (complex128 `LUCJGradGPU.sigma`): FCI energy, fidelity (Gauss weight), Krylov curves, Lanczos coefficients per start |
 | `pretrain/followups/qsd_realtime.py`, `qsd_resources.py` | real-time Krylov with sampling noise from the stored coefficients; LUCJ vs Trotter-step gate counts |
 | `pretrain/followups/noqe.py`, `noqe_opt.py`, `noqe_report.py` | NOQE with LUCJ-correlated references (fit on CPU, solve on GPU); joint optimization of all references for the NOQE energy |
@@ -125,7 +131,7 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   * use `expanse/expanse.py`;
   * never print or copy the TOTP seed;
   * never touch the remote `fermi_arc/` directory, the conda env `negf`, or the original batch_screen project.
-* **Processes.** Never kill processes you did not start. As of 14 Dec (05:00) nothing from this project runs on scai2, scai3 or scai7.
+* **Processes.** Never kill processes you did not start. As of 15 Dec (02:40) nothing from this project runs on scai2, scai3 or scai7.
 * **Marp.** The system node is v6 and cannot run the installed marp-cli 4.5, which needs Node ≥ 22.12. PDF export also
   needs a Chrome (set `CHROME_PATH`). Download both into a scratch directory; they are not installed.
 
@@ -147,6 +153,9 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   (`FCIGPU.symmetrize`).
 * **Gradient checks need complex128.** Complex64 energies carry ~1e-7 Ha of rounding, so finite differences with step
   1e-4 are pure noise; complex64 gradients themselves agree with complex128 to ~1e-3.
+* **Duplicated launches.** Twice a detached launch ran twice, the copy starting when the launching command's `sleep`
+  ended (a NOQE solve; a training driver after a failed edit in the same tool batch). Launch in a call of its own
+  and check `ps` afterwards; `noqe_ft.py` refuses to start on a run directory that already has a log.
 * **scai3 GPUs 4/5 are contested.** Another user's script launches vLLM jobs on whichever scai3 GPU looks free; two
   of our norb-17 jobs collided with it on 14 Dec. Prefer scai7 or check for it first.
 * **GPU memory.** An exact norb-18 worker next to TN workers on a 40 GB A100 ran out of memory. Size workers by the

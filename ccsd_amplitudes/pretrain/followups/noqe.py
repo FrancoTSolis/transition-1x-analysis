@@ -80,13 +80,14 @@ def ccsd_in_basis(h1, h2, const, k, perm, conv_tol=1e-8, max_cycle=300):
 
 
 def label_correlator(t2, maxiter=500):
-    """(U, Z) of the label: regularized compressed DF (square pairs, reg 0.005), as generate_compressed_targets."""
+    """(U, Z, znorm) of the label: regularized compressed DF (square pairs, reg 0.005), as
+    generate_compressed_targets; znorm is the canonical init's norm (the network's zref input)."""
     from gauge_study.compressed_canonical import canonical_exact_init, compress_from_init, z_mask
     norb = t2.shape[0] + t2.shape[2]
     init = canonical_exact_init(t2, phase_mode="maxabs")
     r = compress_from_init(t2, init.Z * z_mask("square", norb)[None], init.U, connectivity="square",
                            regularization=0.005, znorm_ref=init.znorm_full, maxiter=maxiter)
-    return np.asarray(r["U"]), np.asarray(r["Z"])
+    return np.asarray(r["U"]), np.asarray(r["Z"]), float(init.znorm_full)
 
 
 def stage_fit(name, n_ex):
@@ -108,9 +109,10 @@ def stage_fit(name, n_ex):
         perm = np.array(sorted(occ) + sorted(set(range(n)) - set(occ)))
         t0 = time.time()
         r = ccsd_in_basis(h1, h2, const, k, perm)
-        U, Z = label_correlator(r["t2"])
-        out.update({f"perm{j}": perm, f"U{j}": U, f"Z{j}": Z, f"t1_{j}": r["t1"], f"e_det{j}": r["e_det"],
-                    f"e_ccsd{j}": r["e_ccsd"], f"conv{j}": r["converged"], f"method{j}": r["method"]})
+        U, Z, znorm = label_correlator(r["t2"])
+        out.update({f"perm{j}": perm, f"U{j}": U, f"Z{j}": Z, f"t1_{j}": r["t1"], f"t2_{j}": r["t2"],
+                    f"znorm{j}": znorm, f"e_det{j}": r["e_det"], f"e_ccsd{j}": r["e_ccsd"],
+                    f"conv{j}": r["converged"], f"method{j}": r["method"]})
         print(f"[{name}] ref {j + 1}: {i}^2 -> {k + a}^2 (|t2| {score[i, a]:.3f})  E_det {r['e_det']:.6f}  "
               f"E_corr-ref {r['e_ccsd']:.6f} ({r['method']})  ({time.time() - t0:.0f}s)", flush=True)
     WORK.mkdir(parents=True, exist_ok=True)

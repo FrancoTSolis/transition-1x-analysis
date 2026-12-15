@@ -1,0 +1,35 @@
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:344: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  sign * torch.as_tensor(jab, device=self.device, dtype=torch.float64))
+  C2H3N_rxn2858_P        v1_k90     NOQE   68.23%  single   67.87%
+  C2H3N_rxn2858_TS       v1_k90     NOQE   72.23%  single   72.15%
+  C2H4O_rxn0724_P        v1_k90     NOQE   71.46%  single   70.75%
+  C2H4O_rxn0724_TS       v1_k90     NOQE   70.56%  single   70.20%
+  C2H4O_rxn2507_P        v1_k90     NOQE   74.50%  single   74.11%
+  C2H4O_rxn2507_TS       v1_k90     NOQE   73.47%  single   73.26%
+  C3H4_rxn2391_P         v1_k90     NOQE   73.78%  single   73.73%
+  C3H4_rxn2391_R         v1_k90     NOQE   78.40%  single   78.34%
+  C3H4_rxn2391_TS        v1_k90     NOQE   70.64%  single   68.85%
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:344: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  sign * torch.as_tensor(jab, device=self.device, dtype=torch.float64))
+  C2H3N_rxn2858_P        v2_f20     NOQE   68.55%  single   68.07%
+  C2H3N_rxn2858_P        v2_f100    NOQE   68.46%  single   68.07%
+  C2H3N_rxn2858_TS       v2_f20     NOQE   70.33%  single   70.27%
+  C2H3N_rxn2858_TS       v2_f100    NOQE   70.35%  single   70.27%
+  C2H4O_rxn0724_P        v2_f20     NOQE   68.81%  single   67.37%
+  C2H4O_rxn0724_P        v2_f100    NOQE   68.31%  single   67.37%
+  C2H4O_rxn0724_TS       v2_f20     NOQE   66.91%  single   66.03%
+  C2H4O_rxn0724_TS       v2_f100    NOQE   66.48%  single   66.03%
+  C2H4O_rxn2507_P        v2_f20     NOQE   72.91%  single   72.61%
+  C2H4O_rxn2507_P        v2_f100    NOQE   72.78%  single   72.61%
+  C2H4O_rxn2507_TS       v2_f20     NOQE   69.47%  single   69.33%
+  C2H4O_rxn2507_TS       v2_f100    NOQE   69.43%  single   69.33%
+  C3H4_rxn2391_P         v2_f20     NOQE   72.61%  single   71.94%
+  C3H4_rxn2391_P         v2_f100    NOQE   72.37%  single   71.94%
+  C3H4_rxn2391_R         v2_f20     NOQE   77.98%  single   77.84%
+  C3H4_rxn2391_R         v2_f100    NOQE   77.93%  single   77.84%
+  C3H4_rxn2391_TS        v2_f20     NOQE   69.98%  single   68.87%
+  C3H4_rxn2391_TS        v2_f100    NOQE   69.72%  single   68.87%

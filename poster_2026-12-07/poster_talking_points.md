@@ -682,7 +682,7 @@
 * **起点越好，Krylov 越抗噪声。** 没有噪声时，网络起点比 HF 省 2 个向量（追平 CCSD 3 个对 5 个）。加上采样噪声以后差距变大：噪声 $10^{-5}$ 时 HF 在 10 个向量内追不上 CCSD，网络 5 个就够；噪声 $10^{-4}$ 时 HF 和逐分子拟合都追不上，网络 9 个；噪声 $10^{-3}$ 时谁都追不上，但网络的误差不到 HF 的一半。
 * **省掉的向量很值钱。** 一步时间演化（Trotter 步）要 7.4 万到 16 万个双比特门，整个 LUCJ 起点只要 1,400 个。
 * **17 轨道（34 比特）的 4 个过渡态上结论一样**：HF 5 个向量、网络 3 个、逐分子优化的上限 2 个；到化学精度 HF 8 个都不够，网络 6 个。加噪声以后差距同样变大。
-* **NOQE 本身有潜力，缺的是好的激发参考态。** 激发参考态的关联电路如果直接从 CCSD/MP2 振幅来，NOQE 只比单个 LUCJ 好 2 mHa 左右；但把各个参考态的关联电路针对 NOQE 能量优化以后，4 个过渡态的误差中位数从 CCSD 的 6.9 倍降到 2.0 倍，比单个 LUCJ 优化到收敛（3.8 倍）好将近一倍，而且不需要时间演化。
+* **NOQE 本身有潜力，缺的是好的激发参考态。** 激发参考态的关联电路如果直接从 CCSD/MP2 振幅来，NOQE 只比单个 LUCJ 好 2 mHa 左右；但把各个参考态的关联电路针对 NOQE 能量优化以后，4 个过渡态的误差中位数从 CCSD 的 6.9 倍降到 2.0 倍，比单个 LUCJ 优化到收敛（3.8 倍）好将近一倍，而且不需要时间演化。但直接拿 NOQE 能量训练网络（12 月 15 日）没有成功：学到的激发参考态关联电路推广不到新分子。
 * **直接拿 2 向量 Krylov 能量训练网络**：没见过的分子上 2 向量能量涨了约 1 个点，但 9 个 FCI 分子追平 CCSD 仍要 3 个向量；29 轨道测试集 66.1%（GRPO 模型 66.5%）。
 
 ## 2. 新名词
@@ -784,19 +784,36 @@
 * 有噪声时 Krylov 能量微调略好一点：噪声 $10^{-4}$ 时 8 个向量追平 CCSD（GRPO 模型 9 个）。
 * 29 轨道：测试集 66.50% → 66.11%（−0.39 ± 0.21，24 个里 9 个提高），验证集 65.45% → 65.88%（+0.42 ± 0.20）。比能量微调伤得少，但没超过 66.5%。
 
-## 9. NOQE 能量能不能当训练目标
+## 9. 直接拿 NOQE 能量当训练目标（12 月 15 日）
 
 * **有空间**：上面的优化说明，针对 NOQE 能量调好的关联电路能把误差从 CCSD 的 6.9 倍降到 2.0 倍（4 个过渡态的中位数），其中大部分来自激发参考态。
-* **还没训练，因为缺输入**：现在的网络只认识 HF 参考态的 CCSD 振幅。要让它给激发参考态出关联电路，需要用激发行列式上的 CCSD/MP2 振幅做新的训练数据；NOQE 能量的精确梯度已经写好了（`noqe_opt.py`），可以直接接到训练里。
+* **怎么让网络给激发参考态出关联电路**：化学坐标架是把固定的、由几何定义的杂化轨道写在分子轨道基下。换一个激发参考态只是把分子轨道重新排序，坐标架的行跟着换就行，其余特征都不变；t2、t1 用激发参考态自己的（CCSD，不收敛就用 MP2）。所以网络不用改结构就能读激发参考态。核对过：用原来的顺序和振幅喂进去，输出和基态完全一样；NOQE 的梯度和有限差分对到 7 位。
+* **训练**：和前两次微调一样的 18 个分子、100 步；每个分子 4 个参考态（HF + 3 个激发），损失就是 NOQE 能量。代码 `ccsd_amplitudes/pretrain/rl/noqe_ft.py`。
+
+| 版本 | 9 个 FCI 分子（中位数） | 其中 4 个过渡态 |
+|:--|--:|--:|
+| 单个 LUCJ（网络 + GRPO） | 10.71 | 7.08 |
+| NOQE，激发参考态用 CCSD/MP2 拟合 | 10.19 | 6.90 |
+| NOQE，所有参考态都用网络（没训练） | 10.52 | 6.99 |
+| NOQE，所有参考态一起训练（第 90 步） | 9.41 | 6.47 |
+| NOQE，HF 参考态固定、只训练激发参考态（第 20 步） | 10.46 | 7.06 |
+| NOQE，每个分子单独优化（上限） | — | 1.98 |
+
+（数字是误差是 CCSD 误差的几倍；挑 checkpoint 用的是 9 个 C2HNO 结构，和 Krylov 训练那次一样。）
+
+* **一起训练**：涨的几乎全是 HF 参考态本身（只看单个 LUCJ 也从 10.71 降到 9.51），相当于又做了一次能量微调；激发参考态的贡献反而从 0.5 个点降到 0.3 个点。原因是激发参考态在 NOQE 里的权重只有 0.03 左右，它们的梯度被 HF 参考态淹没了。
+* **固定 HF 参考态、只训练激发参考态**：训练分子上激发参考态的贡献从 0.7 个点涨到 1.9 个点；但没见过的 17 轨道分子上反而从 0.58 降到 0.42（加大学习率再训 45 步也一样），9 个 FCI 分子上也没有改善。学到的是训练分子特有的东西，推广不出去，和 SFT 那次的失败很像。
+* **结论**：NOQE 的空间是真的（每个分子单独优化能到 2 倍），但用现在 18 个分子的数据，网络学不会给激发参考态出“互补”的关联电路。要继续做，需要多得多的训练分子（12 轨道以下精确计算很便宜，可以上千个），或者换一种更好的激发参考态描述。对 poster 和文章来说，QSD 的主线仍然是 Krylov。
 
 ## 10. 被问到时怎么答
 
 * **“好的起点到真机上还有用吗？”** *“Under sampling noise the advantage grows. With exact time evolution and Gaussian noise on the Krylov matrices, Hartree–Fock no longer reaches CCSD within ten vectors at a relative noise of 1e-5, while our start needs five; at 1e-3 nothing reaches CCSD, but our error is half of Hartree–Fock's.”*
 * **“LUCJ 准备态本身不也要门吗？”** *“About 1,400 two-qubit gates, against 74,000 to 162,000 for a single double-factorized Trotter step of the same molecule. Saving two Krylov vectors removes at least two Trotter steps from the deepest circuit.”*
-* **“NOQE 呢？”** *“With references correlated by CCSD or MP2 amplitudes, NOQE barely improves on the single LUCJ state. Optimizing the references' correlators for the NOQE energy cuts the error from about seven to two times the CCSD error (median of four transition states), against 3.8 for the best single LUCJ state, so NOQE is promising if we can learn those correlators.”*
+* **“NOQE 呢？”** *“With references correlated by CCSD or MP2 amplitudes, NOQE barely improves on the single LUCJ state. Optimizing the references' correlators for the NOQE energy cuts the error from about seven to two times the CCSD error (median of four transition states), against 3.8 for the best single LUCJ state. Training our network on the NOQE energy did not generalize yet: the learned excited-reference correlators help the training molecules but not new ones.”*
 
 ## 11. 数据边界
 
 1. 9 个 FCI 分子在 GRPO 第一段、17 轨道的 C2HNO 在 GRPO 第二段都用来挑过 checkpoint；HF、逐分子拟合、Lin 的起点不受影响。
 2. 时间演化假设精确（没有 Trotter 误差），噪声是简化模型。
 3. NOQE 的优化只做了 4 个过渡态，150 步还没完全收敛；激发参考态只试了成对双激发。
+4. NOQE 训练只有 18 个训练分子、一个随机种子。
