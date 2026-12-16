@@ -104,3 +104,5 @@ orbital_ordering/rescore_*.json
 ccsd_amplitudes/rhf_hamiltonians_a12/
 ccsd_amplitudes/rhf_dataset_a12/
 ccsd_amplitudes/runs_ot/ranker_pilot/*.npz
+ccsd_amplitudes/runs_ot/noqe_v2_a12/*__pool.npz
+ccsd_amplitudes/runs_ot/noqe_v2_a12/amortize_molecules.pkl

@@ -99,7 +99,13 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   * 12-orbital truncations (`noqe_small.py`; `NOQE_V2_SPACE=_a12` switches every `noqe_v2.py` stage to them): same
     pattern (4 TSs: 4 references 0.56–0.97, 8 references 0.26–0.57 x CCSD) at about 15 min per molecule. The
     amortization data set (all 192 molecules with Hamiltonians, 4-reference ceilings) is built by
-    `rl_runs/noqe_a12_data.sh`.
+    `rl_runs/noqe_a12_data.sh`: fitted correlators median 15.1 x CCSD, ceilings 1.13 (76 of 192 below CCSD).
+  * Amortization, first try (`pretrain/rl/noqe_amortize.py`, runs `rl_runs/noqe_amortize_v*`): a transformer over
+    the orbital-pair tokens of all 4 references outputs corrections to the fitted LUCJ parameters and final rotations,
+    trained on the exact NOQE energy (reaction split: test = the 4 FCI reactions, 12 molecules; val 22; train 158).
+    After 40 epochs val 15.97 -> 12.3 and test 14.96 -> 12.6–12.8 (ceilings 1.12 / 1.29); the training set itself only
+    reaches 11–12, so the model underfits (larger steps diverge). Next: recycled refinement, or warm starts from
+    the ceiling solutions.
 * **Ranker pilot (16 Dec; `pretrain/rl/ranker_pilot.py`, results `results/followups/ranker_pilot/`).** Ranking a GRPO
   group is a gradient problem (true-gradient Spearman 0.976). A gradient head on the policy's pair features, trained
   on 14 molecules' exact gradients, has cosine 0.41 with the true gradient on the 9 FCI molecules and group Spearman
@@ -172,9 +178,9 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   * use `expanse/expanse.py`;
   * never print or copy the TOTP seed;
   * never touch the remote `fermi_arc/` directory, the conda env `negf`, or the original batch_screen project.
-* **Processes.** Never kill processes you did not start. As of 16 Dec (13:40) `rl_runs/noqe_a12_data.sh` (logs
-  `rl_runs/noqe_v2_a12/`) runs on scai2: 12 CPU fit processes, then 12 ceiling processes on GPUs 2, 3, 4 and 6
-  (three each; expect a few hours). Nothing else from this project runs on scai1, scai2, scai3 or scai7.
+* **Processes.** Never kill processes you did not start. As of 16 Dec (15:00) two amortization runs
+  (`rl_runs/noqe_amortize_v2`, `_v4`, 100 epochs) run on scai2 GPUs 2 and 4 until about 15:45. Nothing else from
+  this project runs on scai1, scai2, scai3 or scai7.
 * **Marp.** The system node is v6 and cannot run the installed marp-cli 4.5, which needs Node ≥ 22.12. PDF export also
   needs a Chrome (set `CHROME_PATH`). Download both into a scratch directory; they are not installed.
 

@@ -1,0 +1,47 @@
+{'test': 12, 'val': 22, 'train': 158}
+features built (86s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+{"type": "baseline", "val_start": 15.9665, "val_ceiling": 1.1198, "test_start": 14.9616, "test_ceiling": 1.2859}
+{"type": "epoch", "epoch": 1, "train": 14.7372, "val": 14.42, "test": 13.9734, "val_below": 0, "test_below": 0, "t": 201.7579}
+{"type": "epoch", "epoch": 2, "train": 14.3487, "val": 13.8998, "test": 13.6942, "val_below": 0, "test_below": 0, "t": 42.5203}
+{"type": "epoch", "epoch": 3, "train": 14.2286, "val": 13.8029, "test": 13.8246, "val_below": 0, "test_below": 0, "t": 36.9809}
+{"type": "epoch", "epoch": 4, "train": 14.0005, "val": 13.7718, "test": 13.7517, "val_below": 0, "test_below": 0, "t": 38.7348}
+{"type": "epoch", "epoch": 5, "train": 13.7176, "val": 13.686, "test": 13.6315, "val_below": 0, "test_below": 0, "t": 39.4155}
+{"type": "epoch", "epoch": 6, "train": 13.6561, "val": 13.7465, "test": 13.8355, "val_below": 0, "test_below": 0, "t": 42.9714}
+{"type": "epoch", "epoch": 7, "train": 13.6226, "val": 13.5947, "test": 13.8328, "val_below": 0, "test_below": 0, "t": 37.9313}
+{"type": "epoch", "epoch": 8, "train": 13.6594, "val": 13.809, "test": 13.6069, "val_below": 0, "test_below": 0, "t": 37.6543}
+{"type": "epoch", "epoch": 9, "train": 13.6627, "val": 13.4006, "test": 13.4113, "val_below": 0, "test_below": 0, "t": 52.0807}
+{"type": "epoch", "epoch": 10, "train": 13.564, "val": 13.732, "test": 13.7509, "val_below": 0, "test_below": 0, "t": 63.6051}
+{"type": "epoch", "epoch": 11, "train": 13.3229, "val": 13.3548, "test": 13.5929, "val_below": 0, "test_below": 0, "t": 65.8845}
+{"type": "epoch", "epoch": 12, "train": 13.5576, "val": 13.262, "test": 13.4597, "val_below": 0, "test_below": 0, "t": 65.3181}
+{"type": "epoch", "epoch": 13, "train": 13.2302, "val": 13.4046, "test": 13.6363, "val_below": 0, "test_below": 0, "t": 68.2591}
+{"type": "epoch", "epoch": 14, "train": 13.2177, "val": 13.4833, "test": 13.2749, "val_below": 0, "test_below": 0, "t": 65.4977}
+{"type": "epoch", "epoch": 15, "train": 13.1273, "val": 13.4088, "test": 13.4002, "val_below": 0, "test_below": 0, "t": 163.502}
+{"type": "epoch", "epoch": 16, "train": 13.3106, "val": 13.0694, "test": 13.438, "val_below": 0, "test_below": 0, "t": 151.1644}
+{"type": "epoch", "epoch": 17, "train": 13.1006, "val": 13.0526, "test": 13.5587, "val_below": 0, "test_below": 0, "t": 164.7091}
+{"type": "epoch", "epoch": 18, "train": 13.1883, "val": 13.1336, "test": 13.8251, "val_below": 0, "test_below": 0, "t": 131.6396}
+{"type": "epoch", "epoch": 19, "train": 13.2085, "val": 12.9911, "test": 13.407, "val_below": 0, "test_below": 0, "t": 46.9985}
+{"type": "epoch", "epoch": 20, "train": 12.9807, "val": 13.0613, "test": 13.522, "val_below": 0, "test_below": 0, "t": 67.0441}
+{"type": "epoch", "epoch": 21, "train": 13.1049, "val": 12.8873, "test": 13.7287, "val_below": 0, "test_below": 0, "t": 61.7143}
+{"type": "epoch", "epoch": 22, "train": 13.0183, "val": 12.6984, "test": 13.844, "val_below": 0, "test_below": 0, "t": 75.5735}
+{"type": "epoch", "epoch": 23, "train": 12.8009, "val": 12.7079, "test": 13.5013, "val_below": 0, "test_below": 0, "t": 87.7063}
+{"type": "epoch", "epoch": 24, "train": 12.8371, "val": 12.7131, "test": 13.3394, "val_below": 0, "test_below": 0, "t": 78.1163}
+{"type": "epoch", "epoch": 25, "train": 12.9361, "val": 12.8436, "test": 13.4525, "val_below": 0, "test_below": 0, "t": 51.0805}
+{"type": "epoch", "epoch": 26, "train": 12.6811, "val": 12.7192, "test": 13.4108, "val_below": 0, "test_below": 0, "t": 46.646}
+{"type": "epoch", "epoch": 27, "train": 12.7287, "val": 12.7157, "test": 13.2901, "val_below": 0, "test_below": 0, "t": 47.3121}
+{"type": "epoch", "epoch": 28, "train": 12.4467, "val": 12.485, "test": 13.3664, "val_below": 0, "test_below": 0, "t": 42.5668}
+{"type": "epoch", "epoch": 29, "train": 12.4828, "val": 12.6056, "test": 12.8705, "val_below": 0, "test_below": 0, "t": 48.6853}
+{"type": "epoch", "epoch": 30, "train": 12.5188, "val": 12.6175, "test": 13.1793, "val_below": 0, "test_below": 0, "t": 54.1042}
+{"type": "epoch", "epoch": 31, "train": 12.3697, "val": 12.5009, "test": 13.0305, "val_below": 0, "test_below": 0, "t": 60.3386}
+{"type": "epoch", "epoch": 32, "train": 12.4201, "val": 12.5337, "test": 12.9852, "val_below": 0, "test_below": 0, "t": 56.3619}
+{"type": "epoch", "epoch": 33, "train": 12.3887, "val": 12.5628, "test": 13.2494, "val_below": 0, "test_below": 0, "t": 63.0832}
+{"type": "epoch", "epoch": 34, "train": 12.486, "val": 12.6773, "test": 13.0266, "val_below": 0, "test_below": 0, "t": 58.288}
+{"type": "epoch", "epoch": 35, "train": 12.4114, "val": 12.404, "test": 12.982, "val_below": 0, "test_below": 0, "t": 64.9296}
+{"type": "epoch", "epoch": 36, "train": 12.3848, "val": 12.4046, "test": 12.8995, "val_below": 0, "test_below": 0, "t": 45.2407}
+{"type": "epoch", "epoch": 37, "train": 12.4601, "val": 12.4519, "test": 12.9401, "val_below": 0, "test_below": 0, "t": 46.6774}
+{"type": "epoch", "epoch": 38, "train": 12.3655, "val": 12.4424, "test": 12.8535, "val_below": 0, "test_below": 0, "t": 48.285}
+{"type": "epoch", "epoch": 39, "train": 12.2496, "val": 12.3958, "test": 12.9019, "val_below": 0, "test_below": 0, "t": 47.1745}
+{"type": "epoch", "epoch": 40, "train": 12.1362, "val": 12.2795, "test": 12.7584, "val_below": 0, "test_below": 0, "t": 49.3006}

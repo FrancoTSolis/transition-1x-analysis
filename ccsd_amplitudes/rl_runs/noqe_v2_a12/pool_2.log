@@ -1,0 +1,146 @@
+[C2H2O2_rxn3279_TS] 37 dressings (1s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2H2O2_rxn3279_TS] 74 H applications on the GPU (1s)
+[C2H2O2_rxn3279_TS] checks h00_diag_vs_pyscf 1.9e-07  h10_diag_vs_formula 1.1e-09  hermitian_h01_h10 4.7e-08  hermitian_h00 0.0e+00  hermitian_h11 6.1e-09
+[C2H3NO_rxn3840_P] 37 dressings (0s)
+[C2H3NO_rxn3840_P] 74 H applications on the GPU (1s)
+[C2H3NO_rxn3840_P] checks h00_diag_vs_pyscf 2.2e-07  h10_diag_vs_formula 4.6e-10  hermitian_h01_h10 7.5e-08  hermitian_h00 0.0e+00  hermitian_h11 7.2e-09
+[C2H3NO_rxn3841_R] 37 dressings (0s)
+[C2H3NO_rxn3841_R] 74 H applications on the GPU (1s)
+[C2H3NO_rxn3841_R] checks h00_diag_vs_pyscf 2.0e-07  h10_diag_vs_formula 1.2e-09  hermitian_h01_h10 1.3e-07  hermitian_h00 0.0e+00  hermitian_h11 1.1e-08
+[C2H3NO_rxn3842_TS] 37 dressings (0s)
+[C2H3NO_rxn3842_TS] 74 H applications on the GPU (1s)
+[C2H3NO_rxn3842_TS] checks h00_diag_vs_pyscf 1.5e-07  h10_diag_vs_formula 2.7e-09  hermitian_h01_h10 1.4e-07  hermitian_h00 0.0e+00  hermitian_h11 1.3e-08
+[C2H3N_rxn2858_P] 37 dressings (0s)
+[C2H3N_rxn2858_P] 74 H applications on the GPU (1s)
+[C2H3N_rxn2858_P] checks h00_diag_vs_pyscf 2.5e-07  h10_diag_vs_formula 2.1e-09  hermitian_h01_h10 8.3e-08  hermitian_h00 0.0e+00  hermitian_h11 2.4e-08
+[C2H4O_rxn0721_R] 37 dressings (0s)
+[C2H4O_rxn0721_R] 74 H applications on the GPU (1s)
+[C2H4O_rxn0721_R] checks h00_diag_vs_pyscf 2.0e-07  h10_diag_vs_formula 1.0e-09  hermitian_h01_h10 8.3e-08  hermitian_h00 0.0e+00  hermitian_h11 1.6e-08
+[C2H4O_rxn0722_TS] 37 dressings (0s)
+[C2H4O_rxn0722_TS] 74 H applications on the GPU (1s)
+[C2H4O_rxn0722_TS] checks h00_diag_vs_pyscf 2.0e-07  h10_diag_vs_formula 4.6e-10  hermitian_h01_h10 5.6e-08  hermitian_h00 0.0e+00  hermitian_h11 6.0e-09
+[C2H4O_rxn0724_P] 37 dressings (0s)
+[C2H4O_rxn0724_P] 74 H applications on the GPU (1s)
+[C2H4O_rxn0724_P] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 7.0e-10  hermitian_h01_h10 7.5e-08  hermitian_h00 0.0e+00  hermitian_h11 7.7e-09
+[C2H4O_rxn2506_R] 37 dressings (0s)
+[C2H4O_rxn2506_R] 74 H applications on the GPU (1s)
+[C2H4O_rxn2506_R] checks h00_diag_vs_pyscf 2.2e-07  h10_diag_vs_formula 1.2e-09  hermitian_h01_h10 5.5e-08  hermitian_h00 0.0e+00  hermitian_h11 1.2e-08
+[C2H4O_rxn2507_TS] 37 dressings (0s)
+[C2H4O_rxn2507_TS] 74 H applications on the GPU (1s)
+[C2H4O_rxn2507_TS] checks h00_diag_vs_pyscf 2.2e-07  h10_diag_vs_formula 1.4e-09  hermitian_h01_h10 4.9e-08  hermitian_h00 0.0e+00  hermitian_h11 7.0e-09
+[C2H6O_rxn2392_TS] 37 dressings (0s)
+[C2H6O_rxn2392_TS] 74 H applications on the GPU (1s)
+[C2H6O_rxn2392_TS] checks h00_diag_vs_pyscf 1.9e-07  h10_diag_vs_formula 9.3e-10  hermitian_h01_h10 1.2e-07  hermitian_h00 0.0e+00  hermitian_h11 1.1e-08
+[C2H6O_rxn2394_P] 37 dressings (1s)
+[C2H6O_rxn2394_P] 74 H applications on the GPU (1s)
+[C2H6O_rxn2394_P] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 1.4e-09  hermitian_h01_h10 7.3e-08  hermitian_h00 0.0e+00  hermitian_h11 9.3e-09
+[C2H6O_rxn4702_R] 37 dressings (1s)
+[C2H6O_rxn4702_R] 74 H applications on the GPU (1s)
+[C2H6O_rxn4702_R] checks h00_diag_vs_pyscf 2.0e-07  h10_diag_vs_formula 1.3e-09  hermitian_h01_h10 1.1e-07  hermitian_h00 0.0e+00  hermitian_h11 1.2e-08
+[C2HNO_rxn4439_TS] 37 dressings (1s)
+[C2HNO_rxn4439_TS] 74 H applications on the GPU (1s)
+[C2HNO_rxn4439_TS] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 2.0e-09  hermitian_h01_h10 9.1e-08  hermitian_h00 0.0e+00  hermitian_h11 1.9e-08
+[C2HNO_rxn4441_P] 37 dressings (0s)
+[C2HNO_rxn4441_P] 74 H applications on the GPU (1s)
+[C2HNO_rxn4441_P] checks h00_diag_vs_pyscf 1.9e-07  h10_diag_vs_formula 1.5e-09  hermitian_h01_h10 8.9e-08  hermitian_h00 0.0e+00  hermitian_h11 2.1e-08
+[C2HNO_rxn4442_R] 37 dressings (0s)
+[C2HNO_rxn4442_R] 74 H applications on the GPU (1s)
+[C2HNO_rxn4442_R] checks h00_diag_vs_pyscf 2.9e-07  h10_diag_vs_formula 1.9e-09  hermitian_h01_h10 9.8e-08  hermitian_h00 0.0e+00  hermitian_h11 9.9e-09
+[C2N2_rxn3923_TS] 37 dressings (0s)
+[C2N2_rxn3923_TS] 74 H applications on the GPU (1s)
+[C2N2_rxn3923_TS] checks h00_diag_vs_pyscf 2.2e-07  h10_diag_vs_formula 1.9e-09  hermitian_h01_h10 7.0e-08  hermitian_h00 0.0e+00  hermitian_h11 2.0e-08
+[C3H2O_rxn1389_P] 37 dressings (0s)
+[C3H2O_rxn1389_P] 74 H applications on the GPU (1s)
+[C3H2O_rxn1389_P] checks h00_diag_vs_pyscf 1.7e-07  h10_diag_vs_formula 2.6e-09  hermitian_h01_h10 9.9e-08  hermitian_h00 0.0e+00  hermitian_h11 1.3e-08
+[C3H2O_rxn1390_R] 37 dressings (0s)
+[C3H2O_rxn1390_R] 74 H applications on the GPU (1s)
+[C3H2O_rxn1390_R] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 2.6e-09  hermitian_h01_h10 5.0e-08  hermitian_h00 0.0e+00  hermitian_h11 1.2e-08
+[C3H2O_rxn1391_TS] 37 dressings (0s)
+[C3H2O_rxn1391_TS] 74 H applications on the GPU (1s)
+[C3H2O_rxn1391_TS] checks h00_diag_vs_pyscf 2.2e-07  h10_diag_vs_formula 1.3e-09  hermitian_h01_h10 8.5e-08  hermitian_h00 0.0e+00  hermitian_h11 7.0e-09
+[C3H5N3_rxn0062_TS] 37 dressings (0s)
+[C3H5N3_rxn0062_TS] 74 H applications on the GPU (1s)
+[C3H5N3_rxn0062_TS] checks h00_diag_vs_pyscf 1.9e-07  h10_diag_vs_formula 5.9e-10  hermitian_h01_h10 6.3e-08  hermitian_h00 0.0e+00  hermitian_h11 6.1e-09
+[C3H5N3_rxn0608_R] 37 dressings (1s)
+[C3H5N3_rxn0608_R] 74 H applications on the GPU (1s)
+[C3H5N3_rxn0608_R] checks h00_diag_vs_pyscf 1.5e-07  h10_diag_vs_formula 5.3e-10  hermitian_h01_h10 1.0e-07  hermitian_h00 0.0e+00  hermitian_h11 1.2e-08
+[C3H5N3_rxn0736_P] 37 dressings (0s)
+[C3H5N3_rxn0736_P] 74 H applications on the GPU (1s)
+[C3H5N3_rxn0736_P] checks h00_diag_vs_pyscf 1.9e-07  h10_diag_vs_formula 5.4e-10  hermitian_h01_h10 5.1e-08  hermitian_h00 0.0e+00  hermitian_h11 4.3e-09
+[C3H5N3_rxn1381_TS] 37 dressings (0s)
+[C3H5N3_rxn1381_TS] 74 H applications on the GPU (1s)
+[C3H5N3_rxn1381_TS] checks h00_diag_vs_pyscf 1.8e-07  h10_diag_vs_formula 8.8e-10  hermitian_h01_h10 5.4e-08  hermitian_h00 0.0e+00  hermitian_h11 5.6e-09
+[C3H5N3_rxn2264_R] 37 dressings (0s)
+[C3H5N3_rxn2264_R] 74 H applications on the GPU (1s)
+[C3H5N3_rxn2264_R] checks h00_diag_vs_pyscf 1.9e-07  h10_diag_vs_formula 5.2e-10  hermitian_h01_h10 3.9e-08  hermitian_h00 0.0e+00  hermitian_h11 3.9e-09
+[C3H5N3_rxn4065_R] 37 dressings (0s)
+[C3H5N3_rxn4065_R] 74 H applications on the GPU (1s)
+[C3H5N3_rxn4065_R] checks h00_diag_vs_pyscf 2.3e-07  h10_diag_vs_formula 6.3e-10  hermitian_h01_h10 7.1e-08  hermitian_h00 0.0e+00  hermitian_h11 7.2e-09
+[C3H5NO2_rxn0346_TS] 37 dressings (0s)
+[C3H5NO2_rxn0346_TS] 74 H applications on the GPU (1s)
+[C3H5NO2_rxn0346_TS] checks h00_diag_vs_pyscf 1.5e-07  h10_diag_vs_formula 4.4e-10  hermitian_h01_h10 5.3e-08  hermitian_h00 0.0e+00  hermitian_h11 6.1e-09
+[C3H5NO2_rxn1320_TS] 37 dressings (1s)
+[C3H5NO2_rxn1320_TS] 74 H applications on the GPU (1s)
+[C3H5NO2_rxn1320_TS] checks h00_diag_vs_pyscf 1.6e-07  h10_diag_vs_formula 3.8e-10  hermitian_h01_h10 3.5e-08  hermitian_h00 0.0e+00  hermitian_h11 3.7e-09
+[C3HN_rxn2586_TS] 37 dressings (1s)
+[C3HN_rxn2586_TS] 74 H applications on the GPU (1s)
+[C3HN_rxn2586_TS] checks h00_diag_vs_pyscf 2.2e-07  h10_diag_vs_formula 8.1e-10  hermitian_h01_h10 7.1e-08  hermitian_h00 0.0e+00  hermitian_h11 1.3e-08
+[C3HN_rxn9249_P] 37 dressings (0s)
+[C3HN_rxn9249_P] 74 H applications on the GPU (1s)
+[C3HN_rxn9249_P] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 2.0e-09  hermitian_h01_h10 7.0e-08  hermitian_h00 0.0e+00  hermitian_h11 1.7e-08
+[C4H2_rxn9388_R] 37 dressings (0s)
+[C4H2_rxn9388_R] 74 H applications on the GPU (1s)
+[C4H2_rxn9388_R] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 1.4e-09  hermitian_h01_h10 8.1e-08  hermitian_h00 0.0e+00  hermitian_h11 1.8e-08
+[C4H2_rxn9389_TS] 37 dressings (0s)
+[C4H2_rxn9389_TS] 74 H applications on the GPU (1s)
+[C4H2_rxn9389_TS] checks h00_diag_vs_pyscf 1.7e-07  h10_diag_vs_formula 5.3e-10  hermitian_h01_h10 4.4e-08  hermitian_h00 0.0e+00  hermitian_h11 3.4e-09
+[C4H5NO_rxn0429_R] 37 dressings (0s)
+[C4H5NO_rxn0429_R] 74 H applications on the GPU (1s)
+[C4H5NO_rxn0429_R] checks h00_diag_vs_pyscf 2.0e-07  h10_diag_vs_formula 5.8e-10  hermitian_h01_h10 4.5e-08  hermitian_h00 0.0e+00  hermitian_h11 2.5e-09
+[C4H5NO_rxn0708_R] 37 dressings (0s)
+[C4H5NO_rxn0708_R] 74 H applications on the GPU (1s)
+[C4H5NO_rxn0708_R] checks h00_diag_vs_pyscf 2.2e-07  h10_diag_vs_formula 1.6e-09  hermitian_h01_h10 6.3e-08  hermitian_h00 0.0e+00  hermitian_h11 7.5e-09
+[C4H5NO_rxn1174_TS] 37 dressings (0s)
+[C4H5NO_rxn1174_TS] 74 H applications on the GPU (1s)
+[C4H5NO_rxn1174_TS] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 6.3e-10  hermitian_h01_h10 4.9e-08  hermitian_h00 0.0e+00  hermitian_h11 3.7e-09
+[C4H5NO_rxn1671_TS] 37 dressings (0s)
+[C4H5NO_rxn1671_TS] 74 H applications on the GPU (1s)
+[C4H5NO_rxn1671_TS] checks h00_diag_vs_pyscf 1.8e-07  h10_diag_vs_formula 5.5e-10  hermitian_h01_h10 5.4e-08  hermitian_h00 0.0e+00  hermitian_h11 5.2e-09
+[C4H5NO_rxn2027_P] 37 dressings (0s)
+[C4H5NO_rxn2027_P] 74 H applications on the GPU (1s)
+[C4H5NO_rxn2027_P] checks h00_diag_vs_pyscf 2.0e-07  h10_diag_vs_formula 1.3e-09  hermitian_h01_h10 7.3e-08  hermitian_h00 0.0e+00  hermitian_h11 9.5e-09
+[C4H5NO_rxn2332_TS] 37 dressings (0s)
+[C4H5NO_rxn2332_TS] 74 H applications on the GPU (1s)
+[C4H5NO_rxn2332_TS] checks h00_diag_vs_pyscf 1.6e-07  h10_diag_vs_formula 2.4e-10  hermitian_h01_h10 3.5e-08  hermitian_h00 0.0e+00  hermitian_h11 3.0e-09
+[C4H5NO_rxn2712_P] 37 dressings (0s)
+[C4H5NO_rxn2712_P] 74 H applications on the GPU (1s)
+[C4H5NO_rxn2712_P] checks h00_diag_vs_pyscf 2.0e-07  h10_diag_vs_formula 4.6e-10  hermitian_h01_h10 4.1e-08  hermitian_h00 0.0e+00  hermitian_h11 4.6e-09
+[C4H5NO_rxn3003_P] 37 dressings (0s)
+[C4H5NO_rxn3003_P] 74 H applications on the GPU (1s)
+[C4H5NO_rxn3003_P] checks h00_diag_vs_pyscf 1.8e-07  h10_diag_vs_formula 5.7e-10  hermitian_h01_h10 4.8e-08  hermitian_h00 0.0e+00  hermitian_h11 3.4e-09
+[C4H5NO_rxn3139_TS] 37 dressings (0s)
+[C4H5NO_rxn3139_TS] 74 H applications on the GPU (1s)
+[C4H5NO_rxn3139_TS] checks h00_diag_vs_pyscf 1.5e-07  h10_diag_vs_formula 5.0e-10  hermitian_h01_h10 5.0e-08  hermitian_h00 0.0e+00  hermitian_h11 4.5e-09
+[C4H5NO_rxn3362_TS] 37 dressings (0s)
+[C4H5NO_rxn3362_TS] 74 H applications on the GPU (1s)
+[C4H5NO_rxn3362_TS] checks h00_diag_vs_pyscf 1.7e-07  h10_diag_vs_formula 8.4e-10  hermitian_h01_h10 7.0e-08  hermitian_h00 0.0e+00  hermitian_h11 9.2e-09
+[C4H5NO_rxn3833_TS] 37 dressings (0s)
+[C4H5NO_rxn3833_TS] 74 H applications on the GPU (1s)
+[C4H5NO_rxn3833_TS] checks h00_diag_vs_pyscf 1.7e-07  h10_diag_vs_formula 1.2e-09  hermitian_h01_h10 6.9e-08  hermitian_h00 0.0e+00  hermitian_h11 9.2e-09
+[C4H5NO_rxn4317_TS] 37 dressings (0s)
+[C4H5NO_rxn4317_TS] 74 H applications on the GPU (1s)
+[C4H5NO_rxn4317_TS] checks h00_diag_vs_pyscf 1.6e-07  h10_diag_vs_formula 7.9e-10  hermitian_h01_h10 4.1e-08  hermitian_h00 0.0e+00  hermitian_h11 4.5e-09
+[C4H9NO2_rxn6579_TS] 37 dressings (0s)
+[C4H9NO2_rxn6579_TS] 74 H applications on the GPU (1s)
+[C4H9NO2_rxn6579_TS] checks h00_diag_vs_pyscf 1.8e-07  h10_diag_vs_formula 4.2e-10  hermitian_h01_h10 5.8e-08  hermitian_h00 0.0e+00  hermitian_h11 3.3e-09
+[C5H5NO_rxn7940_P] 37 dressings (0s)
+[C5H5NO_rxn7940_P] 74 H applications on the GPU (1s)
+[C5H5NO_rxn7940_P] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 1.4e-09  hermitian_h01_h10 5.0e-08  hermitian_h00 0.0e+00  hermitian_h11 5.9e-09
+[C5H5N_rxn2354_P] 37 dressings (1s)
+[C5H5N_rxn2354_P] 74 H applications on the GPU (1s)
+[C5H5N_rxn2354_P] checks h00_diag_vs_pyscf 1.9e-07  h10_diag_vs_formula 3.1e-10  hermitian_h01_h10 4.0e-08  hermitian_h00 0.0e+00  hermitian_h11 3.3e-09
+[C7H16_rxn8743_R] 37 dressings (0s)
+[C7H16_rxn8743_R] 74 H applications on the GPU (1s)
+[C7H16_rxn8743_R] checks h00_diag_vs_pyscf 2.1e-07  h10_diag_vs_formula 2.0e-10  hermitian_h01_h10 2.2e-08  hermitian_h00 0.0e+00  hermitian_h11 9.4e-10
