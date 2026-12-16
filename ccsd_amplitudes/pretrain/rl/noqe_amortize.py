@@ -68,9 +68,10 @@ class Molecule:
         ceil = NV.RES / f"{name}__opt__{KEY}_N{NREF}_L1_F.json"
         self.ratio_ceiling = json.load(open(ceil))["ratio_opt"] if ceil.exists() else None
         p_idx, q_idx = np.triu_indices(n)
+        ru, cu = np.triu_indices(n, k=1)
         T = len(p_idx)
         feats, orb_p, orb_q, refi = [], [], [], []
-        e_det = []
+        e_det, x0_parts = [], []
         for a, (pair, perm) in enumerate(zip(M, perms)):
             occA, virA = perm[:k].tolist(), perm[k:].tolist()
             if pair is None:
@@ -96,6 +97,7 @@ class Molecule:
             K0 = Ks[0]
             LF = scipy.linalg.logm(orbital_rotation_from_t1_amplitudes(np.asarray(self.refs[a]["t1"], dtype=np.float64)))
             KF0 = 0.5 * (LF - LF.conj().T)
+            x0_parts += [self.refs[a]["x0"], np.concatenate([KF0[ru, cu].real, KF0[p_idx, q_idx].imag])]
             jaa = np.zeros((n, n))
             jaa[np.arange(n - 1), np.arange(1, n)] = Jaa[0]
             jab = np.diag(Jab[0])
@@ -119,12 +121,18 @@ class Molecule:
         self.refi = np.concatenate(refi)
         self.T = T
         self.p_idx, self.q_idx = p_idx, q_idx
+        self.x0 = np.concatenate(x0_parts)                         # the fitted start, NOQEModel(opt_f=True) layout
+        opt = NV.WORK / f"{name}__opt__{KEY}_N{NREF}_L1_F.npy"
+        self.dx_target = np.load(opt) - self.x0 if opt.exists() else None   # the ceiling's correction
+
+
+XCOLS = [10, 11, 12, 13, 14, 15]   # token feature columns that hold the current parameters, in CH order
 
 
 def load_molecules(names):
     """Molecules from the pickle cache in WORK (built once; feature construction runs CCSD/MP2 per reference)."""
     import pickle
-    path = NV.WORK / "amortize_molecules.pkl"
+    path = NV.WORK / "amortize_molecules_v2.pkl"
     cache = pickle.load(open(path, "rb")) if path.exists() else {}
     new = [n for n in names if n not in cache]
     for n in new:
@@ -162,11 +170,12 @@ def param_layout(n):
 # ====================================================================== network
 
 class Net(nn.Module):
-    def __init__(self, n_feat, n_orb=12, n_ref=NREF, d=96, layers=4, heads=4, scale=0.1):
+    def __init__(self, n_feat, n_orb=12, n_ref=NREF, d=96, layers=4, heads=4, scale=0.1, max_steps=8):
         super().__init__()
         self.inp = nn.Linear(n_feat, d)
         self.orb = nn.Embedding(n_orb, d)
         self.ref = nn.Embedding(n_ref, d)
+        self.step = nn.Embedding(max_steps, d)
         layer = nn.TransformerEncoderLayer(d, heads, 4 * d, dropout=0.0, batch_first=True, norm_first=True)
         self.enc = nn.TransformerEncoder(layer, layers)
         self.out = nn.Linear(d, len(CH))
@@ -174,8 +183,8 @@ class Net(nn.Module):
         nn.init.zeros_(self.out.bias)
         self.scale = scale
 
-    def forward(self, feats, orb_p, orb_q, refi):
-        h = self.inp(feats) + self.orb(orb_p) + self.orb(orb_q) + self.ref(refi)
+    def forward(self, feats, orb_p, orb_q, refi, step=0):
+        h = self.inp(feats) + self.orb(orb_p) + self.orb(orb_q) + self.ref(refi) + self.step(torch.full_like(refi, step))
         return self.scale * self.out(self.enc(h))
 
 
@@ -199,17 +208,27 @@ class Evaluator:
         return m
 
 
-def deltas(net, batch, stats, lay, n_par, dev):
+def deltas(net, batch, stats, lay, n_par, dev, recycle=1):
+    """Total parameter correction per molecule after `recycle` passes; each pass reads the current parameters into the
+    token features (columns XCOLS) and adds the network's output."""
+    ch, tok, par = (torch.as_tensor(lay[:, j], device=dev) for j in range(3))
+    mean = torch.as_tensor(stats[0], device=dev)
+    std = torch.as_tensor(stats[1], device=dev)
     out = []
     for mol in batch:
-        f = torch.as_tensor((mol.feats - stats[0]) / stats[1], device=dev)[None]
-        y = net(f, torch.as_tensor(mol.orb_p, device=dev)[None], torch.as_tensor(mol.orb_q, device=dev)[None],
-                torch.as_tensor(mol.refi, device=dev)[None])[0]                      # (NREF*T, 6)
-        y = y.view(NREF, mol.T, len(CH))
-        dx = torch.zeros(NREF, n_par, device=dev)
-        ch, tok, par = (torch.as_tensor(lay[:, j], device=dev) for j in range(3))
-        dx[:, par] = y[:, tok, ch]
-        out.append(dx.reshape(-1).double())
+        f0 = torch.as_tensor(mol.feats, device=dev).view(NREF, mol.T, -1)
+        op, oq, ri = (torch.as_tensor(v, device=dev)[None] for v in (mol.orb_p, mol.orb_q, mol.refi))
+        x0 = torch.as_tensor(mol.x0, device=dev, dtype=torch.float32).view(NREF, n_par)
+        x = x0
+        for t in range(recycle):
+            cur = torch.zeros(NREF, mol.T, len(CH), device=dev)
+            cur[:, tok, ch] = x[:, par]
+            f = torch.cat([f0[..., :XCOLS[0]], cur, f0[..., XCOLS[-1] + 1:]], -1).reshape(NREF * mol.T, -1)
+            y = net(((f - mean) / std)[None], op, oq, ri, step=t)[0].view(NREF, mol.T, len(CH))
+            dx = torch.zeros(NREF, n_par, device=dev)
+            dx[:, par] = y[:, tok, ch]
+            x = x + dx
+        out.append((x - x0).reshape(-1).double())
     return out
 
 
@@ -234,6 +253,13 @@ def main():
     ap.add_argument("--scale", type=float, default=0.1, help="output scale of the parameter corrections")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=8, help="CPU threads (torch); set OMP/MKL threads to match")
+    ap.add_argument("--d", type=int, default=96)
+    ap.add_argument("--layers", type=int, default=4)
+    ap.add_argument("--heads", type=int, default=4)
+    ap.add_argument("--recycle", type=int, default=1, help="refinement passes of the network")
+    ap.add_argument("--sup-epochs", type=int, default=0, help="warm start: epochs of regression on the ceilings")
+    ap.add_argument("--sup-lr", type=float, default=1e-3)
+    ap.add_argument("--cosine", action="store_true", help="cosine learning-rate decay within each phase")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
     torch.manual_seed(a.seed)
@@ -257,11 +283,20 @@ def main():
     mols = {s: [cache[n] for n in v] for s, v in split.items()}
     print(f"features ready ({time.time() - t0:.0f}s)", flush=True)
     allf = np.concatenate([m.feats for m in mols["train"]])
-    stats = (allf.mean(0), allf.std(0) + 1e-6)
+    # floor on the scales: some columns (e.g. Im K_F of the real fitted rotations) are constant at the start, and
+    # recycled passes would divide the network's own corrections by ~0
+    stats = (allf.mean(0), np.maximum(allf.std(0), 0.05))
     lay, n_par = param_layout(mols["train"][0].n)
-    net = Net(allf.shape[1], scale=a.scale).to(dev)
-    opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=1e-4)
+    net = Net(allf.shape[1], d=a.d, layers=a.layers, heads=a.heads, scale=a.scale).to(dev)
     ev = Evaluator(a.cache)
+    R = a.recycle
+    steps_per_epoch = -(-len(mols["train"]) // a.batch)
+
+    def make_opt(lr, epochs):
+        o = torch.optim.AdamW(net.parameters(), lr=lr, weight_decay=1e-4)
+        s = torch.optim.lr_scheduler.CosineAnnealingLR(o, max(1, epochs * steps_per_epoch), eta_min=0.05 * lr) \
+            if a.cosine else None
+        return o, s
     json.dump(dict(vars(a), split=split), open(out / "args.json", "w"), indent=1)
     log = open(out / "log.jsonl", "a")
 
@@ -274,6 +309,40 @@ def main():
     ceil = {s: np.array([m.ratio_ceiling for m in mols[s]]) for s in ("val", "test")}
     record(dict(type="baseline", val_start=float(np.median(base["val"])), val_ceiling=float(np.median(ceil["val"])),
                 test_start=float(np.median(base["test"])), test_ceiling=float(np.median(ceil["test"]))))
+
+    def evaluate():
+        net.eval()
+        with torch.no_grad():
+            rv = ratios(ev, mols["val"], deltas(net, mols["val"], stats, lay, n_par, dev, R))
+            rt = ratios(ev, mols["test"], deltas(net, mols["test"], stats, lay, n_par, dev, R))
+        net.train()
+        return rv, rt
+
+    # warm start: regression of the total correction onto the ceiling's correction (same orbital basis as the start)
+    if a.sup_epochs:
+        opt, sched = make_opt(a.sup_lr, a.sup_epochs)
+        for ep in range(1, a.sup_epochs + 1):
+            net.train()
+            order = rng.permutation(len(mols["train"]))
+            mse = []
+            for b0 in range(0, len(order), a.batch):
+                batch = [mols["train"][i] for i in order[b0:b0 + a.batch]]
+                dxs = deltas(net, batch, stats, lay, n_par, dev, R)
+                loss = sum(((dx - torch.as_tensor(mol.dx_target, device=dev)) ** 2).mean()
+                           for mol, dx in zip(batch, dxs)) / len(batch)
+                opt.zero_grad(set_to_none=True)
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
+                opt.step()
+                if sched:
+                    sched.step()
+                mse.append(float(loss))
+            if ep % 25 == 0 or ep == a.sup_epochs:
+                rv, rt = evaluate()
+                record(dict(type="sup", epoch=ep, mse=float(np.mean(mse)), val=float(np.median(rv)),
+                            test=float(np.median(rt)), val_below=int((rv < 1).sum()), test_below=int((rt < 1).sum())))
+        torch.save({"net": net.state_dict(), "stats": stats, "epoch": 0}, out / "warm.pt")
+    opt, sched = make_opt(a.lr, a.epochs)
     best = np.inf
     for ep in range(1, a.epochs + 1):
         net.train()
@@ -282,7 +351,7 @@ def main():
         t_ep = time.time()
         for b0 in range(0, len(order), a.batch):
             batch = [mols["train"][i] for i in order[b0:b0 + a.batch]]
-            dxs = deltas(net, batch, stats, lay, n_par, dev)
+            dxs = deltas(net, batch, stats, lay, n_par, dev, R)
             loss = 0.0
             for mol, dx in zip(batch, dxs):
                 m = ev.get(mol)
@@ -294,10 +363,9 @@ def main():
             loss.backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
-        net.eval()
-        with torch.no_grad():
-            rv = ratios(ev, mols["val"], deltas(net, mols["val"], stats, lay, n_par, dev))
-            rt = ratios(ev, mols["test"], deltas(net, mols["test"], stats, lay, n_par, dev))
+            if sched:
+                sched.step()
+        rv, rt = evaluate()
         rec = dict(type="epoch", epoch=ep, train=float(np.median(tr)), val=float(np.median(rv)),
                    test=float(np.median(rt)), val_below=int((rv < 1).sum()), test_below=int((rt < 1).sum()),
                    t=time.time() - t_ep)

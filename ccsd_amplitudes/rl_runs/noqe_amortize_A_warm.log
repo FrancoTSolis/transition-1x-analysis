@@ -1,0 +1,12 @@
+{'test': 12, 'val': 22, 'train': 158}
+features ready (0s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+{"type": "baseline", "val_start": 15.9665, "val_ceiling": 1.1198, "test_start": 14.9616, "test_ceiling": 1.2859}
+{"type": "sup", "epoch": 25, "mse": 0.0159, "val": 38.1363, "test": 29.1066, "val_below": 0, "test_below": 0}
+{"type": "sup", "epoch": 50, "mse": 0.0054, "val": 75.4365, "test": 61.8045, "val_below": 0, "test_below": 0}
+{"type": "sup", "epoch": 75, "mse": 0.0014, "val": 89.5361, "test": 67.3257, "val_below": 0, "test_below": 0}
+{"type": "sup", "epoch": 100, "mse": 0.0006, "val": 98.1667, "test": 67.8897, "val_below": 0, "test_below": 0}
+{"type": "sup", "epoch": 125, "mse": 0.0003, "val": 100.3298, "test": 67.2785, "val_below": 0, "test_below": 0}

@@ -1,0 +1,82 @@
+{'test': 12, 'val': 22, 'train': 158}
+features ready (0s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/pretrain/.train_venv/lib/python3.11/site-packages/torch/nn/modules/transformer.py:307: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+{"type": "baseline", "val_start": 15.9665, "val_ceiling": 1.1198, "test_start": 14.9616, "test_ceiling": 1.2859}
+{"type": "epoch", "epoch": 1, "train": 25.0889, "val": 16.8389, "test": 16.5305, "val_below": 0, "test_below": 0, "t": 192.0388}
+{"type": "epoch", "epoch": 2, "train": 15.8968, "val": 15.1482, "test": 15.2999, "val_below": 0, "test_below": 0, "t": 113.685}
+{"type": "epoch", "epoch": 3, "train": 15.1492, "val": 14.2887, "test": 14.6513, "val_below": 0, "test_below": 0, "t": 82.8691}
+{"type": "epoch", "epoch": 4, "train": 15.0022, "val": 14.5088, "test": 14.6175, "val_below": 0, "test_below": 0, "t": 56.6224}
+{"type": "epoch", "epoch": 5, "train": 14.3775, "val": 14.6568, "test": 13.3621, "val_below": 0, "test_below": 0, "t": 46.8936}
+{"type": "epoch", "epoch": 6, "train": 13.9871, "val": 15.1289, "test": 15.2206, "val_below": 0, "test_below": 0, "t": 49.5845}
+{"type": "epoch", "epoch": 7, "train": 14.1162, "val": 14.3325, "test": 14.8328, "val_below": 0, "test_below": 0, "t": 49.5952}
+{"type": "epoch", "epoch": 8, "train": 14.1595, "val": 15.6937, "test": 14.5998, "val_below": 0, "test_below": 0, "t": 56.8495}
+{"type": "epoch", "epoch": 9, "train": 14.1467, "val": 13.324, "test": 13.0858, "val_below": 0, "test_below": 0, "t": 58.2569}
+{"type": "epoch", "epoch": 10, "train": 13.6619, "val": 13.7259, "test": 13.5005, "val_below": 0, "test_below": 0, "t": 68.6912}
+{"type": "epoch", "epoch": 11, "train": 13.787, "val": 13.605, "test": 13.5251, "val_below": 0, "test_below": 0, "t": 65.1951}
+{"type": "epoch", "epoch": 12, "train": 13.444, "val": 14.3926, "test": 14.1733, "val_below": 0, "test_below": 0, "t": 57.089}
+{"type": "epoch", "epoch": 13, "train": 13.5945, "val": 13.5751, "test": 14.3154, "val_below": 0, "test_below": 0, "t": 52.4372}
+{"type": "epoch", "epoch": 14, "train": 13.2266, "val": 14.0839, "test": 14.0842, "val_below": 0, "test_below": 0, "t": 47.5867}
+{"type": "epoch", "epoch": 15, "train": 13.426, "val": 13.3463, "test": 13.2614, "val_below": 0, "test_below": 0, "t": 44.3477}
+{"type": "epoch", "epoch": 16, "train": 12.9877, "val": 13.4377, "test": 13.4533, "val_below": 0, "test_below": 0, "t": 44.7346}
+{"type": "epoch", "epoch": 17, "train": 12.9894, "val": 12.9999, "test": 13.0538, "val_below": 0, "test_below": 0, "t": 48.0719}
+{"type": "epoch", "epoch": 18, "train": 13.0626, "val": 13.657, "test": 14.5992, "val_below": 0, "test_below": 0, "t": 45.5132}
+{"type": "epoch", "epoch": 19, "train": 12.9556, "val": 12.6666, "test": 13.6375, "val_below": 0, "test_below": 0, "t": 42.0678}
+{"type": "epoch", "epoch": 20, "train": 12.9413, "val": 14.25, "test": 14.922, "val_below": 0, "test_below": 0, "t": 44.8565}
+{"type": "epoch", "epoch": 21, "train": 12.9467, "val": 13.305, "test": 13.9459, "val_below": 0, "test_below": 0, "t": 45.095}
+{"type": "epoch", "epoch": 22, "train": 12.8306, "val": 13.1351, "test": 13.4636, "val_below": 0, "test_below": 0, "t": 40.8382}
+{"type": "epoch", "epoch": 23, "train": 12.9127, "val": 14.7511, "test": 15.501, "val_below": 0, "test_below": 0, "t": 40.4332}
+{"type": "epoch", "epoch": 24, "train": 13.1629, "val": 13.1783, "test": 13.7817, "val_below": 0, "test_below": 0, "t": 43.8719}
+{"type": "epoch", "epoch": 25, "train": 12.365, "val": 12.5098, "test": 13.0398, "val_below": 0, "test_below": 0, "t": 40.9025}
+{"type": "epoch", "epoch": 26, "train": 12.4941, "val": 12.6695, "test": 13.8967, "val_below": 0, "test_below": 0, "t": 45.4574}
+{"type": "epoch", "epoch": 27, "train": 12.5067, "val": 12.4237, "test": 12.9582, "val_below": 0, "test_below": 0, "t": 48.0569}
+{"type": "epoch", "epoch": 28, "train": 12.6814, "val": 12.9023, "test": 12.9454, "val_below": 0, "test_below": 0, "t": 41.5618}
+{"type": "epoch", "epoch": 29, "train": 12.3624, "val": 13.2168, "test": 13.627, "val_below": 0, "test_below": 0, "t": 38.8977}
+{"type": "epoch", "epoch": 30, "train": 12.5313, "val": 13.0374, "test": 13.4202, "val_below": 0, "test_below": 0, "t": 39.4493}
+{"type": "epoch", "epoch": 31, "train": 12.181, "val": 13.3499, "test": 13.585, "val_below": 0, "test_below": 0, "t": 40.665}
+{"type": "epoch", "epoch": 32, "train": 11.8665, "val": 12.5866, "test": 13.7009, "val_below": 0, "test_below": 0, "t": 38.6651}
+{"type": "epoch", "epoch": 33, "train": 12.166, "val": 12.7759, "test": 13.2574, "val_below": 0, "test_below": 0, "t": 41.8128}
+{"type": "epoch", "epoch": 34, "train": 12.1575, "val": 12.6978, "test": 13.9097, "val_below": 0, "test_below": 0, "t": 42.9678}
+{"type": "epoch", "epoch": 35, "train": 12.2077, "val": 12.492, "test": 12.8204, "val_below": 0, "test_below": 0, "t": 38.7236}
+{"type": "epoch", "epoch": 36, "train": 11.7845, "val": 12.7221, "test": 13.0318, "val_below": 0, "test_below": 0, "t": 46.3836}
+{"type": "epoch", "epoch": 37, "train": 11.7328, "val": 12.5975, "test": 13.3272, "val_below": 0, "test_below": 0, "t": 41.9222}
+{"type": "epoch", "epoch": 38, "train": 11.6694, "val": 13.0832, "test": 12.8462, "val_below": 0, "test_below": 0, "t": 39.0984}
+{"type": "epoch", "epoch": 39, "train": 11.7137, "val": 12.928, "test": 13.1124, "val_below": 0, "test_below": 0, "t": 37.8508}
+{"type": "epoch", "epoch": 40, "train": 11.8422, "val": 12.4942, "test": 12.8101, "val_below": 0, "test_below": 0, "t": 40.6009}
+{"type": "epoch", "epoch": 41, "train": 11.4116, "val": 12.9695, "test": 13.3158, "val_below": 0, "test_below": 0, "t": 46.475}
+{"type": "epoch", "epoch": 42, "train": 11.6476, "val": 12.6611, "test": 13.1616, "val_below": 0, "test_below": 0, "t": 44.5323}
+{"type": "epoch", "epoch": 43, "train": 11.1416, "val": 12.7897, "test": 13.0646, "val_below": 0, "test_below": 0, "t": 40.6026}
+{"type": "epoch", "epoch": 44, "train": 11.3078, "val": 12.2912, "test": 12.3204, "val_below": 0, "test_below": 0, "t": 40.7538}
+{"type": "epoch", "epoch": 45, "train": 11.1676, "val": 13.006, "test": 12.7947, "val_below": 0, "test_below": 0, "t": 39.522}
+{"type": "epoch", "epoch": 46, "train": 11.0575, "val": 12.7523, "test": 13.0334, "val_below": 0, "test_below": 0, "t": 40.1915}
+{"type": "epoch", "epoch": 47, "train": 11.307, "val": 12.9813, "test": 12.6822, "val_below": 0, "test_below": 0, "t": 42.7223}
+{"type": "epoch", "epoch": 48, "train": 11.0122, "val": 12.4172, "test": 12.4294, "val_below": 0, "test_below": 0, "t": 42.4472}
+{"type": "epoch", "epoch": 49, "train": 10.8376, "val": 13.5229, "test": 13.836, "val_below": 0, "test_below": 0, "t": 48.6011}
+{"type": "epoch", "epoch": 50, "train": 10.97, "val": 12.432, "test": 12.6285, "val_below": 0, "test_below": 0, "t": 38.1259}
+{"type": "epoch", "epoch": 51, "train": 10.7907, "val": 12.5844, "test": 12.3489, "val_below": 0, "test_below": 0, "t": 36.1205}
+{"type": "epoch", "epoch": 52, "train": 10.5174, "val": 12.9338, "test": 13.0369, "val_below": 0, "test_below": 0, "t": 36.9219}
+{"type": "epoch", "epoch": 53, "train": 10.681, "val": 12.6587, "test": 12.6239, "val_below": 0, "test_below": 0, "t": 38.6787}
+{"type": "epoch", "epoch": 54, "train": 10.2262, "val": 12.4281, "test": 12.693, "val_below": 0, "test_below": 0, "t": 37.5197}
+{"type": "epoch", "epoch": 55, "train": 10.6446, "val": 13.0986, "test": 12.7322, "val_below": 0, "test_below": 0, "t": 37.5975}
+{"type": "epoch", "epoch": 56, "train": 10.5173, "val": 12.8024, "test": 12.6541, "val_below": 0, "test_below": 0, "t": 37.1728}
+{"type": "epoch", "epoch": 57, "train": 10.1382, "val": 12.8609, "test": 12.0923, "val_below": 0, "test_below": 0, "t": 37.213}
+{"type": "epoch", "epoch": 58, "train": 10.114, "val": 12.7452, "test": 12.0839, "val_below": 0, "test_below": 0, "t": 36.5055}
+{"type": "epoch", "epoch": 59, "train": 9.7981, "val": 13.0803, "test": 12.5695, "val_below": 0, "test_below": 0, "t": 41.6909}
+{"type": "epoch", "epoch": 60, "train": 9.947, "val": 12.2425, "test": 11.9936, "val_below": 0, "test_below": 0, "t": 41.1764}
+{"type": "epoch", "epoch": 61, "train": 9.9266, "val": 12.5381, "test": 12.1609, "val_below": 0, "test_below": 0, "t": 38.4432}
+{"type": "epoch", "epoch": 62, "train": 9.6014, "val": 12.5594, "test": 11.9978, "val_below": 0, "test_below": 0, "t": 43.6304}
+{"type": "epoch", "epoch": 63, "train": 9.7854, "val": 13.2923, "test": 12.4129, "val_below": 0, "test_below": 0, "t": 40.7228}
+{"type": "epoch", "epoch": 64, "train": 9.9782, "val": 13.0757, "test": 12.8696, "val_below": 0, "test_below": 0, "t": 42.0431}
+{"type": "epoch", "epoch": 65, "train": 9.7758, "val": 12.9683, "test": 12.2163, "val_below": 0, "test_below": 0, "t": 39.379}
+{"type": "epoch", "epoch": 66, "train": 9.5409, "val": 13.2344, "test": 12.8553, "val_below": 0, "test_below": 0, "t": 49.1436}
+{"type": "epoch", "epoch": 67, "train": 9.6458, "val": 12.2408, "test": 12.3469, "val_below": 0, "test_below": 0, "t": 40.5781}
+{"type": "epoch", "epoch": 68, "train": 9.4707, "val": 13.5172, "test": 12.4798, "val_below": 0, "test_below": 0, "t": 41.9492}
+{"type": "epoch", "epoch": 69, "train": 9.6527, "val": 12.931, "test": 12.1916, "val_below": 0, "test_below": 0, "t": 41.2438}
+{"type": "epoch", "epoch": 70, "train": 9.5072, "val": 13.4595, "test": 12.595, "val_below": 0, "test_below": 0, "t": 39.8604}
+{"type": "epoch", "epoch": 71, "train": 9.3881, "val": 12.6244, "test": 12.5603, "val_below": 0, "test_below": 0, "t": 40.7088}
+{"type": "epoch", "epoch": 72, "train": 9.348, "val": 12.7315, "test": 12.2006, "val_below": 0, "test_below": 0, "t": 40.4036}
+{"type": "epoch", "epoch": 73, "train": 9.3845, "val": 12.763, "test": 12.7394, "val_below": 0, "test_below": 0, "t": 40.9986}
+{"type": "epoch", "epoch": 74, "train": 9.5001, "val": 12.9068, "test": 12.1538, "val_below": 0, "test_below": 0, "t": 45.6137}
+{"type": "epoch", "epoch": 75, "train": 9.085, "val": 13.1563, "test": 11.7621, "val_below": 0, "test_below": 0, "t": 42.6288}

@@ -1,0 +1,3 @@
+{"type": "baseline", "val_start": 15.96646887225489, "val_ceiling": 1.1197565691280575, "test_start": 14.961628012672927, "test_ceiling": 1.285880494597858}
+{"type": "sup", "epoch": 25, "mse": 2066.1077091917055, "val": 1248.5016372694367, "test": 1365.8698647263084, "val_below": 0, "test_below": 0}
+{"type": "sup", "epoch": 50, "mse": 0.0192178684452409, "val": 26.775263715623055, "test": 27.39351823227547, "val_below": 0, "test_below": 0}
