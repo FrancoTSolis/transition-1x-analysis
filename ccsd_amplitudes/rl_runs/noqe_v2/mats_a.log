@@ -1,0 +1,14 @@
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2H3N_rxn2858_TS] C2H3N_rxn2858_TS__opt__greedy_dnoci_N1_L1_F: E start -130.113884  opt -130.190489
+[C2H3N_rxn2858_TS] C2H3N_rxn2858_TS__opt__greedy_dnoci_N1_L2_F: E start -130.134449  opt -130.217988
+[C2H3N_rxn2858_TS] C2H3N_rxn2858_TS__opt__greedy_dnoci_N4_L1_F: E start -130.141440  opt -130.243032
+[C2H3N_rxn2858_TS] C2H3N_rxn2858_TS__opt__greedy_dnoci_N4_L2_F: E start -130.143785  opt -130.250590
+[C2H3N_rxn2858_TS] C2H3N_rxn2858_TS__opt__greedy_dnoci_N8_L1_F: E start -130.125227  opt -130.247886
+[C2H3N_rxn2858_TS] no optimized parameters for C2H3N_rxn2858_TS__opt__greedy_dnoci_N8_L2_F
+[C2H4O_rxn0724_TS] C2H4O_rxn0724_TS__opt__greedy_dnoci_N1_L1_F: E start -150.799432  opt -150.857325
+[C2H4O_rxn0724_TS] no optimized parameters for C2H4O_rxn0724_TS__opt__greedy_dnoci_N1_L2_F
+[C2H4O_rxn0724_TS] C2H4O_rxn0724_TS__opt__greedy_dnoci_N4_L1_F: E start -150.803264  opt -150.905073
+[C2H4O_rxn0724_TS] no optimized parameters for C2H4O_rxn0724_TS__opt__greedy_dnoci_N4_L2_F
+[C2H4O_rxn0724_TS] C2H4O_rxn0724_TS__opt__greedy_dnoci_N8_L1_F: E start -150.778276  opt -150.910724
+[C2H4O_rxn0724_TS] no optimized parameters for C2H4O_rxn0724_TS__opt__greedy_dnoci_N8_L2_F

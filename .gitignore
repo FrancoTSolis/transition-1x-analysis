@@ -98,3 +98,9 @@ orbital_ordering/name_index.json
 orbital_ordering/rsync_data.log
 orbital_ordering/noise_floor_raw.json
 orbital_ordering/rescore_*.json
+
+# NOQE v2 (Dec 2026): 12-orbital Hamiltonians and amplitudes (regenerable with noqe_small.py) and the ranker
+# pilot's candidate arrays (regenerable with ranker_pilot.py --stage data)
+ccsd_amplitudes/rhf_hamiltonians_a12/
+ccsd_amplitudes/rhf_dataset_a12/
+ccsd_amplitudes/runs_ot/ranker_pilot/*.npz

@@ -1,0 +1,9 @@
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[C2H4O_rxn2507_P] fit greedy_dnoci N 1 L 1: residuals 0.383  (9s)
+[C2H4O_rxn2507_P] fit greedy_dnoci N 1 L 2: residuals 0.242  (8s)
+[C2H4O_rxn2507_P] fit greedy_dnoci N 2 L 1: residuals 0.459 0.470  (11s)
+[C2H4O_rxn2507_P] fit greedy_dnoci N 2 L 2: residuals 0.292 0.311  (15s)
+[C2H4O_rxn2507_P] fit greedy_dnoci N 4 L 1: residuals 0.499 0.528 0.527 0.482  (16s)
+[C2H4O_rxn2507_P] fit greedy_dnoci N 4 L 2: residuals 0.332 0.328 0.382 0.324  (28s)
+[C2H4O_rxn2507_P] fit greedy_dnoci N 8 L 1: residuals 0.521 0.469 0.560 0.485 0.569 0.623 0.647 0.594  (31s)
+[C2H4O_rxn2507_P] fit greedy_dnoci N 8 L 2: residuals 0.337 0.321 0.350 0.339 0.380 0.421 0.471 0.404  (75s)

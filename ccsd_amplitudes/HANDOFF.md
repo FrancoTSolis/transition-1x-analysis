@@ -68,6 +68,43 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
     (excited NOQE weights ~0.03 swamp their gradients); with the ground frozen (`noqeft_v2`, `noqeft_v3`) the
     excited references improve on the training molecules but not on the held-out C2HNO set or the 9 FCI molecules
     (median 10.46 x CCSD vs 10.19 with CCSD/MP2-fit excited correlators; per-molecule optimum 1.98 on the TSs).
+* **Meeting with Brandon (15 Dec).** Notes and analysis in `../poster_2026-12-07/poster_talking_points.md` (part 8);
+  his reward slides are `slides/FILE_9231.pdf`.
+  * He wants NOQE pursued with a better model space, built on Krotz, Whaley, Head-Gordon (arXiv:2611.07244,
+    NOCI-RSPT: perturb-then-diagonalize over nonorthogonal determinants, with model-space projection and regularized
+    amplitudes). He expects one LUCJ layer plus well-chosen determinants to beat CCSD; Krylov QSD is limited by Δt.
+  * Our NOQE references (HF + top-|t2| paired doubles in HF orbitals, unprojected, MP2 fallback) have exactly the
+    redundancy and intruder problems that paper addresses. NOQE v2 is in progress.
+  * Real-time Krylov (P13): Δt = π/(E_max − E_min) = 0.11–0.15 a.u., while E1 − E0 = 0.11–0.39 Ha, so the two
+    lowest states dephase by only 0.013–0.056 rad per step.
+  * Rewards: E − E_CCSD(T) is identical to our reward under per-group standardization; the NOQE energy is the one
+    worth retrying; HF-overlap rewards rank infidelity worse than the energy (0.68 vs 0.99).
+  * Surrogate rankers for TN energies: MLIP-reward RL for crystals documents repeated reward hacking
+    (arXiv:2610.03880); use a ranker only to pre-screen candidates whose rewards come from the TN engine.
+* **NOQE v2 (16 Dec; `pretrain/followups/noqe_v2.py`, tables `noqe_v2_report.py`, results `results/followups/noqe_v2/`).**
+  * Classical NOCI-RSPT proxies, exact in the FCI space (projected, sigma-regularized MP2 dressings of every paired
+    double, 2 H applications per determinant; RS2 reproduces PySCF MP2 to 2e-8 Ha). Unregularized dressings blow up
+    on intruders, and greedy selection by RS2/RS3 then picks exactly those determinants.
+  * Selection is not the bottleneck: greedy model spaces under every proxy match the largest-|t2| pairs, and the
+    proxies saturate at 4 determinants (RS3 median 4.93 -> 3.59 x CCSD).
+  * Fitted (unoptimized) correlators barely help (TS median 7.08 -> 6.79 with 4 references and the network ground).
+  * Ceiling with one LUCJ layer and each reference's final orbital rotation optimized (free in depth; gradient
+    checked to 7 digits), about 500 L-BFGS steps: with 8 references all four TSs are below CCSD (0.85, 0.84, 0.62,
+    0.75; median 0.80 x CCSD, still descending); with 4 references 1.11–1.57 (median 1.26; old 2-layer, F fixed:
+    1.98); single 1-layer LUCJ 5.25–7.73. C2H3N_rxn2858_TS with 4 references and 2 layers: 0.64. Tables:
+    `noqe_v2_report.py`; slide 17 of `slides/brandon_2026-12-15.md` shows them.
+  * Sampling noise (`noqe_noise.py`, the noise model of `qsd_realtime.py`): 8-reference NOQE stays at 0.80 x CCSD
+    to eps 1e-4 and is 0.71 / 2.76 at 1e-3 / 1e-2; Krylov (best K <= 10) from the network start 0.63 / 1.23 / 4.76,
+    from the per-molecule optimum 0.40 / 0.79 / 3.07, but 0.03 noiseless.
+  * 12-orbital truncations (`noqe_small.py`; `NOQE_V2_SPACE=_a12` switches every `noqe_v2.py` stage to them): same
+    pattern (4 TSs: 4 references 0.56–0.97, 8 references 0.26–0.57 x CCSD) at about 15 min per molecule. The
+    amortization data set (all 192 molecules with Hamiltonians, 4-reference ceilings) is built by
+    `rl_runs/noqe_a12_data.sh`.
+* **Ranker pilot (16 Dec; `pretrain/rl/ranker_pilot.py`, results `results/followups/ranker_pilot/`).** Ranking a GRPO
+  group is a gradient problem (true-gradient Spearman 0.976). A gradient head on the policy's pair features, trained
+  on 14 molecules' exact gradients, has cosine 0.41 with the true gradient on the 9 FCI molecules and group Spearman
+  0.38 (HF-weight proxy 0.61, chi-64 MPS 0.983). As a pre-screen it helps (top 8 of 64 beat 8 random on 8/9);
+  following it gains 4.0 mHa where the true gradient gains 10.2, and makes one molecule worse.
 * **NERSC.** The 2027 ERCAP GPU note (`docs/nersc_2027_gpu_budget.md`, model `docs/nersc_2027_cost_model.py`) asks
   for 10,000 node-hours. It went to Brandon; the deadline was 5 Oct 2026.
 
@@ -89,6 +126,10 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
 | `pretrain/followups/fci_gpu.py`, `qsd_gpu.py`, `qsd_gpu_report.py` | GPU FCI-space Lanczos (complex128 `LUCJGradGPU.sigma`): FCI energy, fidelity (Gauss weight), Krylov curves, Lanczos coefficients per start |
 | `pretrain/followups/qsd_realtime.py`, `qsd_resources.py` | real-time Krylov with sampling noise from the stored coefficients; LUCJ vs Trotter-step gate counts |
 | `pretrain/followups/noqe.py`, `noqe_opt.py`, `noqe_report.py` | NOQE with LUCJ-correlated references (fit on CPU, solve on GPU); joint optimization of all references for the NOQE energy |
+| `pretrain/followups/noqe_v2.py`, `noqe_v2_report.py` | NOQE v2: NOCI-RSPT proxies in the FCI space (`--stage pool/select`), projected LUCJ correlators (`fit`), exact NOQE (`eval`, states in host memory for 12 GB cards), ceilings with optimized final rotations (`opt --opt-f`, `--resume`); launchers `rl_runs/noqe_v2_*.sh` |
+| `pretrain/followups/noqe_noise.py` | sampling noise on the NOQE matrices (`noqe_v2.py --stage mats`), compared with time-evolution Krylov |
+| `pretrain/followups/noqe_small.py` | 12-orbital versions of molecules (core folding, CCSD, FCI) in the layout `noqe_v2.py` reads with `NOQE_V2_SPACE=_a12` |
+| `pretrain/rl/ranker_pilot.py` | learned ranker for GRPO groups (gradient head on the policy's pair state) vs true-gradient and HF-weight rankers; pre-screen and line-search tests |
 | `pretrain/rl/queue_eval.py` | evaluate a task pickle through a queue (`--kind tn`, `--only-names`, `--skip-keys`) |
 | `pretrain/rl/report_tables.py` | prints every table of `docs/rl_larger_molecules.md` |
 | `pretrain/rl/hamiltonian.py`, `generate_compressed_targets.py` | active-space Hamiltonians (CPU, seconds); optimize=True labels (`--maxiter`, default 500) |
@@ -131,7 +172,9 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   * use `expanse/expanse.py`;
   * never print or copy the TOTP seed;
   * never touch the remote `fermi_arc/` directory, the conda env `negf`, or the original batch_screen project.
-* **Processes.** Never kill processes you did not start. As of 15 Dec (02:40) nothing from this project runs on scai2, scai3 or scai7.
+* **Processes.** Never kill processes you did not start. As of 16 Dec (13:40) `rl_runs/noqe_a12_data.sh` (logs
+  `rl_runs/noqe_v2_a12/`) runs on scai2: 12 CPU fit processes, then 12 ceiling processes on GPUs 2, 3, 4 and 6
+  (three each; expect a few hours). Nothing else from this project runs on scai1, scai2, scai3 or scai7.
 * **Marp.** The system node is v6 and cannot run the installed marp-cli 4.5, which needs Node ≥ 22.12. PDF export also
   needs a Chrome (set `CHROME_PATH`). Download both into a scratch directory; they are not installed.
 

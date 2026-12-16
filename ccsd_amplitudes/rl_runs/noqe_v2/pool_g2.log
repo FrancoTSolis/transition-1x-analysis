@@ -1,0 +1,52 @@
+[C2H3N_rxn2858_P] 57 dressings (24s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2H3N_rxn2858_P] 114 H applications on the GPU (96s)
+[C2H3N_rxn2858_P] checks h00_diag_vs_pyscf 4.4e-07  h10_diag_vs_formula 1.8e-09  hermitian_h01_h10 2.0e-07  hermitian_h00 0.0e+00  hermitian_h11 3.6e-08
+[C2H3N_rxn2858_P] single reference: noci  37.34  rs2  11.07  rs3   5.03  dnoci   6.99   (x CCSD error)
+[C2H3N_rxn2858_P]   t2             N  2: noci  33.09  rs2  10.00  rs3   4.43  dnoci   5.97
+[C2H3N_rxn2858_P]   t2             N  4: noci  29.47  rs2   8.74  rs3   3.75  dnoci   4.94
+[C2H3N_rxn2858_P]   t2             N  8: noci  28.35  rs2   8.28  rs3   3.78  dnoci   4.88
+[C2H3N_rxn2858_P]   t2             N 16: noci  27.50  rs2   7.56  rs3   3.74  dnoci   4.87
+[C2H3N_rxn2858_P]   greedy_noci    N  2: noci  33.09  rs2  10.00  rs3   4.43  dnoci   5.97
+[C2H3N_rxn2858_P]   greedy_noci    N  4: noci  29.12  rs2   8.67  rs3   3.75  dnoci   4.92
+[C2H3N_rxn2858_P]   greedy_noci    N  8: noci  28.26  rs2   8.15  rs3   3.76  dnoci   4.89
+[C2H3N_rxn2858_P]   greedy_noci    N 16: noci  27.43  rs2   7.53  rs3   3.76  dnoci   4.89
+[C2H3N_rxn2858_P]   greedy_rs2     N  2: noci  33.75  rs2   9.96  rs3   4.28  dnoci   5.88
+[C2H3N_rxn2858_P]   greedy_rs2     N  4: noci  29.12  rs2   8.67  rs3   3.75  dnoci   4.92
+[C2H3N_rxn2858_P]   greedy_rs2     N  8: noci  28.43  rs2   8.14  rs3   3.77  dnoci   4.94
+[C2H3N_rxn2858_P]   greedy_rs2     N 16: noci  27.54  rs2   7.49  rs3   3.69  dnoci   4.87
+[C2H3N_rxn2858_P]   greedy_rs3     N  2: noci  33.75  rs2   9.96  rs3   4.28  dnoci   5.88
+[C2H3N_rxn2858_P]   greedy_rs3     N  4: noci  29.69  rs2   8.78  rs3   3.72  dnoci   4.95
+[C2H3N_rxn2858_P]   greedy_rs3     N  8: noci  29.31  rs2   8.52  rs3   3.64  dnoci   4.86
+[C2H3N_rxn2858_P]   greedy_rs3     N 16: noci  28.73  rs2   8.06  rs3   3.55  dnoci   4.81
+[C2H3N_rxn2858_P]   greedy_dnoci   N  2: noci  33.75  rs2   9.96  rs3   4.28  dnoci   5.88
+[C2H3N_rxn2858_P]   greedy_dnoci   N  4: noci  29.12  rs2   8.67  rs3   3.75  dnoci   4.92
+[C2H3N_rxn2858_P]   greedy_dnoci   N  8: noci  28.58  rs2   8.36  rs3   3.66  dnoci   4.81
+[C2H3N_rxn2858_P]   greedy_dnoci   N 16: noci  27.98  rs2   7.95  rs3   3.59  dnoci   4.72
+[C3H4_rxn2391_TS] 65 dressings (12s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C3H4_rxn2391_TS] 130 H applications on the GPU (617s)
+[C3H4_rxn2391_TS] checks h00_diag_vs_pyscf 3.6e-07  h10_diag_vs_formula 1.1e-09  hermitian_h01_h10 3.0e-07  hermitian_h00 0.0e+00  hermitian_h11 3.7e-08
+[C3H4_rxn2391_TS] single reference: noci  17.59  rs2   6.84  rs3   4.03  dnoci   4.84   (x CCSD error)
+[C3H4_rxn2391_TS]   t2             N  2: noci  16.23  rs2   6.14  rs3   3.42  dnoci   4.13
+[C3H4_rxn2391_TS]   t2             N  4: noci  15.35  rs2   5.81  rs3   3.22  dnoci   3.85
+[C3H4_rxn2391_TS]   t2             N  8: noci  15.05  rs2   5.64  rs3   3.18  dnoci   3.80
+[C3H4_rxn2391_TS]   t2             N 16: noci  14.66  rs2   5.37  rs3   3.17  dnoci   3.79
+[C3H4_rxn2391_TS]   greedy_noci    N  2: noci  16.23  rs2   6.14  rs3   3.42  dnoci   4.13
+[C3H4_rxn2391_TS]   greedy_noci    N  4: noci  15.35  rs2   5.81  rs3   3.22  dnoci   3.85
+[C3H4_rxn2391_TS]   greedy_noci    N  8: noci  14.99  rs2   5.64  rs3   3.23  dnoci   3.83
+[C3H4_rxn2391_TS]   greedy_noci    N 16: noci  14.60  rs2   5.38  rs3   3.17  dnoci   3.78
+[C3H4_rxn2391_TS]   greedy_rs2     N  2: noci  16.23  rs2   6.14  rs3   3.42  dnoci   4.13
+[C3H4_rxn2391_TS]   greedy_rs2     N  4: noci  15.35  rs2   5.81  rs3   3.22  dnoci   3.85
+[C3H4_rxn2391_TS]   greedy_rs2     N  8: noci  15.02  rs2   5.62  rs3   3.19  dnoci   3.81
+[C3H4_rxn2391_TS]   greedy_rs2     N 16: noci  14.69  rs2   5.33  rs3   3.17  dnoci   3.81
+[C3H4_rxn2391_TS]   greedy_rs3     N  2: noci  16.23  rs2   6.14  rs3   3.42  dnoci   4.13
+[C3H4_rxn2391_TS]   greedy_rs3     N  4: noci  15.44  rs2   5.83  rs3   3.21  dnoci   3.85
+[C3H4_rxn2391_TS]   greedy_rs3     N  8: noci  15.33  rs2   5.72  rs3   3.16  dnoci   3.83
+[C3H4_rxn2391_TS]   greedy_rs3     N 16: noci  15.01  rs2   5.53  rs3   3.11  dnoci   3.78
+[C3H4_rxn2391_TS]   greedy_dnoci   N  2: noci  16.23  rs2   6.14  rs3   3.42  dnoci   4.13
+[C3H4_rxn2391_TS]   greedy_dnoci   N  4: noci  15.35  rs2   5.81  rs3   3.22  dnoci   3.85
+[C3H4_rxn2391_TS]   greedy_dnoci   N  8: noci  15.12  rs2   5.67  rs3   3.18  dnoci   3.80
+[C3H4_rxn2391_TS]   greedy_dnoci   N 16: noci  14.78  rs2   5.44  rs3   3.12  dnoci   3.76

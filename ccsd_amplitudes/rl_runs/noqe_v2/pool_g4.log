@@ -1,0 +1,26 @@
+[C2H4O_rxn0724_TS] 64 dressings (34s)
+/xuanwu-tank/east/fts/projects/transition-1x-analysis/ccsd_amplitudes/ucj_init/lucj_grad_gpu.py:278: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at ../aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  self.S = Ssp.to(device=dev, dtype=self.rdtype).to_sparse_csr()
+[C2H4O_rxn0724_TS] 128 H applications on the GPU (452s)
+[C2H4O_rxn0724_TS] checks h00_diag_vs_pyscf 4.4e-07  h10_diag_vs_formula 7.3e-10  hermitian_h01_h10 1.9e-07  hermitian_h00 0.0e+00  hermitian_h11 1.8e-08
+[C2H4O_rxn0724_TS] single reference: noci  29.58  rs2  10.23  rs3   4.93  dnoci   6.33   (x CCSD error)
+[C2H4O_rxn0724_TS]   t2             N  2: noci  26.50  rs2   8.46  rs3   3.68  dnoci   4.86
+[C2H4O_rxn0724_TS]   t2             N  4: noci  25.26  rs2   8.14  rs3   3.59  dnoci   4.66
+[C2H4O_rxn0724_TS]   t2             N  8: noci  24.43  rs2   7.88  rs3   3.59  dnoci   4.58
+[C2H4O_rxn0724_TS]   t2             N 16: noci  23.75  rs2   7.59  rs3   3.58  dnoci   4.53
+[C2H4O_rxn0724_TS]   greedy_noci    N  2: noci  26.50  rs2   8.46  rs3   3.68  dnoci   4.86
+[C2H4O_rxn0724_TS]   greedy_noci    N  4: noci  25.26  rs2   8.14  rs3   3.59  dnoci   4.66
+[C2H4O_rxn0724_TS]   greedy_noci    N  8: noci  24.37  rs2   7.84  rs3   3.57  dnoci   4.57
+[C2H4O_rxn0724_TS]   greedy_noci    N 16: noci  23.69  rs2   7.55  rs3   3.59  dnoci   4.54
+[C2H4O_rxn0724_TS]   greedy_rs2     N  2: noci  26.50  rs2   8.46  rs3   3.68  dnoci   4.86
+[C2H4O_rxn0724_TS]   greedy_rs2     N  4: noci  25.39  rs2   8.08  rs3   3.58  dnoci   4.67
+[C2H4O_rxn0724_TS]   greedy_rs2     N  8: noci  24.78  rs2   7.80  rs3   3.52  dnoci   4.58
+[C2H4O_rxn0724_TS]   greedy_rs2     N 16: noci  23.78  rs2   7.49  rs3   3.54  dnoci   4.52
+[C2H4O_rxn0724_TS]   greedy_rs3     N  2: noci  26.50  rs2   8.46  rs3   3.68  dnoci   4.86
+[C2H4O_rxn0724_TS]   greedy_rs3     N  4: noci  25.34  rs2   8.09  rs3   3.57  dnoci   4.65
+[C2H4O_rxn0724_TS]   greedy_rs3     N  8: noci  24.93  rs2   7.86  rs3   3.52  dnoci   4.59
+[C2H4O_rxn0724_TS]   greedy_rs3     N 16: noci  24.70  rs2   7.74  rs3   3.49  dnoci   4.56
+[C2H4O_rxn0724_TS]   greedy_dnoci   N  2: noci  26.50  rs2   8.46  rs3   3.68  dnoci   4.86
+[C2H4O_rxn0724_TS]   greedy_dnoci   N  4: noci  25.34  rs2   8.09  rs3   3.57  dnoci   4.65
+[C2H4O_rxn0724_TS]   greedy_dnoci   N  8: noci  24.37  rs2   7.84  rs3   3.57  dnoci   4.57
+[C2H4O_rxn0724_TS]   greedy_dnoci   N 16: noci  23.89  rs2   7.56  rs3   3.52  dnoci   4.50

@@ -817,3 +817,143 @@
 2. 时间演化假设精确（没有 Trotter 误差），噪声是简化模型。
 3. NOQE 的优化只做了 4 个过渡态，150 步还没完全收敛；激发参考态只试了成对双激发。
 4. NOQE 训练只有 18 个训练分子、一个随机种子。
+
+---
+
+# 第八部分：12 月 15 日和 Brandon 的会议
+
+> 会上用的是 `ccsd_amplitudes/slides/brandon_2026-12-15.pdf`。这一部分先记 Brandon 的意见，再记会后的分析和行动项。Brandon 会后发来的 reward slides 在 `ccsd_amplitudes/slides/FILE_9231.pdf`。
+
+## 1. 会议记录
+
+1. **NOQE（P17）仍然很有潜力**。关键是参考行列式怎么选；对 NOQE 来说，现在的起始空间效率很低。
+2. **推荐论文**：Krotz, Whaley, Head-Gordon, *Multireference perturbation theory with nonorthogonal determinants*（[arXiv:2611.07244](https://arxiv.org/abs/2611.07244)），尤其是 Theory 开头的 eq. 1–4。Brandon 的看法：它是 NOQE 的经典代理，可以作为放关联电路的更好基础，提供一个可扩展的选行列式机制；他认为 NOQE 只要"1 层 LUCJ + 行列式"就能比 CCSD 好。
+3. **他觉得 Krylov QSD 麻烦**：很多情况下瓶颈在时间步 Δt。
+4. **他想确认** P12 写的 "Lanczos" 是不是时间演化 QSD。
+5. **4 个 reward**：他发来一份 slides，提了几种可以叠加在现有 reward 上的 reward。他对"能量 reward 在 Krylov 上已经饱和"有点失望，希望这些 reward 在更好的起始空间里能发挥作用。
+6. **张量网络能量的 surrogate**：他提议训练一个模型，不直接预测能量，只当 ranker 比较不同参数的好坏。我们的担心是 reward hacking：之前用 MLIP 代替 DFT 给材料生成模型做 RL 微调时遇到过很严重的 reward hacking。
+
+## 2. 新名词
+
+* **NOCI**（nonorthogonal configuration interaction，非正交组态相互作用）：取几个各自用不同轨道的行列式，在它们张成的空间里解广义本征值问题。
+* **model space（模型空间）**：这几个参考行列式张成的空间。
+* **dressed state（加了关联的参考态）**：参考行列式加上它自己的关联修正。论文里修正是一阶微扰波函数；NOQE 里是 LUCJ 电路。
+* **perturb-then-diagonalize**：先给每个参考态各自加关联，再放在一起对角化。NOQE 就是这个结构，所以论文的方法是 NOQE 的经典版本。
+* **内部激发（internal excitation）**：某个参考态的关联修正里，指向 model space 里另一个参考态的那部分。它会重复计数，并让重叠矩阵 S 接近奇异。
+* **intruder state（闯入态）**：微扰振幅 $-V/\Delta$ 的能量分母 $\Delta$ 很小甚至为负，使振幅发散的组态。
+* **non-Aufbau 行列式**：有占据轨道的能量比空轨道还高的行列式。激发行列式通常就是这样。
+* **σ 正则化**：给微扰振幅乘一个在 $\Delta \to 0$ 时把它压住的因子，避免发散。论文用 $\sigma = 1.0\,E_\mathrm{h}^{-1}$。
+* **surrogate / ranker**：用便宜的学习模型代替昂贵的真实评估；ranker 只输出排序，不输出数值。
+* **reward hacking**：策略在代理奖励上得分越来越高，但真实目标没变好甚至变差。
+
+## 3. 论文 eq. 1–4 说了什么
+
+* **Eq. 1（model-space projection）**：参考态 $A$ 的关联修正乘上 $1-\hat P$，其中 $\hat P$ 投影到所有参考行列式张成的空间，所以修正只落在 model space 之外，没有内部激发。
+* **Eq. 2–3**：加了关联的参考态之间的重叠 $S_{AB}$ 和哈密顿量 $H_{AB}$。这正是 NOQE 在量子计算机上要测的两个矩阵。
+* **Eq. 4**：先用 $S^{(0,0)}$ 做 Löwdin 正交化，再按微扰阶数截断，保证 size consistency（两个无相互作用的分子放在一起，能量等于两者之和）。
+* **成本**：二阶版本 NOCI-RS2 的成本是 $O(N_\mathrm{det}^3 + N_\mathrm{det}^2 N_\mathrm{orb}^5)$，和 MP2 同阶。
+* **论文没有给的东西**：它没有选行列式的算法。结论里明确写着 "systematic construction of compact nonorthogonal model spaces remains an outstanding challenge"。它给的是一个便宜、稳定的打分器，以及一条自然的扩展规则：哪个组态的振幅大到发散，就把它从关联修正里挪进 model space（论文 Fig. 4 的做法）。选行列式的循环要我们自己搭。
+
+## 4. 会后分析：P17 的 NOQE 为什么效果差
+
+我们的做法正好踩了论文要解决的坑：
+
+1. **激发参考态和 HF 参考态高度重复**。我们按 HF 的 $|t_2[i,i,a,a]|$ 挑最大的 3 个成对双激发；这些组态恰好是 HF 的关联电路里本来就有的，又没做投影。所以激发参考态在 NOQE 里的权重只有约 0.03，NOQE 只比单个 LUCJ 多拿约 2 mHa。
+2. **intruder**。从激发参考态看，"回到 HF"本身就是一个能量分母为负的激发（激发参考态是 non-Aufbau 的）。这和论文 Fig. 4 里离子型行列式的病态一样：27 个激发参考态里 23 个 CCSD 发散，退回未正则化的 MP2 振幅，造出来的关联参考态比 HF 还高 0.4–1.9 Ha。论文的解法是投影（HF 在 model space 里，那个发散振幅就被投影掉）和 σ 正则化。
+3. **没做轨道弛豫**。论文的行列式各自有优化过的轨道；我们的激发参考态直接用 HF 轨道。在线路上，轨道弛豫只是一个轨道旋转，可以并进 LUCJ 的第一个轨道旋转，不加深度。这大概就是 Brandon 说的"1 层 LUCJ + 行列式"。
+
+**Brandon 的说法（1 层 LUCJ + 行列式就能比 CCSD 好）现在还没有数据支持**：4 个参考态、2 层关联电路逐分子优化 150 步，4 个过渡态的中位数是 CCSD 误差的 1.98 倍（1.45–2.29），没有低于 1。但那是在上面这个有毛病的 model space 上做的，需要直接检验。
+
+## 5. P12 是不是时间演化
+
+* **P12 不是**。P12 是理想的 power Krylov 空间 $\mathrm{span}\{\psi_0, H\psi_0, H^2\psi_0, \dots\}$；Lanczos 只是精确计算这个子空间能量的经典算法，没有时间演化、没有噪声。
+* **时间演化版在 P13**：基底 $e^{-i(H-c)k\Delta t}\psi_0$，传播子精确（没有 Trotter 误差），每个 S、H 矩阵元加高斯噪声，$\Delta t = \pi/(E_\max - E_\min) = 0.11$–$0.15$ a.u.（谱宽 20–29 Ha）。无噪声时向量数和 P12 一样（5 / 4 / 3 / 2）。
+* **Δt 瓶颈在我们的数据里看得到**：9 个分子的 $E_1 - E_0$ 只有 0.11–0.39 Ha（中位数 0.20），而 Δt 由整个谱宽决定，所以每走一步，最低两个态的相对相位只转 0.013–0.056 rad（中位数 0.027 rad，约 1.5°）。相邻 Krylov 向量几乎平行，基底病态；这就是噪声 $10^{-3}$ 时所有起点都追不上 CCSD 的原因。
+* **P14 的门数是下界**：假设每个 Δt 只要一个一阶 Trotter 步，而 $\|H\|\Delta t \approx \pi$ 时这很乐观。这反而加强了 NOQE（不需要时间演化）的理由。
+* **PPT 已改**：P12 标成 ideal power basis（no time evolution），P13 标成 time-evolution 并写明 Δt 和退相位的数字，P14 注明 Trotter 门数是下界。
+* **英文一句话**：*"P12 is not time evolution: it is the ideal power Krylov space, and Lanczos is just how we compute it exactly. The time-evolution version is P13, with an exact propagator, Gaussian noise on every matrix element and Δt = π/(E_max − E_min) ≈ 0.11–0.15 a.u. Your Δt point shows up in our numbers: the spectral width is 20–29 Ha while E₁ − E₀ is 0.1–0.4 Ha, so the two lowest states dephase by only about 0.03 rad per step."*
+
+## 6. Brandon 的 4 个 reward（`FILE_9231.pdf`）
+
+1. **$\langle\phi|H|\phi\rangle - E_\mathrm{CCSD(T)}$**：在我们的 GRPO 里和现有 reward 完全等价。advantage 是每个分子组内标准化的（`pretrain/rl/grpo_slot.py` 第 336 行），把参考能量从 CCSD 换成 CCSD(T) 只是逐分子的平移缩放，更新完全不变。
+2. **$\langle\phi_i|H|\phi_j\rangle$ 的最低本征值（即 NOQE 能量）**：他标了 "Impossible"，但我们已经精确实现了（`pretrain/rl/noqe_ft.py`，17 轨道以内）。张量网络上也不是不可能：把所有参考态建在同一个分子轨道基下（行列式的占据和轨道弛豫并进 LUCJ 第一个轨道旋转），每个非对角元就是一次 MPS–MPO–MPS 收缩，成本和算一次能量差不多。他自己的计时页也显示大头是建态（Be2 1–6 s），不是收缩（0.2–0.3 s）。这是最值得做的一个 reward；上次失败主要是 model space 的问题。
+3. **$|\langle\phi|\mathrm{HF}\rangle - S_\mathrm{HF}^\mathrm{VMC/CCSDT}|$ 和 4. $S^\mathrm{CCSDT} = \langle\phi_\mathrm{CCSDT}|\phi_\mathrm{HF}\rangle$**：第 4 条是第 3 条的目标值从哪来。第五部分 Backup D 测过：HF 系数误差和 infidelity 的秩相关 0.68，能量是 0.99。目标值要从 CCSDT 或 VMC 来（CC 波函数的归一化拿不到精确值）；他的计时页显示 $\langle\mathrm{HF}|\phi\rangle$ 只要约 $5\times10^{-4}$ s，但建态要 1–6 s，省不了多少时间。他自己也标了 "no information on structure of high excitations"。
+* **他的 slides 里另外两页**：一页是他在 H2、H4、H6、CH4、Be2 上的 LUCJ 层数扫描，L = 2 比 L = 1 好，L = 3 在 H6 和 CH4 上几乎不再改善；说明加层不是杠杆，加行列式才是。另一页是计时，结论同上：建态占大头。
+* **他提的路线**（L = 1 用能量，L = 2、3 改用 overlap，再用张量网络能量检查；或者用 ordering 那种"两步走"）：overlap 在我们测过的所有情况下都比能量弱，不建议在 L = 2、3 换过去。"两步走"（便宜的打分器提名，真实目标拍板）是对的思路，见下一节。
+
+## 7. surrogate ranker 和 reward hacking：MLIP 圈子的经验
+
+结论：担心是对的。MLIP 圈子遇到过完全一样的问题，并有公开记录。
+
+* **OMatGRPO**（[arXiv:2610.03880](https://arxiv.org/abs/2610.03880)，2026 年 10 月；GRPO + UMA 势函数算凸包能量）：记录了一整串 hack，每个补丁都是在策略钻了上一版 reward 的空子之后加的。不截断凸包能量 → 策略跑进 UMA 错误地放到凸包下方的 Li–O 组分；截断后 → 跑到参考相很少的稀疏凸包；对稀疏凸包弃权后 → 生成单质金属的重新堆积（如 fcc Mg），占 mSUN 集的 53.5%。最终防护：截断、参考不足时弃权、比凸包低 0.1 eV/atom 以上直接视为势函数失效给最低分、对预训练模型加 KL，最后用 DFT 抽查（67 个里 63 个成立）。
+* **Chemeleon2**（[Nat. Mach. Intell. 2026](https://www.nature.com/articles/s42256-026-01262-4)）：多样性权重调高后，策略去生成五元、六元化合物，稳定性因相图稀疏被高估，作者自己称之为 reward hacking。
+* **MatInvent**（[Nat. Mach. Intell. 2026](https://www.nature.com/articles/s42256-026-01334-5)）和 **CrystalFormer-RL**（[arXiv:2504.02367](https://arxiv.org/abs/2504.02367)）：都靠对预训练模型的 KL 防止 reward overfitting；MatInvent 只用 MLIP 做预筛，贵的性质评估放在后面。
+* **根源**：[Jakob et al. 2025](https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/aidi.202500031) 用 DFT 复核通用势函数预测的"凸包下"结构，假阳性率 56%（M3GNet）和 30%（MACE-MP-0）：势函数在分布外系统性地高估稳定性，而生成模型偏偏往那里跑。[Schwalbe-Koda et al.](https://www.nature.com/articles/s41467-021-25342-8)（Nat. Commun. 2021）显示用梯度很容易找到神经网络势的漏洞，解法是委员会不确定度加主动学习补真值。
+* **通用 ML 文献**：[Gao et al.](https://proceedings.mlr.press/v202/gao23h.html)（ICML 2023）量化了"对代理奖励优化越狠，真实奖励先升后降"；[Coste et al.](https://arxiv.org/abs/2310.02743)（ICLR 2024）发现 ensemble 取保守值再加小 KL 基本能消除；离线优化里的 [COMs](https://proceedings.mlr.press/v139/trabucco21a.html)（ICML 2021）训练代理模型在优化器会找到的对抗输入上不高估。
+
+**放到我们的问题上**：
+
+* **风险更高的一面**：动作是约 $10^3$ 维的连续参数，GRPO 组内 8 个样本是很近的小扰动，组内奖励的标准差只有 0.4–0.7 个百分点。ranker 要排对这些，等于要学会每个分子的能量梯度；高维连续输入里对抗方向到处都是，策略会顺着 ranker 的误差走。
+* **风险更低的一面**：任何候选都能用张量网络（小体系精确）验证；变分原理保证真实能量不低于 FCI；部署时每个分子只输出一组参数。
+* **我们已经在用一个物理代理**：χ = 64 的 MPS 能量，在 28 个 GRPO 组内和 χ = 256 的 Spearman 中位数 0.983（最低 0.95），增益能带到 χ = 256。ML ranker 是在这之上再叠一层近似。
+* **安全的用法**：只做预筛（ranker 提名、张量网络验证、梯度只用张量网络的值），和 layout 那边"打分器 + 验证前 5 名"同一个结构。如果分数直接进梯度：ensemble 取保守值、保留 KL、每轮给当前策略的样本补真值、盯着新样本上的 Spearman，掉到阈值以下就停。held-out 评估一律用张量网络或精确能量。
+
+## 8. 行动项
+
+1. **NOQE v2**：(a) 关联电路用投影掉内部激发、σ 正则化的振幅；(b) 用 FCI 空间里精确实现的 NOCI-RS2 代理贪心地挑行列式；(c) 在挑出的 model space 上逐分子优化 1 层 LUCJ，直接检验 Brandon 的说法。
+2. **PPT**：P12–P14 已改（见第 5 节）。
+3. **ranker 试点**：在精确能量上（15–16 轨道）测 ranker 的组内排序和预筛效果，并做一次"顺着 ranker 优化，真实能量怎么变"的测试。
+
+## 9. NOQE v2：按论文的思路重做 model space 和关联电路（12 月 16 日）
+
+> 代码 `ccsd_amplitudes/pretrain/followups/noqe_v2.py`，汇总 `noqe_v2_report.py`；结果在 `ccsd_amplitudes/pretrain/opt_true/results/followups/noqe_v2/`（`summary.json`）。
+
+**做法**
+
+1. **候选行列式**：HF 加全部成对双激发 $i^2 \to a^2$，每个分子 57–65 个。
+2. **经典代理**（论文 eq. 1–4 在 FCI 空间里的精确实现）：每个行列式在自己的轨道顺序下算一阶微扰修正（σ 正则化的 MP2 双激发，$\sigma = 1.0\,E_\mathrm{h}^{-1}$；对 non-Aufbau 行列式，指数里用 $|\Delta|$，保证负分母也有界），存成稀疏 CI 向量。裸行列式彼此正交，所以 eq. 1 的投影就是把修正在 model space 行列式上的分量清零。每个候选只要 2 次 GPU 上的 $H\psi$，就能拼出任意 model space 的 NOCI-RS2、NOCI-RS3，以及"加了一阶修正的变分 NOCI"（dressed NOCI，FCI 能量的上界）。
+3. **校验**：单参考极限下 RS2 复现 PySCF 的 MP2 到 $1.7\times10^{-8}$ Ha；每个参考态的 $\langle A_0|H|A_1\rangle$ 和解析式一致到 $10^{-7}$。
+4. **选行列式**：按每种代理的能量贪心地往 model space 里加，和"按 $|t_2|$ 排序"比较。
+5. **关联电路**：每个行列式的振幅先投影掉指向其他 model space 行列式的部分，再拟合 1 层或 2 层 LUCJ（和 label 同一套拟合）。HF 用 CCSD 振幅，激发行列式用 σ 正则化 MP2 振幅，末端轨道旋转用正则化的 $t_1$。
+6. **天花板**：所有参考态的 LUCJ 参数，加上各自的末端轨道旋转 $F$，一起针对 NOQE 能量做 L-BFGS。$F$ 在线路上并进最后一个轨道旋转，不加深度；梯度和有限差分对到 7 位。
+
+**结果**
+
+1. **不正则化会被 intruder 毁掉**：用普通 MP2 振幅时，只要加进激发行列式，RS3 就跌到 FCI 以下（几千倍 CCSD 误差）；按 RS2、RS3 贪心挑选时，算法专门去挑那些 intruder 行列式，是一个小型的 reward hacking。σ = 1.0 正则化以后一切正常。
+2. **在成对双激发里，"选哪几个"不是瓶颈**：四种代理贪心选出的几乎就是按 $|t_2|$ 排序的那几个（前 3 个里重合 2–3 个），能量也一样。9 个分子的中位数：RS3 单参考 4.93 → 4 个行列式 3.59 → 16 个 3.52；dressed NOCI 6.33 → 4.66 → 4.50（都是 CCSD 误差的倍数）。
+3. **不优化的关联电路几乎没用**：HF 用网络输出、激发行列式用新拟合的关联电路，4 个过渡态中位数 7.08（单个）→ 6.79（4 个）→ 6.75（8 个）；9 个分子 10.71 → 10.00，和旧版的 10.19 差不多。投影后重新拟合的 HF 关联电路本身比网络差。
+4. **逐分子优化的天花板**（1 层 LUCJ，每个参考态有自己的末端轨道旋转；单个 LUCJ 跑了约 150 步，4 个和 8 个行列式跑了约 500 步；截至 12 月 16 日 12:00）：
+
+   | 过渡态 | 单个 LUCJ | 4 个行列式 | 8 个行列式 | 旧：4 个、2 层、$F$ 固定 |
+   |:--|--:|--:|--:|--:|
+   | C2H3N_rxn2858_TS | 5.25 | 1.22（已收敛） | **0.85** | 1.45 |
+   | C2H4O_rxn0724_TS | 7.73（已收敛） | 1.57 | **0.84** | 2.29 |
+   | C2H4O_rxn2507_TS | 6.33 | 1.11 | **0.62** | 1.87 |
+   | C3H4_rxn2391_TS | 5.25 | 1.30（已收敛） | **0.75** | 2.09 |
+   | 中位数 | 5.79 | 1.26 | **0.80** | 1.98 |
+
+   * 8 个行列式在 4 个过渡态上全部低于 CCSD，而且到 500 步时每 50 步还在降 0.03–0.05，收敛后会更低。
+   * 4 个行列式、1 层到不了 CCSD（1.11–1.57，其中两个已经收敛），但也明显好于旧的 2 层 + 4 个行列式（1.26 对 1.98）。
+   * C2H3N_rxn2858_TS 上：2 层 + 4 个行列式 + 优化 $F$ 是 0.64（约 500 步）；单个 2 层 LUCJ + 优化 $F$ 是 3.14（旧的 $F$ 固定是 3.28）。
+   * 优化后激发参考态的权重有 0.2–0.5，重叠矩阵最小本征值 0.2–0.4：是真正的多参考态，不是病态的线性相关。
+5. **Brandon 的说法在 4 个过渡态上都成立**（作为逐分子优化的上限）：8 个成对行列式、每个配 1 层 LUCJ 和自己的末端轨道旋转，误差是 CCSD 的 0.62–0.85 倍（中位数 0.80）。数字用 `python -m pretrain.followups.noqe_v2_report` 看。PPT 第 17 页已换成这个结果（图 `slides/paper_figs/noqe_v2.svg`）。
+   * **加采样噪声**（`pretrain/followups/noqe_noise.py`，噪声模型和第 13 页的 Krylov 完全一样：每个重叠矩阵元加相对噪声 ε，哈密顿量矩阵元加 ε 乘谱宽的一半，S 的本征值按 ε 的倍数截断）：8 个行列式的 NOQE 到 $10^{-4}$ 一直是 0.80，$10^{-3}$ 时 0.71，$10^{-2}$ 时 2.76。从网络起点出发的 Krylov（每个分子事后挑 10 个向量以内最好的那个）是 0.63 / 1.23 / 4.76，从逐分子最优起点出发是 0.40 / 0.79 / 3.07。也就是说：无噪声或噪声小的时候，Krylov 向量够多会更准（网络起点无噪声 0.03）；噪声到 $10^{-3}$ 以上，NOQE 更好，而且电路只有 LUCJ 那么深，不需要时间演化。
+   * **12 轨道的截断版本**（`pretrain/followups/noqe_small.py`：保留 6 个占据、6 个空轨道，其余占据轨道并进核心）：同样 4 个过渡态，单个 LUCJ 2.9–7.5，4 个行列式 0.56–0.97（全部低于 CCSD），8 个行列式 0.26–0.57。规律一样，而且每个分子的天花板只要十几分钟，这是做摊销需要的大数据集的基础。
+6. **结论**：
+   * NOQE 的潜力是真的，而且不需要深电路：1 层 LUCJ 加 8 个成对行列式就能在 4 个过渡态上都超过 CCSD，不需要时间演化。代价是每个参考态要逐分子优化（8 个参考态共约 4,300 个参数），这正是之后网络要摊销的东西。
+   * 经典代理和"选哪几个成对双激发"不是瓶颈；瓶颈是关联电路本身：经典振幅拟合出来的电路远不如优化出来的。
+   * 对 ML 来说，下一步的学习目标应该是"给定 model space，输出每个参考态的（优化过的）关联电路和末端轨道旋转"，监督信号可以用这里的天花板解。
+   * 还没试：非成对的行列式、开壳层单重态组合、真正做过 SCF 弛豫的非正交行列式（论文里用的那种）。
+   * **摊销实验已经开始**（12 月 16 日）：给全部 192 个有哈密顿量的分子做 12 轨道版本，跑 model space 选择、关联电路拟合和 4 个行列式的天花板（`rl_runs/noqe_a12_data.sh`，结果在 `results/followups/noqe_v2_a12/`）。这些天花板解是网络的学习目标；9 个 FCI 分子留作测试。
+
+## 10. ranker 试点结果（12 月 16 日）
+
+> 代码 `ccsd_amplitudes/pretrain/rl/ranker_pilot.py`；结果 `ccsd_amplitudes/pretrain/opt_true/results/followups/ranker_pilot/summary.json`。
+
+* **设置**：GRPO 第 3 段的扰动（$\sigma_K = 0.01$、$\sigma_Z = 0.005$，8 个一组，镜像对）。9 个 FCI 分子做测试，每个分子 16 组 × 8 个候选，全部用精确能量；组内能量标准差的中位数是 1.12 mHa。
+* **先验证一点**：按真实梯度的一阶近似给候选排序，组内 Spearman 中位数 0.976。也就是说，"给一组候选排序"等价于"知道能量梯度的方向"。
+* **学到的 ranker**：在冻结策略网络的成对特征上接一个梯度头，用 14 个训练分子的精确梯度训练（15–16 轨道能精确算梯度的干净训练分子一共只有 18 个，留 4 个做验证）。训练分子上方向余弦 0.98，新分子上只有 0.13–0.56（中位数 0.41）；组内 Spearman 中位数 0.38（0.07–0.60）。
+* **Brandon 的 HF 权重代理**：组内 Spearman 0.61，比学到的 ranker 好，但远不如我们现在用的 χ = 64 MPS 能量（0.983）。
+* **只做预筛是安全而且有用的**：64 个候选里按 ranker 挑前 8 个，和随机 8 个比，平均能量变化 +0.64 对 +1.18 mHa，9 个分子里 8 个更好。
+* **顺着 ranker 走**（相当于直接拿它当奖励）：步长 0.1 时，真实能量平均降 4.0 mHa，而顺着真实梯度能降 10.2 mHa；最差的分子（余弦 0.13）上能量反而升高。步长再大，两个方向的能量都急剧升高（步长 0.4 时 +21 和 +47 mHa），但线性的 ranker 会一直"预测"能量在降，这就是策略钻 surrogate 空子的方式。
+* **结论**：ranker 只做预筛、梯度只用真实能量，是安全的用法；直接拿 ranker 的分数当奖励，在新分子上会把策略带偏。训练数据本身也是瓶颈：能精确算梯度的 15–16 轨道分子总共只有 30 个，29 轨道上每个标签都要一次张量网络计算。

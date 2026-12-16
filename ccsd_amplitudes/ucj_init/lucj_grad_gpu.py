@@ -524,6 +524,7 @@ class LUCJGradGPU:
             M[r] += (Us[r - 1] @ Gam[r]).conj().T
             M[r - 1] += Gam[r] @ Us[r].conj().T
         M[R - 1] += Gam[R] @ self.F                                           # W_f = F U_L
+        self.gam_f = Gam[R]                  # dE = 2 Re tr(dW_f Gam_f); callers that also vary F use it
         return M, gJaa, gJab
 
     def corr_pct(self, E):
