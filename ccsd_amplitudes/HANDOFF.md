@@ -108,7 +108,10 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
     `--d/--layers/--heads`): regression on the ceiling corrections fits the training set (MSE 6e-4) but generalizes
     badly (val 16 -> 38 -> 98 as the fit improves), like the earlier SFT; recycling first diverged because a constant
     feature column (Im K_F of the real fitted rotations) had std ~0 (scale floor 0.05 now) and is then as slow as one
-    pass; a bigger network is as slow too (val 12.8 after 18 epochs).
+    pass; a bigger network is as slow too. Both finished 150 epochs: best val 12.2 (epochs 41 and 48; test 12.7 and
+    12.9), then overfitting (train 8–9, val 14–17).
+* **Deck for Brandon, 18 Dec.** `slides/brandon_2026-12-18.md` (+ `.pdf`; figures `slides/figs_1218/` from
+  `slides/make_brandon_1218_figs.py`): all results since 15 Dec, ending with a works / not yet / untried checklist.
 * **Ranker pilot (16 Dec; `pretrain/rl/ranker_pilot.py`, results `results/followups/ranker_pilot/`).** Ranking a GRPO
   group is a gradient problem (true-gradient Spearman 0.976). A gradient head on the policy's pair features, trained
   on 14 molecules' exact gradients, has cosine 0.41 with the true gradient on the 9 FCI molecules and group Spearman
@@ -181,9 +184,8 @@ Labels run to convergence (5,000 iterations) leave the baseline unchanged (61.03
   * use `expanse/expanse.py`;
   * never print or copy the TOTP seed;
   * never touch the remote `fermi_arc/` directory, the conda env `negf`, or the original batch_screen project.
-* **Processes.** Never kill processes you did not start. As of 16 Dec (16:25) two amortization runs
-  (`rl_runs/noqe_amortize_D_bigger` on scai2 GPU 5, `rl_runs/noqe_amortize_B2_recycle` on GPU 3; 150 epochs) run
-  until about 19:00. Nothing else from this project runs on scai1, scai2, scai3 or scai7.
+* **Processes.** Never kill processes you did not start. As of 18 Dec (09:15) nothing from this project runs on
+  scai1, scai2, scai3 or scai7.
 * **Marp.** The system node is v6 and cannot run the installed marp-cli 4.5, which needs Node ≥ 22.12. PDF export also
   needs a Chrome (set `CHROME_PATH`). Download both into a scratch directory; they are not installed.
 
